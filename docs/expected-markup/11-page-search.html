@@ -1,0 +1,30 @@
+<!--
+Onderdeel: paginatemplate "Pagina met zoekformulier" en het zoekformulier
+Bron: assets/views/page-search.twig + partials/searchform.twig. Live is /zoeken/ een gewone pagina
+met het kernblok Zoeken; deze template komt live niet voor.
+Klassen: oude namen (zie class-mapping: container-zoekformulier, frm-zoek, frm-zoek-ico, frm-zoek-btn).
+Teksten "typ je zoekwoord ...", "vind" en "doorzoek de website" worden vertaalbaar.
+Fout oud: value="{{ zoekterm }}" bestaat niet en is altijd leeg; nieuw: get_search_query().
+Nieuw: het zoekveld krijgt een (visueel verborgen) label voor toegankelijkheid.
+-->
+<div id="container-page" class="page">
+  <div class="container no-padding">
+    <h1 class="titel">Zoeken</h1>
+  </div>
+  <div class="item-beeld">
+  </div>
+  <div class="item-content">
+    <!-- inhoud -->
+    <div class="container no-padding">
+      <div id="container-zoekformulier">
+        <form method="get" id="frm-zoek" name="frm-zoek" action="https://example.org">
+          <span id="frm-zoek-ico">
+            <i class="fa fa-search"></i>
+          </span>
+          <input type="text" name="s" id="s" placeholder="typ je zoekwoord ..." value="" />
+          <button type="submit" id="frm-zoek-btn" title="doorzoek de website">vind</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

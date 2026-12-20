@@ -1,0 +1,17 @@
+<!--
+Onderdeel: de twee eigen widgets
+Bron: lib/menus-widgets.php + acf-json/group_5cbac1a434fd5.json (pagina's) en group_5cbac130587bd.json (galerij). Komt live niet voor.
+Klassen: oude namen.
+Wrapper en titel komen van het widgetgebied: footer = <div class="widget footer"> + <h3>; sidebar = <div id="…" class="widget sidebar"> zonder titelwrapper.
+Nieuw: de velden subtitel, berichten en afbeeldingen zitten in het widget zelf (geen ACF);
+chocolat-* en lazyload vervallen; loading="lazy" en afmetingen op <img>; rel="noopener" bij target="_blank".
+-->
+
+<!-- "Pagina's en berichten" in de footer -->
+<div class="widget footer"><h3>Snel naar</h3><p>Handige pagina's</p><ul class="footer-links"><li><a href="https://example.org/contact/">Contact</a></li><li><a href="https://example.org/lid-worden/">Lid worden</a></li></ul></div>
+
+<!-- "Galerij" in de footer (oud) -->
+<div class="widget footer"><h3>Foto's</h3><p>Van het laatste kamp</p><ul class="row no-gutters footer-gallery chocolat-container"><li class="col-3"><a class="chocolat-image" href="https://example.org/wp-content/uploads/foto.jpg" target="_blank"><img alt="" class="img-fluid lazyload" src="https://example.org/wp-content/uploads/foto-150x150.jpg" /></a></li></ul></div>
+
+<!-- "Galerij" (nieuw) -->
+<div class="widget footer"><h3>Foto's</h3><p>Van het laatste kamp</p><ul class="row no-gutters footer-gallery"><li class="col-3"><a href="https://example.org/wp-content/uploads/foto.jpg" target="_blank" rel="noopener"><img alt="" class="img-fluid" src="https://example.org/wp-content/uploads/foto-150x150.jpg" width="150" height="150" loading="lazy" /></a></li></ul></div>

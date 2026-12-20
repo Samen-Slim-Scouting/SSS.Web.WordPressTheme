@@ -1,0 +1,19 @@
+<!--
+Onderdeel: blok Kaart (was Google Map)
+Bron: assets/views/gutenberg-blocks/gb-google-map.twig + assets/scripts/js/kaart.js (sleutel niet overgenomen). Komt live niet voor.
+Klassen: oude namen (gmap → map, gb-gmap → gb-map).
+Regels: data-lat, data-lng, data-zoom uit het kaartveld, vaste hoogte 400 px. Het oude script maakte er een
+Google-kaart van (ROADMAP, scrollwheel uit, zoomknoppen uit, één markering, taal nl) en alleen voor de eerste
+kaart op de pagina. Nieuw: Leaflet + OSM-tegels, rode speld (#ea4335), elke kaart, laden pas als hij in
+beeld komt, bronvermelding "© OpenStreetMap-bijdragers" (D2).
+-->
+<div class="container no-padding">
+  <div class="row no-gutters">
+    <div class="col">
+      <div class="container-gb-block gmap">
+        <div id="gb-gmap-block_ID" class="gb-gmap" data-zoom="14" data-lat="52.0907" data-lng="5.1214" style="height: 400px;">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

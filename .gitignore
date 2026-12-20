@@ -1,0 +1,14 @@
+# Old theme and reference material: never in the repository or a zip.
+/reference/
+
+# Build and dependency folders
+/node_modules/
+/vendor/
+/dist/
+
+# Local and editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.claude/settings.local.json

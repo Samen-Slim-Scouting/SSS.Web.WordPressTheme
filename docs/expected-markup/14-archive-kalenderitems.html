@@ -1,0 +1,33 @@
+<!--
+Onderdeel: archief van kalenderitems (ook datumarchieven /kalenderitems/2026/12/…)
+Bron: archive-kalenderitems.php + assets/views/archive-kalenderitems.twig + partials/snippets/snippet-archive-kalenderitems.twig.
+Komt live niet voor.
+Klassen: oude namen.
+Regels (oud): toekomstige items (datum ≥ vandaag) oplopend op datum, alle items op één pagina
+(paginering uitgecommentarieerd). De h1 is de query-var category_name, op /kalenderitems/ dus leeg.
+Datum als dd.mm.jjjj, uittreksel 20 woorden.
+Fouten oud (niet overnemen): dagarchieven met dag 10–31 kloppen niet ($day bestaat niet), jaar- en
+maandarchieven tonen alle toekomstige items.
+Voorstel nieuw: /kalenderitems/ = toekomstige items; /kalenderitems/J/, /J/M/, /J/M/D/ = items op die
+datum(s) volgens de eventdatum; h1 = "Kalender" of de periode (vertaalbaar); paginering 30 per pagina.
+-->
+<div class="container no-padding">
+  <div id="container-archive" class="archive">
+    <h1></h1>
+    <div id="items-archive">
+      <div class="item item-archive">
+        <a href="https://example.org/kalenderitems/zomerkamp/" title="Meer lezen - Zomerkamp">
+          <div class="beeld" style="background-image:url( https://example.org/wp-content/uploads/kamp-300x200.jpg );"></div>
+        </a>
+        <div class="datum">14.07.2027</div>
+        <a class="titel" href="https://example.org/kalenderitems/zomerkamp/" title="Meer lezen - Zomerkamp">
+          <h2>Zomerkamp</h2>
+        </a>
+        <p class="samenvatting">Ook dit jaar gaan we met alle speltakken op kamp ... </p>
+        <div class="lees-meer">
+          <a class="" href="https://example.org/kalenderitems/zomerkamp/" title="Meer lezen - Zomerkamp">Lees verder</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

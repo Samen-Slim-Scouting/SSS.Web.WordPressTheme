@@ -1,0 +1,35 @@
+<!--
+Onderdeel: kalenderwidget (stijlvoorbeeld voor het Activiteitenkalender-blok)
+Bron: plugin scouting-kalender-widget 1.3.2 (scouting-kalender-widget.php + style.css), gebundeld in het
+oude thema; kleuren per hoofd-/steunkleur in src/assets/scripts/css/common/_colors.scss. Komt live niet voor.
+Klassen: oude namen (zie class-mapping, groep K).
+Het oude kalenderblok zelf heeft geen template (lege uitvoer). Het ontwerp van het nieuwe blok is beslispunt D3
+(docs/fase-0-vragen.md); hieronder staat alleen de bestaande widget als referentie.
+Voorbeeld: december 2026, vandaag = 20, item op 23 december.
+-->
+<div class="widget_calendar">
+  <div id="calendar_wrap">
+    <div id="container-calendar">
+      <div class="calendar-nav">
+        <a class="vorige" href="https://example.org/pagina/?vm=11&vj=2026"><i class="fas fa-angle-left"></i></a>
+        <div class="periode">December 2026</div>
+        <a class="volgende" href="https://example.org/pagina/?vm=1&vj=2027"><i class="fas fa-angle-right"></i></a>
+      </div>
+      <div class="calendar">
+        <ul class="dag-labels">
+          <li class="start-week title">Ma</li>
+          <li class="start-week title">Di</li>
+          <!-- … Wo Do Vr Za Zo … -->
+        </ul>
+        <ul class="datums">
+          <li id="li-" class="datum start-week leeg"></li>
+          <li id="li-2026-12-01" class="datum past"><span>1</span></li>
+          <!-- … -->
+          <li id="li-2026-12-20" class="datum einde-week vandaag"><span>20</span></li>
+          <li id="li-2026-12-23" class="datum eerstvolgend future"><a class="event" title="" href="https://example.org/kalenderitems/2026/12/23">23</a></li>
+          <!-- … -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

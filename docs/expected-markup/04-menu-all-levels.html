@@ -1,0 +1,55 @@
+<!--
+Onderdeel: hoofdmenu met alle niveaus, notificatie en de drie iconen
+Bron: assets/views/partials/navigation/menu.twig (structuur ook live bevestigd, zie 02).
+Klassen: oude namen. Invulwaarden zijn voorbeelden.
+Regels:
+- li.notify staat er altijd. Met tekst én link: link met span + driehoek. Anders: <div class="nav-link">&nbsp;</div>.
+- Niveau 1: li[data-id] class="nav-item {WP-menuklassen}" > a.nav-link > div.menu-label.
+- Niveau 2: div.sub-menu > ul[data-id={id ouder}] > li class=" {klassen}" > a.nav-link[title].
+- Niveau 3: binnen het li van niveau 2 een ul[data-id={id niveau 2}] > li > a.nav-link[title].
+- Extra iconen in deze volgorde: bellen, mailen, zoeken; alleen als de instelling aan staat én een waarde heeft.
+- Bel-, mail- en zoeklabel staan vast in het Nederlands; nieuw: vertaalbaar.
+Nieuw: titels en URL's worden geëscaped; de dubbele spaties in class mogen vervallen.
+-->
+<ul id="main-menu">
+  <li class="nav-item notify">
+    <a class="nav-link" href="https://example.org/belangrijk-bericht/">
+      <div class="menu-label" title=""><span>Let op: opkomst vervalt</span><i class="fas fa-exclamation-triangle"></i></div>
+    </a>
+  </li>
+  <li data-id="11" class="nav-item menu-item menu-item-type-post_type menu-item-object-page menu-item-11 menu-item-has-children">
+    <a class="nav-link" href="https://example.org/over-ons/">
+      <div class="menu-label">Over ons</div>
+    </a>
+    <div class="sub-menu">
+      <ul data-id="11" class="">
+        <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-12 menu-item-has-children">
+          <a class="nav-link" title="Speltakken" href="https://example.org/over-ons/speltakken/">Speltakken</a>
+          <ul data-id="12" class="">
+            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-13">
+              <a class="nav-link" title="Welpen" href="https://example.org/over-ons/speltakken/welpen/">Welpen</a>
+            </li>
+          </ul>
+        </li>
+        <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-14">
+          <a class="nav-link" title="Bestuur" href="https://example.org/over-ons/bestuur/">Bestuur</a>
+        </li>
+      </ul>
+    </div>
+  </li>
+  <li class="nav-item extra">
+    <a class="nav-link" href="tel:0101234567">
+      <div class="menu-label" title="Bel ons"><i class="fas fa-phone"></i><span class="extra">Bel ons</span></div>
+    </a>
+  </li>
+  <li class="nav-item extra">
+    <a class="nav-link" href="mailto:info@example.org">
+      <div class="menu-label" title="Stuur een e-mail"><i class="fas fa-envelope"></i><span class="extra">Stuur een e-mail</span></div>
+    </a>
+  </li>
+  <li class="nav-item extra">
+    <a class="nav-link" href="https://example.org/zoeken/">
+      <div class="menu-label" title="Zoeken"><i class="fas fa-search"></i><span class="extra">Zoeken</span></div>
+    </a>
+  </li>
+</ul>
