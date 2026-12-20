@@ -26,7 +26,7 @@ Onderdelen met ⚠ wijken af van wat de opdracht (sectie 3 en 4) beschrijft, of 
 | `readme.txt`, `screenshot.png` | Oude metadata | herschrijven met het merk (fase 1 en 5) |
 | `style.css`-kop | Naam, beschrijving met ACF Pro-sleutelverhaal en `cms@support.scouting.nl` | herschrijven (opdracht 5.8 punt 1); kop niet overgenomen |
 | `src/` (SCSS, zie sectie 9) | Bron van `style.css`; gecompileerde CSS komt overeen met de bron | herschrijven naar Engelstalige SCSS |
-| `assets/fonts/` | Poppins (otf, 7 gewichten), RobotoSlab-Bold (ttf), UrbanJungle (5 formaten) | Poppins en Roboto Slab: zelf hosten als woff2 (OFL); de bestaande otf/ttf worden door de CSS niet gebruikt. UrbanJungle: overnemen als de licentie het toestaat (vraag D7) |
+| `assets/fonts/` | Poppins (otf, 7 gewichten), RobotoSlab-Bold (ttf), UrbanJungle (5 formaten) | Poppins en Roboto Slab: zelf hosten als woff2 (OFL); de bestaande otf/ttf worden door de CSS niet gebruikt. UrbanJungle: overnemen (licentie via Scouting Nederland, V9) |
 | `src/assets/fonts/` (Font Awesome 4-lettertypen) | Gebruikt door de placeholders `%icon-before` en `%icon-after` (alleen in post-format-CSS) | weglaten; zie Font Awesome in sectie 6 |
 | `assets/img/stijl/` | Achtergronden per kleur, 10 callout-iconen, `stempel.png` (logo-achtergrond) | overnemen met bronvermelding (D7) |
 | `assets/img/ico/favicon.ico` | Vaste favicon | weglaten; WordPress-siteicoon (opdracht 5.8 punt 10) |

@@ -55,3 +55,20 @@ Ik bouw dit pas in fase 3, na jouw akkoord.
 8. **V8 Omwikkeling van kernblokken (ter informatie, fase 3):** live worden blokken genest omwikkeld, tot rond elk lijst-item (ongeldige HTML). Daardoor springt inhoud op ≤ 1024 px per niveau 1rem in. Voorstel: alleen bovenliggende blokken omwikkelen en dat inspringen zo nodig met gerichte CSS nabootsen. Jij vergelijkt het dan op 375 en 768 px.
 9. **V9 Toestemming (D7):** heeft Scouting Nederland toestemming gegeven voor deze uitbreiding en voor het hergebruik van de stijlafbeeldingen, de video en het lettertype UrbanJungle? Is de bronvermelding "Uitbreiding op het Scouting Nederland-thema 'scoutingnl 2020', oorspronkelijk gemaakt door RWW voor Scouting Nederland" zo goed? Weet je onder welke licentie UrbanJungle valt?
 10. **V10 Gelekte sleutels (actie voor jou, geen vraag):** in het oude thema staan Bitbucket-gegevens (`functions.php`) en een Google Maps-API-sleutel, die op twee plekken: `assets/scripts/js/kaart.js` én `lib/plugins.php`. Is de zip ooit gedeeld, beschouw ze dan als gelekt en laat ze intrekken of vervangen. Ik heb ze nergens overgenomen of getoond.
+
+## Antwoorden van de gebruiker (20-12-2026)
+
+| Vraag | Antwoord | Gevolg |
+|---|---|---|
+| V1 | Testsite draait WordPress 7 en PHP 8; `WP_DEBUG` en `WP_DEBUG_LOG` mogen aan | Testplannen vragen om `wp-content/debug.log` na elke test. |
+| V2 | Huisstijllettertype **Poppins**; juridische naam **Samen Slim Scouting B.V.**, KvK **42133615** | Copyrightregel in README en `readme.txt`: "© Samen Slim Scouting B.V. (KvK 42133615)". Kop van de instellingenpagina en `screenshot.png` in Poppins. Kleuren: groen `#1fb253` en donkerblauw `#162a5b` uit het logo (niet tegengesproken). |
+| V3 | Akkoord | Locatie "Footernavigatie" registreren, niet tonen. |
+| V4 | Akkoord | Geen SWF; SVG-upload alleen met `unfiltered_html`. |
+| V5 | Akkoord | Font Awesome Free 5 zelf hosten (solid en brands). |
+| V6 | Akkoord | Copyright ook zonder social media (afwijking in `markup-parity.md`). |
+| V7 | Akkoord | Kruimelpad bij berichten: "Home » Titel", zoals live. |
+| V8 | Akkoord | Alleen bovenliggende blokken omwikkelen; inspringen met CSS nabootsen. |
+| V9 | Bronvermelding akkoord. Scouting Nederland heeft een licentie voor UrbanJungle; het lettertype wordt gebruikt | Afbeeldingen, video en UrbanJungle gaan mee met bronvermelding in `ATTRIBUTION.md`. |
+| V10 | Afgehandeld | Niet meer noemen in rapportages. |
+
+Geen apart antwoord op D3 en D9: de standaard geldt (D3 ontwerp A, lijst van komende activiteiten; D9 info@samenslimscouting.nl en footerregel standaard aan).

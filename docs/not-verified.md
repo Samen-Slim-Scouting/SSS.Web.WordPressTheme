@@ -10,5 +10,5 @@ Wat zonder draaiende WordPress (of zonder toegang tot de beheeromgeving van vrij
 - **Echt calloutblok, nieuwsblok, kaart, videoslider, `menu-side`, widgets, kalenderarchief:** komen live niet voor. De verwachte markup is uit de Twig- en PHP-code afgeleid, niet gezien.
 - **Kalenderwidget:** alleen de code gelezen; het uiterlijk is afgeleid uit de CSS van de plugin en het thema.
 - **Visueel effect van de geneste omwikkeling** op tablet en mobiel (cumulatieve padding): afgeleid uit de CSS (Bootstrap 4.2.1 `.container` + `.container.no-padding` bij ≤ 1024 px), niet gemeten.
-- **Licentie van UrbanJungle:** onbekend; geen licentiebestand gevonden.
+- **Licentie van UrbanJungle:** volgens de gebruiker heeft Scouting Nederland een licentie (V9). Het licentiebestand en de voorwaarden voor herverspreiding in een publieke repo heb ik niet gezien.
 - **WordPress 7-wijzigingen** in blok- en editorfuncties: nog niet nagekeken; gebeurt in fase 1 bij het opzetten van de bouwketen.
