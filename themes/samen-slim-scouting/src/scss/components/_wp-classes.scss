@@ -1,0 +1,60 @@
+// WordPress alignment, caption and gallery classes, ported from
+// components/_wp-classes.scss.
+@use "../abstracts/variables" as *;
+@use "../abstracts/placeholders";
+
+.aligncenter {
+	float: none;
+	margin: inherit auto;
+}
+
+.alignleft {
+	float: left;
+	margin-right: $space;
+}
+
+.alignright {
+	float: right;
+	margin-left: $space;
+}
+
+.wp-caption {
+	display: inline-block;
+	max-width: 100%;
+	width: auto !important;
+
+	img {
+		height: auto;
+		max-width: 100%;
+	}
+
+	.wp-caption-text {
+		font-size: 0.75rem;
+		padding: 0.5rem;
+	}
+}
+
+.wp-caption.alignnone {
+
+	.wp-caption-text {
+		margin: 0;
+	}
+}
+
+.gallery {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+
+	.gallery-item {
+		display: inline-block;
+		list-style: none;
+		width: 23%;
+
+		img {
+			@extend %fit;
+			height: 100%;
+			width: 100%;
+		}
+	}
+}

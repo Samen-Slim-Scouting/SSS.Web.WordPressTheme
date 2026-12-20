@@ -1,0 +1,24 @@
+{
+	"name": "samen-slim-scouting",
+	"version": "2.0.0",
+	"private": true,
+	"description": "WordPress theme for Scouting groups, offered by Samen Slim Scouting.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"vendor": "node ../../tools/copy-vendor.mjs .",
+		"build:css": "sass --no-source-map --style=compressed --load-path=../../node_modules src/scss/theme.scss:assets/build/css/theme.css src/scss/admin.scss:assets/build/css/admin.css",
+		"build:js": "wp-scripts build menu=./src/js/menu.js settings=./src/js/settings.js --output-path=assets/build/js",
+		"build": "npm run vendor && npm run build:css && npm run build:js",
+		"lint:js": "wp-scripts lint-js src/js",
+		"lint:css": "wp-scripts lint-style \"src/scss/**/*.scss\"",
+		"lint": "npm run lint:js && npm run lint:css",
+		"check": "node ../../tools/check-theme.mjs .",
+		"zip": "npm run build && node ../../tools/make-zip.mjs . samen-slim-scouting-fase-1.zip"
+	},
+	"devDependencies": {
+		"@fontsource/poppins": "^5.3.1",
+		"@fontsource/roboto-slab": "^5.3.1",
+		"@fortawesome/fontawesome-free": "5.15.4",
+		"bootstrap": "4.2.1"
+	}
+}

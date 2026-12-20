@@ -1,0 +1,172 @@
+// Default element styles, ported from common/_global.scss.
+@use "../abstracts/variables" as *;
+@use "../abstracts/placeholders";
+
+// The original sets a fixed font size and position on every element.
+// Both are kept on purpose: the layout depends on them (see
+// docs/quirks-mode-notes.md).
+html * {
+	box-sizing: border-box;
+	font-size: $font-size-base;
+	position: relative;
+}
+
+body {
+	@extend %font;
+	-webkit-font-smoothing: antialiased;
+	background-attachment: fixed;
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	box-sizing: border-box;
+}
+
+body.custom-background {
+	background-size: cover !important;
+}
+
+a {
+	color: $blue;
+	text-decoration: underline;
+}
+
+// The original removes every focus outline. Keyboard users need it, so
+// it is only removed when the browser would not show a focus ring.
+*:focus:not(:focus-visible) {
+	outline: none;
+}
+
+*::-moz-focus-outer {
+	border: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	@extend %wrap;
+	margin: $space 0 $space-half 0;
+}
+
+code {
+	color: $green;
+	display: inline-block;
+	padding: $space 0;
+}
+
+p {
+	@extend %wrap;
+	font-size: 1.125rem;
+	// Original value; a percentage is inherited as a fixed size.
+	// stylelint-disable-next-line declaration-property-unit-allowed-list
+	line-height: 190%;
+}
+
+strong {
+	font-weight: 700;
+}
+
+hr {
+	border: none;
+	border-bottom: 4px dotted $green;
+	height: 1px;
+	margin: $space-double 0;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+	table-layout: fixed;
+	width: 100%;
+}
+
+blockquote {
+	padding: $space-double;
+
+	p {
+		margin: 0;
+	}
+}
+
+ul li,
+ol li {
+	@extend %wrap;
+}
+
+object,
+embed,
+iframe,
+video {
+	max-width: 100%;
+	width: 100%;
+}
+
+span.youtube,
+span.vimeo {
+	clear: both;
+	display: block;
+	height: 0;
+	overflow: hidden;
+	padding-bottom: 56.25%;
+	padding-top: 2rem;
+	position: relative;
+	text-align: center;
+
+	iframe,
+	embed,
+	object {
+		height: 100%;
+		left: 0;
+		position: absolute;
+		top: 0;
+		width: 100%;
+	}
+}
+
+@keyframes animated-background {
+
+	0% {
+		background-position: 0 0;
+	}
+
+	100% {
+		background-position: 9999em 0;
+	}
+}
+
+@keyframes slide-in-menu {
+
+	0% {
+		right: -1000px;
+	}
+
+	100% {
+		display: block;
+		right: 0;
+	}
+}
+
+@keyframes slide-out-menu {
+
+	0% {
+		right: 0;
+	}
+
+	100% {
+		display: none;
+		right: -1000px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

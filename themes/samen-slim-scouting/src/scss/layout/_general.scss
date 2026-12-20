@@ -1,0 +1,10 @@
+// Main area, ported from layouts/_general.scss.
+@use "../abstracts/variables" as *;
+
+#main {
+	padding: $space-double 0;
+
+	&.no-banner {
+		margin-top: 4rem;
+	}
+}

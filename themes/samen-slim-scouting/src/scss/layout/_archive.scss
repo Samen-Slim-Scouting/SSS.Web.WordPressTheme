@@ -1,0 +1,133 @@
+// Archive and search results, ported from layouts/_archive.scss.
+@use "../abstracts/variables" as *;
+@use "../abstracts/placeholders";
+
+.archive {
+
+	h1 {
+		color: $green;
+	}
+}
+
+#items-archive {
+	display: grid;
+	gap: $space;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	grid-template-rows: auto;
+	margin: $space-double 0;
+
+	.item-archive {
+		background-color: $grey-lightest;
+
+		.title {
+			color: $green;
+			text-decoration: none;
+		}
+
+		.image {
+			@extend %bg;
+			height: 200px;
+			width: 100%;
+		}
+
+		h2 {
+			color: inherit;
+			font-size: $h3;
+			padding: $space;
+		}
+
+		.date {
+			font-weight: 600;
+			padding: $space $space 0 $space;
+		}
+
+		.summary {
+			@extend %excerpt;
+			padding: 0 $space;
+		}
+
+		.read-more {
+			padding: $space;
+
+			a {
+				@extend %link;
+				color: $blue;
+				font-weight: 400;
+
+				&:hover {
+					color: $green;
+				}
+			}
+		}
+	}
+}
+
+.search-results {
+	display: grid;
+	gap: $space;
+	grid-template-columns: 1fr;
+	grid-template-rows: auto;
+
+	.item-search-result {
+		border: 1px solid $grey-light;
+		padding: $space;
+
+		&:hover {
+			background-color: $grey-lightest;
+		}
+
+		a {
+			color: $blue;
+			text-decoration: none;
+		}
+	}
+}
+
+#frm-search {
+	display: grid;
+	gap: 0;
+	grid-template-areas: "icon search button";
+	grid-template-columns: 60px minmax(auto, 1fr) auto;
+
+	#frm-search-icon {
+		background-color: $grey-light;
+		border: 1px solid $grey;
+		border-right: none;
+		border-radius: 0.25rem;
+		border-bottom-right-radius: 0;
+		border-top-right-radius: 0;
+		color: $grey-dark;
+		grid-area: icon;
+		padding: 0.5rem;
+		text-align: center;
+
+		i {
+			font-size: 1.5rem;
+		}
+	}
+
+	input[type="text"] {
+		border: 1px solid $grey;
+		grid-area: search;
+		padding: 0.5rem;
+	}
+
+	button[type="submit"] {
+		background-color: $grey-light;
+		border: 1px solid $grey;
+		border-left: none;
+		border-radius: 0.25rem;
+		border-bottom-left-radius: 0;
+		border-top-left-radius: 0;
+		color: $grey-dark;
+		grid-area: button;
+		padding: 0.5rem 1rem;
+
+		&:hover {
+			background-color: $green;
+			border-color: $green;
+			color: #fff;
+			cursor: pointer;
+		}
+	}
+}

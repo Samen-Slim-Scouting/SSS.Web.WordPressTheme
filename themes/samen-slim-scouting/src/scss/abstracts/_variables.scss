@@ -1,0 +1,63 @@
+// Variables, ported from the original theme with English names.
+
+// Default
+$font-size-base: 16px;
+
+// Media queries
+$screen-xl: "only screen and (min-width: 1400px)";
+$screen-xldown: "only screen and (max-width: 1399px)";
+$screen-lgup: "only screen and (min-width: 1200px)";
+$screen-lg: "only screen and (min-width: 992px) and (max-width: 1199px)";
+$screen-lgdown: "only screen and (max-width: 1199px)";
+$screen-mdup: "only screen and (min-width: 1025px)";
+$screen-md: "only screen and (min-width: 800px) and (max-width: 1024px)";
+$screen-mddown: "only screen and (max-width: 1024px)";
+$screen-bootstrap-lgdown: "only screen and (max-width: 991px)";
+$screen-sm: "only screen and (max-width: 799px)";
+$screen-ipad-portrait: "only screen and (max-width: 768px)";
+$screen-xsm: "only screen and (max-width: 575px)";
+$screen-xxxsm: "only screen and (max-width: 385px)";
+
+// Typography
+$font-body: "Poppins", sans-serif;
+$font-heading: "Roboto Slab", sans-serif;
+
+$factor: 0.8;
+$factor-xsm: 0.75;
+$h1: 2.5rem;
+$h1-xsm: $h1 * $factor-xsm;
+$h2: $h1 * $factor;
+$h2-xsm: $h2 * $factor-xsm;
+$h3: $h2 * $factor;
+$h4: $h3 * $factor;
+$h5: $h4;
+$h6: $h4;
+$small-font: $font-size-base * $factor;
+
+// Whitespace
+$border-radius: 0.25rem;
+$space: 1rem;
+$space-double: 2 * $space;
+$space-half: 0.5 * $space;
+
+// Colours
+$blue: #0066b2;
+$green: #00a551;
+$green-light: #cceddc;
+$grey-dark: #222;
+$grey: #ccc;
+$grey-light: #eee;
+$grey-lightest: #fbfbfb;
+
+// Main and support colours
+$color-green: $green;
+$color-blue: $blue;
+$color-red: #e1071a;
+$color-yellow: #fcdd17;
+$color-orange: #f2940a;
+$color-purple: #921c7f;
+
+// Asset paths, relative to assets/build/css/.
+$path-images: "../../img/style";
+$path-fonts: "../fonts";
+$path-fonts-static: "../../fonts";

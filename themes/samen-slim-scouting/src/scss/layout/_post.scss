@@ -1,0 +1,10 @@
+// Featured images, ported from layouts/_post.scss.
+@use "../abstracts/variables" as *;
+
+.featured-image {
+	margin: 0 0 $space-double 0;
+}
+
+.item-image {
+	margin: $space 0;
+}

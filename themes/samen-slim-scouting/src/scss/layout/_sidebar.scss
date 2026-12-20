@@ -1,0 +1,70 @@
+// Sidebar, ported from layouts/_sidebar.scss.
+@use "../abstracts/variables" as *;
+@use "../abstracts/placeholders";
+
+#sidebar {
+	background-color: $grey-lightest;
+	margin-left: $space;
+	padding: $space;
+
+	.widget {
+		margin-bottom: $space;
+
+		img {
+			@extend %img;
+			width: 100%;
+		}
+
+		label {
+			display: none;
+		}
+
+		ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+
+			a {
+				color: $blue;
+			}
+		}
+
+		input[type="text"] {
+			border: 1px solid $grey-light;
+			padding: $space-half;
+		}
+
+		input[type="submit"] {
+			@extend %btn;
+		}
+
+		select {
+			border: 1px solid $grey-light;
+			padding: $space-half;
+			width: 100%;
+		}
+
+		.searchform {
+
+			input[type="text"] {
+				max-width: 60%;
+			}
+
+			input[type="submit"] {
+				float: right;
+			}
+		}
+
+		.calendar_wrap {
+			margin: $space 0 $space-double 0;
+
+			a {
+				color: $blue;
+			}
+		}
+
+		.wp-video {
+			margin-top: 4rem;
+		}
+	}
+}

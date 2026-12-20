@@ -1,0 +1,53 @@
+=== Samen Slim Scouting ===
+Contributors: samenslimscouting
+Requires at least: 7.0
+Tested up to: 7.0
+Requires PHP: 8.0
+Stable tag: 2.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Thema voor scoutingverenigingen, aangeboden door Samen Slim Scouting. Een uitbreiding op het Scouting Nederland-thema 'scoutingnl 2020', zonder verplichte plugins.
+
+== Description ==
+
+Een WordPress-thema voor scoutingverenigingen met hetzelfde uiterlijk en dezelfde functies als het Scouting Nederland-thema "scoutingnl 2020", maar zonder ACF, Timber, Yoast, Plugin Update Checker of TGM Plugin Activation.
+
+Samen Slim Scouting (https://samenslimscouting.nl) is het overkoepelende initiatief voor digitale diensten voor scoutingverenigingen.
+
+Herkomst: uitbreiding op het Scouting Nederland-thema "scoutingnl 2020", oorspronkelijk gemaakt door RWW voor Scouting Nederland. Geen child theme; het oude thema is niet nodig.
+
+Status: in ontwikkeling (fase 1 van 5).
+
+== Installation ==
+
+1. Weergave > Thema's > Nieuw thema > Thema uploaden.
+2. Kies de zip en klik op Nu installeren.
+3. Activeer het thema.
+4. Stel het in onder Weergave > Site-instellingen.
+
+== Overstappen van scoutingnl 2020 ==
+
+Bestaande acf/*-blokken, ACF-instellingen en paginavelden worden niet overgenomen; stel ze in dit thema opnieuw in. Zie README.md.
+
+== Frequently Asked Questions ==
+
+= Waar krijg ik hulp? =
+
+Mail naar info@samenslimscouting.nl of kijk op https://samenslimscouting.nl.
+
+== Changelog ==
+
+Zie CHANGELOG.md.
+
+== Copyright ==
+
+Samen Slim Scouting, (C) 2026 Samen Slim Scouting B.V. (KvK 42133615).
+Code: GPLv2 or later. Het logo en de naam Samen Slim Scouting vallen niet onder deze licentie.
+
+Bronnen van derden (zie ATTRIBUTION.md):
+* Stijlafbeeldingen en lettertype UrbanJungle: thema "scoutingnl 2020" van Scouting Nederland.
+* Poppins: SIL Open Font License 1.1.
+* Roboto Slab: Apache License 2.0.
+* Font Awesome Free 5.15.4: CSS MIT, lettertypen SIL OFL 1.1, iconen CC BY 4.0.
+* Bootstrap 4.2.1 (deel van de CSS): MIT.

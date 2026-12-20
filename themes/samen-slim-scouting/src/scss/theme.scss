@@ -1,0 +1,22 @@
+// Front-end stylesheet of the Samen Slim Scouting theme.
+// The order follows the original theme: Bootstrap first, then colours,
+// base styles, components and layout.
+
+@use "bootstrap/dist/css/bootstrap-reboot";
+@use "vendor/bootstrap";
+@use "components/colors";
+@use "base/fonts";
+@use "base/global";
+@use "base/typography";
+@use "components/forms";
+@use "components/navigation";
+@use "components/wp-classes";
+@use "components/plugins";
+@use "layout/archive";
+@use "layout/footer";
+@use "layout/general";
+@use "layout/grid";
+@use "layout/header";
+@use "layout/post";
+@use "layout/sidebar";
+@use "base/print";

@@ -1,0 +1,84 @@
+// Footer, ported from layouts/_footer.scss.
+@use "../abstracts/variables" as *;
+
+#footer {
+	background-color: $green;
+
+	&::before {
+		background-color: #fff;
+		background-image: url("#{$path-images}/bg-footer.png");
+		background-position: bottom left;
+		background-repeat: repeat-x;
+		content: "";
+		display: block;
+		height: 210px;
+		width: 100%;
+	}
+
+	#social-media {
+
+		h5 {
+			color: #fff;
+			font-family: Poppins, sans-serif;
+			font-size: $h3;
+		}
+
+		ul {
+			margin: 0;
+			padding: 0;
+
+			li {
+				display: inline-block;
+				list-style: none;
+				padding-right: $space;
+
+				a {
+					color: #fff;
+
+					i {
+						font-size: 1.5rem;
+					}
+				}
+			}
+		}
+	}
+
+	#copyright {
+		color: #fff;
+		padding: $space-double 0;
+	}
+
+	// New: optional brand line, styled like the copyright line.
+	#theme-credit {
+		color: #fff;
+		font-size: 0.875rem;
+		margin-top: -$space;
+		padding-bottom: $space-double;
+
+		a {
+			color: #fff;
+		}
+	}
+
+	.widget {
+		color: #fff;
+
+		h3 {
+			color: #fff;
+			font-size: $h3;
+		}
+
+		ul {
+			margin: 0;
+			padding: 0 0 0 $space;
+
+			li {
+
+				a {
+					color: #fff;
+					text-decoration: none;
+				}
+			}
+		}
+	}
+}

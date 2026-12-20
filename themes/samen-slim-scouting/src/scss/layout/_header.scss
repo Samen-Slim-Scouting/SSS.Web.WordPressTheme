@@ -1,0 +1,97 @@
+// Header with logo and menu, ported from layouts/_header.scss.
+@use "../abstracts/variables" as *;
+
+#header {
+	display: grid;
+	grid-template-areas: "logo menu";
+	grid-template-columns: auto 1fr;
+	grid-template-rows: auto;
+
+	&.menu-side {
+
+		@media #{$screen-mdup} {
+			max-width: 100%;
+
+			#container-logo {
+
+				a {
+					left: $space;
+					top: $space;
+				}
+			}
+		}
+	}
+
+	&.menu-top {
+		background-color: #fff;
+		box-shadow: 0 1px 10px -5px rgba(0, 0, 0, 0.5);
+		position: fixed;
+		width: 100%;
+		z-index: 3;
+
+		@media #{$screen-mddown} {
+			position: relative;
+		}
+	}
+
+	#container-logo {
+		grid-area: logo;
+
+		a {
+			left: $space;
+			position: absolute;
+			top: 50%;
+			z-index: 1;
+
+			img {
+				max-width: 150px;
+			}
+
+			@media #{$screen-mddown} {
+				left: $space;
+				top: $space;
+
+				img {
+					height: 80px;
+					object-fit: contain;
+					object-position: 50% 50%;
+				}
+			}
+		}
+
+		// Shown when no logo is set (new): the site title as text.
+		.site-title {
+			color: $grey-dark;
+			display: block;
+			font-family: $font-heading;
+			font-size: 1.5rem;
+			font-weight: 700;
+			line-height: 1.2;
+			max-width: 250px;
+			text-decoration: none;
+		}
+
+		&.has-bg {
+
+			a {
+				align-items: center;
+				background-image: url("#{$path-images}/stamp.png");
+				background-position: right -25px;
+				background-repeat: no-repeat;
+				background-size: contain;
+				display: grid;
+				grid-template-columns: 1fr;
+				grid-template-rows: 1fr;
+				height: 250px;
+				justify-items: center;
+				left: 0;
+				top: -50px;
+				width: 250px;
+			}
+		}
+	}
+
+	@media #{$screen-mddown} {
+		max-width: 100%;
+	}
+}

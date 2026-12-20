@@ -1,0 +1,22 @@
+# Bronvermelding
+
+## Herkomst
+
+Dit thema is een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" (versie 1.7.10), oorspronkelijk gemaakt door RWW voor Scouting Nederland. De code is volledig opnieuw geschreven. Het uiterlijk, de stijlafbeeldingen en het lettertype UrbanJungle komen uit dat thema en worden met bronvermelding hergebruikt.
+
+## Bestanden van derden
+
+| Onderdeel | Map | Bron | Licentie |
+|---|---|---|---|
+| Stijlafbeeldingen (achtergronden, iconen, stempel) | `assets/img/style/` | Thema "scoutingnl 2020" van Scouting Nederland | Hergebruik met bronvermelding |
+| Lettertype UrbanJungle | `assets/fonts/` | Thema "scoutingnl 2020" van Scouting Nederland | Licentie van Scouting Nederland |
+| Poppins | `assets/build/fonts/` | The Poppins Project Authors (Indian Type Foundry), via het npm-pakket `@fontsource/poppins` | SIL Open Font License 1.1 |
+| Roboto Slab | `assets/build/fonts/` | Christian Robertson (Google), via het npm-pakket `@fontsource/roboto-slab` | Apache License 2.0 |
+| Font Awesome Free 5.15.4 (CSS, solid en brands) | `assets/build/fontawesome/` | Fonticons, Inc. | CSS: MIT, lettertypen: SIL OFL 1.1, iconen: CC BY 4.0 |
+| Bootstrap 4.2.1 (Reboot en een klein deel van de CSS) | in `assets/build/css/theme.css` | The Bootstrap Authors, Twitter, Inc. | MIT |
+
+De licentieteksten van Poppins, Roboto Slab en Font Awesome staan naast de bestanden in `assets/build/`.
+
+## Logo
+
+Het logo van Samen Slim Scouting staat in `assets/brand/` en valt niet onder de licentie van de code. Zie `assets/brand/README.md`.

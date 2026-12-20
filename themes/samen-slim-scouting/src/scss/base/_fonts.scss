@@ -1,0 +1,42 @@
+// Self-hosted fonts. Same families and weights as the original theme
+// (which loaded them from Google Fonts): Poppins 200, 300, 400, 700 and
+// 600 italic; Roboto Slab 200, 300, 400, 600 and 700.
+@use "sass:list";
+@use "../abstracts/variables" as *;
+
+$poppins: (200 normal) (300 normal) (400 normal) (700 normal) (600 italic);
+$roboto-slab: 200 300 400 600 700;
+
+@each $font in $poppins {
+	$weight: list.nth($font, 1);
+	$style: list.nth($font, 2);
+
+	@font-face {
+		font-display: swap;
+		font-family: Poppins;
+		font-style: $style;
+		font-weight: $weight;
+		src: url("#{$path-fonts}/poppins-latin-#{$weight}-#{$style}.woff2") format("woff2");
+	}
+}
+
+@each $weight in $roboto-slab {
+
+	@font-face {
+		font-display: swap;
+		font-family: "Roboto Slab";
+		font-style: normal;
+		font-weight: $weight;
+		src: url("#{$path-fonts}/roboto-slab-latin-#{$weight}-normal.woff2") format("woff2");
+	}
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Urban Jungle";
+	font-style: normal;
+	font-weight: 400;
+	src:
+		url("#{$path-fonts-static}/UrbanJungle.woff2") format("woff2"),
+		url("#{$path-fonts-static}/UrbanJungle.woff") format("woff");
+}

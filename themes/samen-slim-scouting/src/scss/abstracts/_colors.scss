@@ -1,0 +1,25 @@
+// The six main and six support colours. Each value is also a body class
+// (green-main, blue-support, and so on).
+@use "variables" as *;
+
+$support-colors: (
+	"blue-support": $color-blue,
+	"green-support": $color-green,
+	"red-support": $color-red,
+	"yellow-support": $color-yellow,
+	"orange-support": $color-orange,
+	"purple-support": $color-purple,
+);
+
+// Name, colour and the lightness used for light tints (calendar, phase 4).
+$main-colors: (
+	"green-main": $color-green 57.5%,
+	"blue-main": $color-blue 55%,
+	"red-main": $color-red 45%,
+	"yellow-main": $color-yellow 40%,
+	"orange-main": $color-orange 40%,
+	"purple-main": $color-purple 60%,
+);
+
+// Transparency of the two columns block header column (phase 3).
+$main-transparency: 0.2;

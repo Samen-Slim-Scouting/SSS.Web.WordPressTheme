@@ -1,0 +1,46 @@
+// Form placeholders and Contact Form 7, ported from components/_forms.scss.
+@use "../abstracts/variables" as *;
+@use "../abstracts/placeholders";
+
+::placeholder {
+	font-size: 0.9rem;
+	font-style: italic;
+}
+
+.wpcf7 {
+	background-color: $grey-lightest;
+	border: 1px solid $grey-light;
+	padding: $space-double;
+	text-align: center;
+	width: 100%;
+
+	form {
+		margin: 0 auto;
+		text-align: left;
+		width: 80%;
+
+		label {
+			margin-top: $space;
+			width: 100%;
+		}
+
+		input[type="text"],
+		input[type="email"],
+		input[type="password"],
+		textarea {
+			border: 1px solid $grey-light;
+			padding: $space-half;
+			width: 100%;
+		}
+
+		button[type="submit"],
+		input[type="submit"] {
+			@extend %btn;
+			float: right;
+		}
+
+		@media #{$screen-mddown} {
+			width: 100%;
+		}
+	}
+}

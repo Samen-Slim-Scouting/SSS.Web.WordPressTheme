@@ -1,0 +1,35 @@
+// Headings, ported from common/_typography.scss.
+@use "../abstracts/variables" as *;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: $grey-dark;
+	font-family: $font-heading;
+	font-weight: 700;
+}
+
+h1 {
+	font-size: $h1;
+
+	&.title {
+		color: $green;
+	}
+}
+
+h2 {
+	font-size: $h2;
+}
+
+h3 {
+	font-size: $h3;
+}
+
+h4,
+h5,
+h6 {
+	font-size: $h4;
+}

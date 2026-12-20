@@ -1,0 +1,147 @@
+// Colour combinations, ported from common/_colors.scss. Rules for the
+// blocks, banner and calendar follow in later phases.
+@use "sass:color";
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+
+@each $name, $hex in $support-colors {
+
+	body.#{$name} {
+
+		#main-menu {
+
+			> li,
+			> li.extra {
+
+				> a {
+					color: $hex;
+
+					@if $name == "yellow-support" {
+						color: color.adjust($hex, $lightness: -5%);
+						font-weight: 400;
+					}
+				}
+			}
+		}
+
+		#breadcrumbs {
+
+			a {
+				color: $hex;
+			}
+		}
+
+		#items-archive {
+
+			.item-archive {
+
+				.read-more {
+
+					a {
+						color: $hex;
+					}
+				}
+			}
+		}
+
+		.search-results {
+
+			.item-search-result {
+
+				a {
+					color: $hex;
+				}
+			}
+		}
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+
+	body.#{$name} {
+
+		h1 {
+
+			&.title {
+				color: $hex;
+			}
+		}
+
+		a,
+		code {
+			color: $hex;
+		}
+
+		hr {
+			border-color: $hex;
+		}
+
+		#main-menu {
+
+			> li,
+			> li.extra {
+
+				> a {
+
+					&:hover {
+						color: $hex;
+					}
+
+					&::before {
+						background-color: $hex;
+					}
+				}
+			}
+		}
+
+		.sub-menu {
+
+			li {
+
+				a {
+
+					&:hover {
+						color: $hex;
+					}
+				}
+			}
+		}
+
+		#frm-search button[type="submit"] {
+
+			&:hover {
+				background-color: $hex;
+				border-color: $hex;
+			}
+		}
+
+		.archive {
+
+			h1 {
+				color: $hex;
+			}
+		}
+
+		#items-archive {
+
+			.item-archive {
+
+				h2 {
+					color: $hex;
+				}
+			}
+		}
+
+		#footer {
+			background-color: $hex;
+			border-bottom-color: $hex;
+
+			&::before {
+				background-image: url("#{$path-images}/bg-footer-#{$name}.png");
+				border-bottom-color: $hex;
+			}
+		}
+	}
+}
