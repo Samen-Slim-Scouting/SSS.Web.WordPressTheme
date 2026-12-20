@@ -1,4 +1,4 @@
-# Klassenmapping oud → nieuw (concept, fase 0)
+# Klassenmapping oud → nieuw
 
 Dit is de enige bron voor hernoemingen. CSS, templates, `render.php` en JS gebruiken alleen de namen in de kolom "Nieuw". De klassencontrole (`tools/check-classes.mjs`, fase 1) leest deze tabel. Ze controleert dan dat geen enkele oude naam nog voorkomt en dat elke nieuwe naam een CSS-regel heeft.
 
@@ -115,6 +115,14 @@ ID's: `grid`, `header`, `container-logo`, `container-nav`, `mobile-menu`, `main-
 WordPress- en pluginklassen (niet van ons, alleen gestyled): `alignleft`, `alignright`, `aligncenter`, `alignnone`, `wp-caption`, `wp-caption-text`, `gallery*`, `current-menu-item`, `current_page_item`, `current-page-ancestor`, `current-post-ancestor`, `current-post-parent`, `current-menu-parent`, `menu-item-has-children`, `page-numbers`, `current`, `dots`, `breadcrumb_last`, `custom-background`, `screen-reader-text`, `wpcf7`, `gform_*`, `gfield*`, `ginput_*`, `validation_*`, `calendar_wrap`, `searchform`, `wp-video`, `wp-block-*`, `is-layout-*`.
 
 Open punt (fase 3): de omwikkeling van kernblokken krijgt een Engelse klasse. Voorstel: `gb-standard` blijft (Engels genoeg en zonder eigen CSS), plus `container no-padding`. Het alternatief `core-block` geeft geen voordeel.
+
+## 6b. Nieuw (bestonden niet in het oude thema)
+
+| Naam | Waar | Waarom |
+|---|---|---|
+| `site-title` | `#container-logo` | Sitetitel als tekst als er geen logo is (opdracht 5.8 punt 11) |
+| `#theme-credit` | footer | Regel "Thema door Samen Slim Scouting" (opdracht 5.8 punt 4) |
+| `sss-*` | beheer | Klassen van de instellingenpagina (`sss-settings`, `sss-brand`, `sss-help`, `sss-media-*`, `sss-social-*`, `sss-diagnostics`); alleen in `admin.css` |
 
 ## 7. Weggelaten (komen niet terug)
 

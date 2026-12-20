@@ -1,5 +1,7 @@
 # Inventaris van het oude thema "scoutingnl 2020" (1.7.10)
 
+> Fase 1: de instellingen zijn gebouwd met de sleutels hieronder. De notificatie is opgeslagen als twee losse sleutels (`notificationText`, `notificationLink`) in plaats van één groep. `mapTileUrl` en `githubUpdates` volgen in fase 3 en 5.
+
 Fase 0, concept. Bron: de uitgepakte map `reference/hansrochat-scouting-2020-7696afcbde3b/` (alleen gelezen) en de publieke site https://vrijheid.scouting.nl (81 pagina's uit `urls-vrijheid.txt`, de 404 en twee zoekpagina's, opgehaald op 20-12-2026).
 
 Beslissing per onderdeel:
@@ -44,7 +46,7 @@ Onderdelen met ⚠ wijken af van wat de opdracht (sectie 3 en 4) beschrijft, of 
 | | `copyright` | tekst | `copyright` | ⚠ Wordt alleen getoond als er social-mediabronnen zijn |
 | Menu | `menu_type` | `menu-top`/`menu-side`, ⚠ standaard `normaal` | `menuType` | ⚠ De ongeldige standaard geeft de `menu-side`-markup zonder klasse; nieuw: terugval op `menu-top` |
 | | `toon_zoekico` + `zoekpagina` | ja/nee + paginalink | `showSearchIcon`, `searchPage` | |
-| | `notificatie` (`tekst`, `link`) | groep | `notification` (`text`, `link`) | ⚠ Een ACF-groep is altijd "waar": `li.notify` staat er altijd, met `&nbsp;` als hij leeg is (ook live). Link: pagina, bericht of kalenderitem |
+| | `notificatie` (`tekst`, `link`) | groep | `notificationText`, `notificationLink` | ⚠ Een ACF-groep is altijd "waar": `li.notify` staat er altijd, met `&nbsp;` als hij leeg is (ook live). Link: pagina, bericht of kalenderitem |
 | | `toon_mailico` + `mailadres` | ja/nee + e-mail | `showMailIcon`, `mailAddress` | |
 | | `toon_belico` + `telefoonnummer` | ja/nee + tekst | `showPhoneIcon`, `phoneNumber` | |
 | Themakleuren | `hoofdkleur` | 6 keuzes, `green-main` | `primaryColor` | Waarde is direct een body-klasse |

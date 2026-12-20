@@ -1,0 +1,47 @@
+# Markup-pariteit
+
+Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expected-markup/`. "Gelijk" betekent: dezelfde elementen, volgorde en attributen, met de klassen uit `class-mapping.md`. Een bewuste afwijking staat erbij met de reden. Vergeleken door de templates te lezen, niet door ze uit te voeren (zie `not-verified.md`).
+
+## Fase 1
+
+| Onderdeel | Verwacht | Template | Uitkomst |
+|---|---|---|---|
+| Begin document, `<head>` | 01 | `header.php`, `inc/template-tags.php` | Bewuste afwijking (zie A1–A3) |
+| Kop `menu-top` | 02 | `header.php` | Gelijk, op A4 en A5 na |
+| Kop `menu-side` | 03 | `header.php` | Gelijk, op A4 en A5 na |
+| Menu, alle niveaus | 04 | `template-parts/main-menu.php`, `inc/class-sss-menu-walker.php` | Gelijk, op A5 tot en met A7 na |
+| Pagina | 09 | `page.php` | Gelijk, op A8 na; kruimelpad volgt in fase 2 |
+| Pagina met sidebar | 10 | `page-templates/page-sidebar.php`, `sidebar.php` | Gelijk, op A8 na |
+| Pagina met zoekformulier | 11 | `page-templates/page-search.php`, `template-parts/search-form.php` | Gelijk, op A9 na |
+| Bericht | 12 | `single.php` | Gelijk |
+| Archief | 13 | `archive.php`, `template-parts/archive-item.php` | Gelijk, op A10 en A11 na |
+| Paginering | 14b | `inc/template-tags.php` (`sss_paging`) | Gelijk, op A12 na |
+| Zoekresultaten | 15, 15b | `search.php`, `template-parts/search-item.php` | Gelijk, op A13 na |
+| 404 | 16, 26 | `404.php` | Bewuste afwijking (A14) |
+| Homepagina | 26 | `page-templates/homepage.php` | Gelijk; slider volgt in fase 2 |
+| Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
+| Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
+
+## Bewuste afwijkingen
+
+- **A1 Doctype:** in de modus `modern` een geldige `<!DOCTYPE html>` als eerste regel (standards mode). Alleen de tijdelijke modus `compatibel` zet `<html>` ervoor, zoals het oude thema. Reden: opdracht 5.4.
+- **A2 Head:** geen IE-conditionals, geen `X-UA-Compatible`, geen dubbele `Content-Type`-meta, geen vaste favicon en geen handmatige `<title>`. De titel komt van `title-tag`, het icoon van het WordPress-siteicoon. Reden: verouderd; opdracht 5.6 en 5.8 punt 10.
+- **A3 Body:** geen `data-template="base.twig"` (verboden term, geen functie). `wp_body_open()` staat direct na `<body>` (WordPress-standaard voor plugins).
+- **A4 Logo:** de afbeelding krijgt de sitenaam als `alt` (was leeg) en `width`/`height` van het bestand. Zonder logo staat de sitetitel als tekst in `span.site-title` (was `<img src="">`). Reden: toegankelijkheid, prestaties, opdracht 5.8 punt 11.
+- **A5 Menuknop en iconen:** `a#mobile-menu` krijgt `role="button"`, `aria-controls`, `aria-expanded` en `aria-label`; de iconen (`<i>`) krijgen `aria-hidden="true"`; de extra links (bellen, mailen, zoeken) krijgen een `aria-label`. De klik op de knop springt niet meer naar boven (`preventDefault`); de knop werkt ook met spatie en sluit met Escape. Reden: toegankelijkheid (AGENTS.md sectie 7).
+- **A6 Menuklassen:** de dubbele spaties in `class` vervallen. De volgorde van de WordPress-klassen kan iets anders zijn (bijvoorbeeld `menu-item-has-children` vóór `menu-item-{id}`), omdat WordPress ze zelf samenstelt; de klassen zelf zijn gelijk. Titels en URL's worden geëscaped.
+- **A7 Submenu met toetsenbord:** submenu's openen ook als een link erin focus heeft (`:focus-within`), niet alleen bij hover. Reden: toetsenbordbediening.
+- **A8 Uitgelichte afbeelding:** via `the_post_thumbnail()`, dus met de `alt` uit de mediabibliotheek, `width`, `height`, `srcset` en `sizes` (was alleen `src` en lege `alt`). Reden: toegankelijkheid en prestaties.
+- **A9 Zoekformulier:** het veld toont de huidige zoekterm (in het oude thema altijd leeg, door een fout), krijgt een `aria-label` en het formulier `role="search"`. Teksten zijn vertaalbaar.
+- **A10 Archiefbeeld zonder uitgelichte afbeelding:** geen `style` met de lege `background-image:url(  )`, maar alleen `<div class="image"></div>`. Zelfde uiterlijk (lege grijze vlak).
+- **A11 Archieftitel:** de h1 toont bij elk archief de naam (categorie, tag, auteur, datum, posttype), niet alleen bij categorieën. Het archief gebruikt de hoofdquery, dus auteurs- en datumarchieven tonen alleen hun eigen berichten (in het oude thema alle berichten met een lege h1).
+- **A12 Paginering:** `a.previous`/`a.next` (was `vorige`/`volgende`, klassenmapping). De paginanummers komen van `paginate_links()`: dezelfde klassen `page-number page-numbers` en `current`; de puntjes hebben `page-number page-numbers dots` (was `dots`) en de huidige pagina krijgt `aria-current="page"`. Hoeveel nummers rond de huidige pagina staan (WordPress-standaard: 2) kan afwijken van Timber.
+- **A13 Zoekresultaten:** de miniatuur gebruikt de maat `thumbnail` met `width="100" height="100"` en `loading="lazy"` (was een door Timber geschaalde kopie van 100 × 100). De telling is grammaticaal juist ("1 zoekresultaat", was "1 zoekresulaat").
+- **A14 404:** de gekozen pagina wordt nu echt getoond (in het oude thema niet, door een fout). Zonder gekozen pagina: h1 "Pagina niet gevonden" en een korte tekst. De markup (`#container-page.page.not-found > h1 + .item-image + #item-content`) is gelijk.
+- **A15 Copyright:** staat er ook zonder social media, als het is ingevuld (vraag V6). Een leeg copyright geeft geen lege `<p>` meer.
+- **A16 Merkregel:** nieuw `<p id="theme-credit">` onder het copyright, standaard aan, uit te zetten in de instellingen. Bij "uit" is de footer gelijk aan het oude thema.
+- **A17 Omwikkeling kernblokken:** alleen bovenliggende blokken (in de inhoud en in widgetgebieden) krijgen `<div class="gb-standard container no-padding">`; geneste blokken en lijst-items niet meer (vraag V8). Het oude thema wikkelde ook elk `<li>` in (ongeldige HTML). Gevolg op schermen tot 1024 px: geneste inhoud springt niet meer per niveau 1rem extra in. Of dat nagebootst moet worden, beslist de gebruiker na de vergelijking (fase 3). Een herbruikbaar blok (`core/block`) wordt zelf niet omwikkeld; de blokken erin wel.
+- **A18 Stylesheet:** de CSS staat in `assets/build/css/theme.css`, niet in `style.css`; `style.css` bevat alleen de themakop. Reden: de versie staat zo op één plek, en de gebouwde bestanden blijven buiten git.
+- **A19 Printstijlen:** het oude thema laadde zijn stylesheet met `media="screen"`, waardoor de printregels nooit werkten. Het nieuwe thema laadt de CSS voor alle media, dus de printregels werken nu.
+- **A20 Focusrand:** het oude thema haalde de focusrand overal weg (`*:focus { outline: none }`). Nu alleen als de browser geen focusrand zou tonen (`:focus:not(:focus-visible)`): voor muisgebruikers gelijk, toetsenbordgebruikers zien weer waar ze zijn.
+- **A21 Minder beweging:** bij `prefers-reduced-motion: reduce` staan animaties en overgangen (bijna) uit.
