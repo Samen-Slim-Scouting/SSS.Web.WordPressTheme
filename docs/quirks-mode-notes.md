@@ -16,4 +16,4 @@ Ik kan de pagina's niet renderen (geen WordPress). Hieronder staat welke regels 
 
 ## Wat de gebruiker vergelijkt
 
-Zie het testplan van fase 1: dezelfde pagina in de modus `modern` en `compatibel`, op 375, 768 en 1440 px, naast vrijheid.scouting.nl. Let vooral op de footer op korte pagina's, de ruimte onder het logo en onder afbeeldingen, en de hoogte van het menu.
+Zie het testplan van fase 1: dezelfde pagina op de testsite www.scouting-collect.nl in de modus `modern` en `compatibel`, op 375, 768 en 1440 px. Let vooral op de footer op korte pagina's, de ruimte onder het logo en onder afbeeldingen, en de hoogte van het menu.
