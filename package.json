@@ -1,0 +1,22 @@
+{
+	"name": "sss-wordpress",
+	"private": true,
+	"description": "WordPress themes and plugins by Samen Slim Scouting.",
+	"license": "GPL-2.0-or-later",
+	"workspaces": [
+		"themes/*",
+		"plugins/*"
+	],
+	"scripts": {
+		"build": "npm run build --workspaces --if-present",
+		"lint": "npm run lint --workspaces --if-present",
+		"check": "npm run check --workspaces --if-present",
+		"zip": "npm run zip --workspaces --if-present"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.1",
+		"playwright": "^1.66.1",
+		"sass": "^2.2.0",
+		"yazl": "^3.3.1"
+	}
+}

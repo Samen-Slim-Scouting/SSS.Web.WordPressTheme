@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<ruleset name="Samen Slim Scouting">
+	<description>WordPress Coding Standards and PHP 8.0 compatibility.</description>
+
+	<file>themes</file>
+	<file>plugins</file>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/assets/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.0-"/>
+	<config name="minimum_wp_version" value="7.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="samen-slim-scouting"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The prefix sss is fixed by the project (AGENTS.md); it is short on purpose. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed">
+		<severity>0</severity>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="sss"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

@@ -12,3 +12,8 @@ Thumbs.db
 *.log
 .env
 .claude/settings.local.json
+
+# Built theme and plugin files (they go into the release zip)
+/themes/*/assets/build/
+/plugins/*/assets/build/
+/composer.lock
