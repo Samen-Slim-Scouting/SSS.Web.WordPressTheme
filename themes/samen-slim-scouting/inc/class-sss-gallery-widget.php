@@ -121,7 +121,7 @@ class SSS_Gallery_Widget extends WP_Widget {
 		<div class="sss-gallery-field">
 			<p><?php esc_html_e( 'Afbeeldingen:', 'samen-slim-scouting' ); ?></p>
 			<input class="sss-gallery-ids" type="hidden" name="<?php echo esc_attr( $this->get_field_name( 'images' ) ); ?>" value="<?php echo esc_attr( implode( ',', $instance['images'] ) ); ?>">
-			<ul class="sss-gallery-preview" style="display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;">
+			<ul class="sss-gallery-preview" style="display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;padding:0;list-style:none;">
 				<?php foreach ( $instance['images'] as $image_id ) : ?>
 					<li>
 						<?php

@@ -117,3 +117,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 4.2 (widgets)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de widgets in het blokgebaseerde widgetscherm (als "verouderde widget"), in de Customizer en in het klassieke widgetscherm; de keuzelijsten en het opslaan van de volgorde; het kiezen en wissen van afbeeldingen met de mediabibliotheek; de uitvoer in de footer en de sidebar.
+
+## Fase 4.2.1 (herstel galerij)
+
+- Gelezen, gebouwd en statisch gecontroleerd (de regel staat in de gebouwde `theme.css`); nog niet in WordPress gezien: de galerij zonder stippen in de footer en het formulier zonder stippen.

@@ -1,6 +1,11 @@
 # Changelog
 
-## 2.0.22 (in ontwikkeling)
+## 2.0.23 (in ontwikkeling)
+
+### Fase 4.2.1: herstel galerij
+
+- De galerij in de footer heeft geen opsommingstekens en geen inspringing meer; de afbeeldingen beginnen op de linkerkant van de widget.
+- De voorbeeldafbeeldingen in het formulier van de Galerij-widget staan zonder opsommingstekens.
 
 ### Fase 4.2: widgets
 

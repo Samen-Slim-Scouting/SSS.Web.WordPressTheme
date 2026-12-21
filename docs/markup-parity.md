@@ -122,3 +122,4 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Alleen gepubliceerde pagina's en berichten verschijnen als link (oud: elk gekozen object).
   - Galerij: geen `chocolat-container`, `chocolat-image` en `lazyload` (de lightbox werd nergens geladen); wel `rel="noopener"`, `width`/`height` en `loading="lazy"`. De `alt` is de alternatieve tekst van de afbeelding, of anders de titel van de afbeelding (oud: altijd leeg). Reden: de afbeelding is de enige inhoud van de link, dus zonder `alt` heeft de link geen naam (toegankelijkheid).
   - Titel en subtitel worden geëscaped (oud niet).
+  - Galerij in de footer: geen opsommingstekens en geen inspringing (`list-style: none; padding: 0`); de algemene stijl `.widget ul` gaf oud een stip per rij en 1rem inspringing. Besluit van de gebruiker na de test van fase 4.2 (21-12-2026). De links houden hun stip.
