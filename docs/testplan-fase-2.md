@@ -60,8 +60,8 @@ Vergelijk met de oude site (Yoast). Het kruimelpad staat direct boven de inhoud,
 | Subpagina (bijvoorbeeld onder "Wat kan") | Home » Wat kan … » Subpagina |
 | Bericht | Home » Titel |
 | Categorie | Home » (oudercategorie ») Categorie |
-| Zoeken naar "kamp" | Home » Je zocht naar "kamp" |
-| Niet-bestaand adres | Home » Pagina niet gevonden |
+| Zoeken naar "kamp" | Home » Je zocht naar kamp (sinds 2.1) |
+| Niet-bestaand adres | Home » 404-fout: pagina niet gevonden (sinds 2.1) |
 | Voorpagina | geen kruimelpad |
 
 ## 7. Opruimen

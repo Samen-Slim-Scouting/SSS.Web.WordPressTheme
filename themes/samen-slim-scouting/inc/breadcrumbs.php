@@ -36,10 +36,10 @@ function sss_breadcrumb_items(): array {
 	};
 
 	if ( is_404() ) {
-		$items[] = $link( __( 'Pagina niet gevonden', 'samen-slim-scouting' ), '' );
+		$items[] = $link( __( '404-fout: pagina niet gevonden', 'samen-slim-scouting' ), '' );
 	} elseif ( is_search() ) {
 		/* translators: %s: the search term. */
-		$items[] = $link( sprintf( __( 'Je zocht naar "%s"', 'samen-slim-scouting' ), get_search_query( false ) ), '' );
+		$items[] = $link( sprintf( __( 'Je zocht naar %s', 'samen-slim-scouting' ), get_search_query( false ) ), '' );
 	} elseif ( is_page() ) {
 		$page_id = (int) get_queried_object_id();
 		foreach ( array_reverse( get_post_ancestors( $page_id ) ) as $ancestor ) {

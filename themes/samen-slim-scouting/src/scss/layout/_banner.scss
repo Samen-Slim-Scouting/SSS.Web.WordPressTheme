@@ -27,3 +27,21 @@
 		text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
 	}
 }
+
+// Not in the original: there the 5rem heading broke words and overflowed
+// on small screens. Same steps as the slider heading.
+@media #{$screen-mddown} {
+
+	#banner h1 {
+		font-size: 2.5rem;
+		max-width: 80%;
+	}
+}
+
+@media #{$screen-xsm} {
+
+	#banner h1 {
+		font-size: 2rem;
+		max-width: 90%;
+	}
+}

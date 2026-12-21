@@ -26,6 +26,9 @@ import { __, sprintf } from '@wordpress/i18n';
 const HOMEPAGE_TEMPLATE = 'page-templates/homepage.php';
 
 const BANNER_DEFAULTS = { show: false, imageId: 0, heading: '', type: 'low' };
+// Space between the fields of a panel.
+const FIELDS_STYLE = { display: 'grid', gap: 16, marginTop: 16 };
+
 const SLIDER_DEFAULTS = {
 	show: false,
 	type: 'slider',
@@ -117,7 +120,7 @@ function BannerPanel() {
 				__nextHasNoMarginBottom
 			/>
 			{ banner.show && (
-				<>
+				<div style={ FIELDS_STYLE }>
 					<ImageField
 						id="sss-banner-image"
 						label={ __(
@@ -155,7 +158,7 @@ function BannerPanel() {
 						] }
 						onChange={ ( type ) => update( { type } ) }
 					/>
-				</>
+				</div>
 			) }
 		</PluginDocumentSettingPanel>
 	);
@@ -193,7 +196,7 @@ function SliderPanel() {
 				__nextHasNoMarginBottom
 			/>
 			{ slider.show && (
-				<>
+				<div style={ FIELDS_STYLE }>
 					<RadioControl
 						label={ __( 'Type', 'samen-slim-scouting' ) }
 						selected={ slider.type }
@@ -325,7 +328,7 @@ function SliderPanel() {
 							{ __( 'Slide toevoegen', 'samen-slim-scouting' ) }
 						</Button>
 					) }
-				</>
+				</div>
 			) }
 		</PluginDocumentSettingPanel>
 	);

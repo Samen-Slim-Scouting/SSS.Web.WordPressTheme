@@ -1,8 +1,14 @@
 # Changelog
 
-## 2.0.3 (in ontwikkeling)
+## 2.0.4 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 2.1: herstelronde
+
+- De kop van de banner wordt kleiner op tablet (2,5 rem) en mobiel (2 rem), zoals de kop van de slider; op mobiel breken woorden niet meer en scrolt de pagina niet meer opzij.
+- Kruimelpad: "404-fout: pagina niet gevonden" en "Je zocht naar x", gelijk aan de Nederlandse teksten van Yoast SEO op de oude site.
+- Editorpaneel: ruimte tussen de velden.
 
 ### Fase 2: banner, slider en kruimelpad
 
