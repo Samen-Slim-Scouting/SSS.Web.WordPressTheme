@@ -47,6 +47,7 @@ require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/queries.php';
 require_once __DIR__ . '/inc/block-wrap.php';
 require_once __DIR__ . '/inc/editor.php';
+require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/class-sss-menu-walker.php';
 require_once __DIR__ . '/inc/meta.php';
 require_once __DIR__ . '/inc/page-head.php';

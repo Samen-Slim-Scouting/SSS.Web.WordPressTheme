@@ -24,6 +24,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Banner | 07a, 07b | `template-parts/banner.php`, `inc/page-head.php` | Gelijk, op A28 na |
 | Kruimelpad | 08 | `inc/breadcrumbs.php` | Gelijk aan de oude site, op A29 na |
 | Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
+| Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
 
@@ -61,3 +62,10 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 - **A30 Bannerkop op kleine schermen (fase 2.1):** `#banner h1` krijgt tot 1024 px 2,5 rem (max. 80 %) en tot 575 px 2 rem (max. 90 %), dezelfde stappen als de kop van de slider. Het oude thema hield 5 rem op elk scherm; op 375 px braken woorden en scrolde de pagina 141 px opzij (gevonden bij de test van fase 2).
 - **A31 Editorstijl (fase 3.0):** het oude `gb-editor-styles.css` had drie regels: kolommen als flex, een rode rand om elke kolom (een ontwikkelrestje) en `.wp-block` 90 % breed tot 1100 px. Het nieuwe `editor.css` toont de lettertypen, tekstgrootte, koppen en linkkleur van de voorkant en zet `.wp-block` op 1140 px (de containerbreedte); kolommen gebruiken de opmaak van WordPress zelf. De linkkleur volgt de hoofdkleur uit de instellingen. Brede en volle uitlijning (`alignwide`, `alignfull`) biedt het thema niet aan, net als het oude thema (geen `align-wide`).
 - **A32 Knoptekst (fase 3.0.3):** knoppen (knopblok, downloadknop van het bestandsblok) zonder eigen tekstkleur krijgen witte tekst (`.wp-element-button:not(.has-text-color)`), ook in de editor. In het oude thema won de linkkleur (`body.<kleur>-main a`), wat blauwe tekst op een donkergrijze of gekleurde knop gaf. Knoppen met een ingestelde tekstkleur (zoals alle knoppen op scouting-collect.nl) blijven gelijk. Besluit van de gebruiker (21-12-2026).
+- **A33 Callout (fase 3.1):** blok `sss/callout` (was `acf/callout-block`), markup gelijk aan `expected-markup/21` met `beeld` → `image` en de knopkleur `groen` → `green`. Bewuste verschillen:
+  - `id="gb-callout-N"` komt van `wp_unique_id()` (uniek per pagina; het oude ACF-blok-ID bestaat niet meer). Geen CSS of script gebruikt het.
+  - Eigen beeld via `wp_get_attachment_image()`: met de `alt` uit de mediabibliotheek, `width`, `height`, `srcset` en `loading="lazy"` (was `alt=""` en alleen `src`). Een icoon krijgt `width`, `height` en `loading="lazy"`; de `alt` blijft leeg, omdat het icoon versiering is.
+  - De tekst is een of meer alinea's of lijsten (binnenblokken) in plaats van een wysiwyg-veld; de uitvoer is dezelfde HTML (`<p>`, `<ul>`).
+  - Een nieuw blok begint met het icoon kompas; in het oude blok stond er standaard niets. "Geen" is te kiezen.
+  - De knop verschijnt alleen met een link, zoals in het oude blok.
+  - De CSS staat in `theme.css` (zoals in het oude thema) en in `editor.css`; in de editor is er geen bewegende skyline.

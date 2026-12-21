@@ -1,0 +1,115 @@
+<?php
+/**
+ * The theme's own blocks: the block category, registration of the built
+ * blocks in assets/build/blocks/ and small helpers for render.php.
+ *
+ * @package   Samen_Slim_Scouting
+ * @author    Samen Slim Scouting
+ * @copyright 2026 Samen Slim Scouting B.V.
+ * @license   GPL-2.0-or-later
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Names of the built blocks (folders in assets/build/blocks/).
+ *
+ * @return string[]
+ */
+function sss_block_names(): array {
+	return array( 'callout' );
+}
+
+/**
+ * Registers the blocks.
+ */
+function sss_register_blocks(): void {
+	foreach ( sss_block_names() as $name ) {
+		$path = get_template_directory() . '/assets/build/blocks/' . $name;
+		if ( file_exists( $path . '/block.json' ) ) {
+			register_block_type( $path );
+		}
+	}
+}
+add_action( 'init', 'sss_register_blocks' );
+
+/**
+ * Adds the block category "Samen Slim Scouting" at the top.
+ *
+ * @param mixed $categories Block categories.
+ * @return mixed
+ */
+function sss_block_category( $categories ) {
+	if ( ! is_array( $categories ) ) {
+		return $categories;
+	}
+
+	array_unshift(
+		$categories,
+		array(
+			'slug'  => 'samen-slim-scouting',
+			'title' => __( 'Samen Slim Scouting', 'samen-slim-scouting' ),
+			'icon'  => null,
+		)
+	);
+
+	return $categories;
+}
+add_filter( 'block_categories_all', 'sss_block_category' );
+
+/**
+ * Gives the block editor scripts the theme URL and the main colour, for
+ * the icon picker and the colour of the block previews.
+ */
+function sss_block_editor_data(): void {
+	$data = array(
+		'url'       => get_template_directory_uri(),
+		'mainColor' => (string) sss_get_setting( 'primaryColor' ),
+	);
+
+	wp_add_inline_script( 'wp-blocks', 'window.sssTheme = ' . wp_json_encode( $data ) . ';', 'before' );
+}
+add_action( 'enqueue_block_editor_assets', 'sss_block_editor_data' );
+
+/**
+ * The callout icons: file name (without .png) => width and height.
+ * The labels are in the block editor (src/blocks/callout/edit.js).
+ *
+ * @return array<string, array{0: int, 1: int}>
+ */
+function sss_callout_icons(): array {
+	return array(
+		'axe'          => array( 425, 637 ),
+		'buoy'         => array( 425, 452 ),
+		'gps'          => array( 425, 638 ),
+		'carabiners'   => array( 425, 285 ),
+		'wood'         => array( 425, 425 ),
+		'compass'      => array( 425, 370 ),
+		'lamp'         => array( 425, 638 ),
+		'rope'         => array( 425, 283 ),
+		'flashlight'   => array( 425, 292 ),
+		'pocket-knife' => array( 425, 340 ),
+	);
+}
+
+/**
+ * Returns the button of a block as HTML, or '' without a URL.
+ * Markup as in the original theme: <a class="btn {colour}" href="…">text</a>.
+ *
+ * @param mixed $button Block attribute {text, url, color}.
+ */
+function sss_block_button( $button ): string {
+	$button = is_array( $button ) ? $button : array();
+	$url    = is_string( $button['url'] ?? null ) ? trim( $button['url'] ) : '';
+
+	if ( '' === $url ) {
+		return '';
+	}
+
+	$color = in_array( $button['color'] ?? '', array( 'blue', 'green', 'black' ), true ) ? $button['color'] : 'blue';
+	$text  = is_string( $button['text'] ?? null ) ? $button['text'] : '';
+
+	return '<a class="btn ' . esc_attr( $color ) . '" href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>';
+}

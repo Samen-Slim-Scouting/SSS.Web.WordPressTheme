@@ -58,3 +58,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 
 - Gemeten vóór de installatie van 3.0 (met 2.0.4; de omwikkeling is niet gewijzigd): op de 12 pagina's van scouting-collect.nl, 376 blokken op 1440 en 375 px. Alle verschillen vallen onder A17 (knoppen niet over de volle kolombreedte; geen extra inspringing op mobiel).
 - De editorstijl (`editor.css`, linkkleur via `block_editor_settings_all`) is gelezen en gebouwd, nog niet in de editor gezien.
+
+## Fase 3.1 (blok Callout)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok en de categorie, het editorvoorbeeld (iconenkiezer, mediakiezer, titel, tekst, knop), de uitvoer van `render.php`, de skyline-achtergrond per hoofdkleur en de URL van de skyline in `editor.css`.

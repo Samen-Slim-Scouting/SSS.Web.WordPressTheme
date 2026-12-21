@@ -1,0 +1,82 @@
+// Callout block, ported from components/_gutenberg.scss and the main
+// colour loop in common/_colors.scss. In the editor the canvas body has no
+// colour class, so the preview carries .sss-preview-{colour} itself.
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/placeholders";
+
+.gb-callout {
+	background-color: $green;
+	margin: $space-double 0;
+
+	&::before {
+		animation: animated-background 10000s linear infinite;
+		background-color: #fff;
+		background-image: url("#{$path-images}/bg-skyline.png");
+		background-position: top center;
+		background-repeat: repeat-x;
+		border-bottom: 4rem solid $green;
+		content: "";
+		display: block;
+		height: 400px;
+		width: 100%;
+	}
+
+	.callout {
+		color: #fff;
+		display: grid;
+		gap: $space-double;
+		grid-template-areas: "image content";
+		grid-template-columns: 1fr 2fr;
+		grid-template-rows: auto;
+		margin-bottom: $space-double;
+		margin-top: -250px;
+
+		.image {
+			grid-area: image;
+		}
+
+		.content {
+			grid-area: content;
+		}
+
+		h5 {
+			color: #fff;
+			display: block;
+			font-family: $font-heading;
+			font-size: 2rem;
+			font-weight: 700;
+		}
+
+		.btn {
+			@extend %btn;
+		}
+
+		@media #{$screen-mddown} {
+			grid-template-areas:
+				"image"
+				"content";
+			grid-template-columns: 1fr;
+
+			.image {
+				text-align: center;
+			}
+		}
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+
+	body.#{$name} .gb-callout,
+	.gb-callout.sss-preview-#{$name} {
+		background-color: $hex;
+		border-bottom-color: $hex;
+
+		&::before {
+			background-image: url("#{$path-images}/bg-skyline-#{$name}.png");
+			border-bottom-color: $hex;
+		}
+	}
+}

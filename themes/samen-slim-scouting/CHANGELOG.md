@@ -1,8 +1,13 @@
 # Changelog
 
-## 2.0.8 (in ontwikkeling)
+## 2.0.9 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.1: blok Callout
+
+- Nieuw blok **Callout** in de blokcategorie "Samen Slim Scouting": een vlak in de hoofdkleur met de bewegende skyline, links een afbeelding (eigen beeld of een van de 10 iconen van het thema) en rechts een titel, tekst en een knop (blauw, groen of zwart).
+- De blokcategorie "Samen Slim Scouting" staat bovenaan in de blokkenlijst.
 
 ### Fase 3.0.3: knoptekst
 

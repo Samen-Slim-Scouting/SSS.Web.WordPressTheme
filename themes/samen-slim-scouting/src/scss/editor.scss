@@ -6,6 +6,7 @@
 @use "abstracts/placeholders";
 @use "base/fonts";
 @use "base/typography";
+@use "blocks/callout";
 
 body {
 	@extend %font;

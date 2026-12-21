@@ -42,6 +42,12 @@ In de blokeditor staat rechts, onder *Bericht* of *Pagina*, een paneel:
 
 - **Banner** (berichten en pagina's, behalve met de template "Homepagina"): "Banner tonen", een achtergrondbeeld (zonder eigen beeld gebruikt het thema het standaard bannerbeeld uit *Beelden*), een kop en het type Hoog (580 px) of Laag (380 px). Categoriearchieven tonen altijd een lage banner met het standaard bannerbeeld.
 - **Slider** (pagina's met de template "Homepagina", alleen zichtbaar als die pagina de voorpagina is): "Slider tonen" en het type **Slider** (slides met elk een beeld en een kop; bij meer dan één slide wisselen ze elke 5 seconden) of **Video** (de video van het thema met een kop). Met de Tab-toets verschijnt een knop "Pauzeren". Bezoekers die in hun systeem minder beweging hebben gekozen, zien geen wisselende slides en geen automatisch startende video.
+### Blokken
+
+In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
+
+- **Callout:** een vlak in de hoofdkleur met links een afbeelding en rechts een titel, tekst en een knop. Kies rechts onder *Afbeelding* een van de 10 iconen of zet "Eigen beeld" aan voor een afbeelding uit de mediabibliotheek. Onder *Knop* staan de tekst, de link en de kleur; zonder link is er geen knop.
+
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 
 ## Overstappen van scoutingnl 2020

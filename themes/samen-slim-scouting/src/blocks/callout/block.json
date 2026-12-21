@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sss/callout",
+	"title": "Callout",
+	"category": "samen-slim-scouting",
+	"description": "Blok in de hoofdkleur met links een afbeelding en rechts een titel, tekst en een knop.",
+	"keywords": [ "tekst", "blok", "ankeiler", "callout", "cta" ],
+	"textdomain": "samen-slim-scouting",
+	"icon": "megaphone",
+	"attributes": {
+		"useCustomImage": {
+			"type": "boolean",
+			"default": false
+		},
+		"imageId": {
+			"type": "integer",
+			"default": 0
+		},
+		"icon": {
+			"type": "string",
+			"enum": [ "", "axe", "buoy", "gps", "carabiners", "wood", "compass", "lamp", "rope", "flashlight", "pocket-knife" ],
+			"default": "compass"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"button": {
+			"type": "object",
+			"default": {
+				"text": "",
+				"url": "",
+				"color": "blue"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": true
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
