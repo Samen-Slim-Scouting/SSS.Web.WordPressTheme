@@ -1,6 +1,12 @@
 # Changelog
 
-## 2.0.21 (in ontwikkeling)
+## 2.0.22 (in ontwikkeling)
+
+### Fase 4.2: widgets
+
+- Nieuwe widget **Pagina's en berichten**: titel, subtitel en een lijst met links naar gekozen pagina's en berichten, in een vaste volgorde.
+- Nieuwe widget **Galerij**: titel, subtitel en kleine afbeeldingen die naar de grote afbeelding linken. De afbeeldingen kies je met de mediabibliotheek.
+- Beide werken in de footer en in de sidebar, met dezelfde markup als het oude thema, maar zonder ACF.
 
 ### Fase 4.1.1: herstel datumpaneel
 

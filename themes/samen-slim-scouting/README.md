@@ -2,7 +2,7 @@
 
 Een WordPress-thema voor scoutingverenigingen, aangeboden door [Samen Slim Scouting](https://samenslimscouting.nl). Het thema ziet eruit en werkt zoals het Scouting Nederland-thema "scoutingnl 2020", maar vereist geen enkele plugin.
 
-> **Status: in ontwikkeling (fase 1 van 5).** Deze versie bevat het skelet: instellingen, menu's, kleuren, de templates voor pagina's, berichten, archieven, zoeken en 404, en de footer. Banner, slider, kruimelpad, de zes blokken, kalenderitems en de widgets volgen in de volgende fasen.
+> **Status: in ontwikkeling (fase 4 van 5).** Deze versie bevat de instellingen, menu's, kleuren, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems en de twee widgets. De afronding volgt in fase 5.
 
 ## Over Samen Slim Scouting
 
@@ -59,6 +59,10 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 - **Activiteitenkalender:** de komende activiteiten uit de kalenderitems (vanaf vandaag, de eerstvolgende bovenaan en uitgelicht), met de datum en de titel als link. Kies rechts onder *Instellingen* de kop (leeg laten geeft "Komende activiteiten") en het aantal (1 tot 20, standaard 5). Zonder komende activiteiten staat er "Er zijn geen komende activiteiten.". Het posttype Kalenderitems komt in een volgende versie.
 
 - **Kalenderitems:** in het beheer onder *Kalenderitems* (onder Berichten). Kies bij elk item rechts in de zijbalk onder *Datum activiteit* de dag van de activiteit (niet de publicatiedatum erboven); zonder datum staat het item niet in de kalender. De pagina `/kalenderitems/` toont de komende activiteiten; `/kalenderitems/2026/12/` (of een jaar of een dag) de activiteiten van die periode. Werken de adressen niet (een "pagina niet gevonden"), sla dan eenmaal *Instellingen → Permalinks* op.
+
+- **Widgets** (*Weergave → Widgets*, gebied *Footer-widgets* of *Sidebar-widgets*):
+  - *Pagina's en berichten*: een titel, een subtitel en links naar gekozen pagina's en berichten. Kies ze op volgorde in de keuzelijsten; na het opslaan verschijnen er nieuwe lege regels (tot 20 links). In de lijst staan alle pagina's en de 100 nieuwste berichten.
+  - *Galerij*: een titel, een subtitel en kleine afbeeldingen (tot 40), elk met een link naar de grote afbeelding in een nieuw tabblad. Kies ze met *Afbeeldingen kiezen*. Vul in de mediabibliotheek bij elke afbeelding een alternatieve tekst in; anders gebruikt het thema de titel van de afbeelding.
 
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 

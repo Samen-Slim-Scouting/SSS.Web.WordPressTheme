@@ -52,6 +52,7 @@ require_once __DIR__ . '/inc/map.php';
 require_once __DIR__ . '/inc/class-sss-menu-walker.php';
 require_once __DIR__ . '/inc/meta.php';
 require_once __DIR__ . '/inc/events.php';
+require_once __DIR__ . '/inc/widgets.php';
 require_once __DIR__ . '/inc/page-head.php';
 require_once __DIR__ . '/inc/breadcrumbs.php';
 require_once __DIR__ . '/inc/template-tags.php';

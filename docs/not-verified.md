@@ -113,3 +113,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 4.1.1 (herstel datumpaneel)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de nieuwe paneelnaam en het vanzelf openklappen zonder datum (en dat het paneel dicht blijft als het item al een datum heeft en de redacteur het had dichtgeklapt).
+
+## Fase 4.2 (widgets)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de widgets in het blokgebaseerde widgetscherm (als "verouderde widget"), in de Customizer en in het klassieke widgetscherm; de keuzelijsten en het opslaan van de volgorde; het kiezen en wissen van afbeeldingen met de mediabibliotheek; de uitvoer in de footer en de sidebar.

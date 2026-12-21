@@ -46,7 +46,8 @@ const code = files.filter( ( f ) => /\.(php|js|mjs|scss|css|json)$/.test( f ) &&
 // Forbidden terms.
 const forbidden = [ 'get_field', 'acf_', 'Timber', 'Twig', 'Puc_', 'tgmpa', 'yoast_', 'wpseo_', 'bitbucket', 'consumer_key', 'consumer_secret', 'reference/', 'scoutingnl_', 'support.scouting.nl', 'AIza' ];
 for ( const file of code ) {
-	const text = readFileSync( file, 'utf8' );
+	// WP_Widget::get_field_id() and get_field_name() are WordPress core, not ACF.
+	const text = readFileSync( file, 'utf8' ).replace( /->get_field_(?:id|name)\s*\(/g, '' );
 	for ( const term of forbidden ) {
 		if ( text.toLowerCase().includes( term.toLowerCase() ) ) {
 			errors.push( `Forbidden term "${ term }" in ${ rel( file ) }` );

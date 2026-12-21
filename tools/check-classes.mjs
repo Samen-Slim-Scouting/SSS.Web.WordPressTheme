@@ -38,6 +38,11 @@ const markupOnly = new Set( [
 	// WordPress.
 	'alignleft', 'alignright', 'aligncenter', 'alignnone', 'screen-reader-text',
 	'page-numbers', 'current', 'dots',
+	// Widget output without own CSS (same as the original theme).
+	'footer-links', 'footer-gallery',
+	// Widget forms in the admin: WordPress admin classes and the gallery form hooks.
+	'widefat', 'description', 'button', 'button-link', 'button-link-delete',
+	'sss-gallery-field', 'sss-gallery-ids', 'sss-gallery-preview', 'sss-gallery-choose', 'sss-gallery-clear',
 ] );
 
 // Classes and IDs set by PHP or JS at run time, so not visible as a static
@@ -52,7 +57,7 @@ const dynamicNames = [
 ];
 
 // Files that are not front-end markup.
-const skipFiles = [ 'inc/settings-page.php', 'inc/settings.php', 'functions.php', 'src/js/editor.js' ];
+const skipFiles = [ 'inc/settings-page.php', 'inc/settings.php', 'functions.php', 'src/js/editor.js', 'src/js/widgets.js' ];
 
 /**
  * Lists files below a folder.

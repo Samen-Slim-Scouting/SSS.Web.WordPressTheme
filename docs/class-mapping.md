@@ -126,6 +126,7 @@ Open punt (fase 3): de omwikkeling van kernblokken krijgt een Engelse klasse. Vo
 | `sss-url-input` | blokken, alleen in de zijbalk van de editor | Maakt het linkveld van een blokknop zo breed als de zijbalk (inline stijl in `inc/blocks.php`) |
 | `date-label` | blok Activiteitenkalender | De datum vóór de titel van een activiteit |
 | `no-events` | blok Activiteitenkalender | Melding als er geen komende activiteiten zijn |
+| `sss-gallery-*` | widget Galerij, alleen in het beheer | Haakjes voor het script van het formulier (`sss-gallery-field`, `-ids`, `-preview`, `-choose`, `-clear`) |
 | `sss-pause` | `#container-slider`, `#container-video` | Pauzeknop voor slider en video, alleen zichtbaar bij toetsenbordfocus (A26) |
 | `sss-*` | beheer | Klassen van de instellingenpagina (`sss-settings`, `sss-brand`, `sss-help`, `sss-media-*`, `sss-social-*`, `sss-diagnostics`); alleen in `admin.css` |
 

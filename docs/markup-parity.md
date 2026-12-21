@@ -30,6 +30,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Blok Kaart | 23 | `src/blocks/map/`, `inc/map.php`, `src/js/map.js` | Gelijk, op A38 na |
 | Blok Activiteitenkalender | - (ontwerp D3 in `fase-0-vragen.md`) | `src/blocks/calendar/`, `sss_upcoming_events()` in `inc/blocks.php` | Nieuw (A39) |
 | Kalenderitems: archief en datumarchieven | 14 | `inc/events.php`, `template-parts/archive-item.php` | Gelijk, op A40 na |
+| Widgets Pagina's en berichten, Galerij | 25 | `inc/class-sss-links-widget.php`, `inc/class-sss-gallery-widget.php`, `inc/widgets.php` | Gelijk, op A41 na |
 | Blok Nieuws items | 22 | `src/blocks/news-items/`, `sss_news_items()` in `inc/blocks.php` | Gelijk, op A37 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
@@ -116,3 +117,8 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - De datumarchieven gebruiken een eigen query-var `sss_period` in plaats van `year`/`monthnum`/`day`, zodat WordPress niet op de publicatiedatum filtert.
   - Het kruimelpad heeft een tussenstap "Kalender" (link naar het archief).
   - Geen bannerpaneel bij kalenderitems, net als oud (inventaris sectie 3).
+- **A41 Widgets (fase 4.2):** `sss_links` "Pagina's en berichten" (was `acf_posts_widget`) en `sss_gallery` "Galerij" (was `acf_gallery_widget`). Markup gelijk aan `expected-markup/25` (nieuw). Bewuste verschillen:
+  - Subtitel, links en afbeeldingen zijn instellingen van de widget zelf in plaats van ACF-velden. De links kies je in keuzelijsten op volgorde (tot 20; alle gepubliceerde pagina's en de 100 nieuwste berichten), de afbeeldingen met de mediabibliotheek (tot 40).
+  - Alleen gepubliceerde pagina's en berichten verschijnen als link (oud: elk gekozen object).
+  - Galerij: geen `chocolat-container`, `chocolat-image` en `lazyload` (de lightbox werd nergens geladen); wel `rel="noopener"`, `width`/`height` en `loading="lazy"`. De `alt` is de alternatieve tekst van de afbeelding, of anders de titel van de afbeelding (oud: altijd leeg). Reden: de afbeelding is de enige inhoud van de link, dus zonder `alt` heeft de link geen naam (toegankelijkheid).
+  - Titel en subtitel worden geëscaped (oud niet).
