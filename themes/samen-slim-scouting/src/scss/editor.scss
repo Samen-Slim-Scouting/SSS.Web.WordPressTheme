@@ -28,3 +28,8 @@ a {
 .wp-block {
 	max-width: 1140px;
 }
+
+// Same rule as components/_wp-classes.scss.
+.wp-element-button:not(.has-text-color) {
+	color: #fff;
+}

@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.0.7 (in ontwikkeling)
+## 2.0.8 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.0.3: knoptekst
+
+- Knoppen zonder eigen tekstkleur hebben witte tekst (was de linkkleur, slecht leesbaar op een donkere of gekleurde knop), op de site en in de editor.
 
 ### Fase 3.0.2: herstel
 

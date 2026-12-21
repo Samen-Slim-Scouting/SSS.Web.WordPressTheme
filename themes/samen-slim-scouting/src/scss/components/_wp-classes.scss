@@ -58,3 +58,10 @@
 		}
 	}
 }
+
+// Buttons (button block, file block) without a text colour of their own:
+// white text, as WordPress intends. Without this rule the theme link colour
+// (body.<colour>-main a) wins and gives blue text on a dark button.
+.wp-element-button:not(.has-text-color) {
+	color: #fff;
+}
