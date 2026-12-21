@@ -42,7 +42,7 @@ De voorpagina moet de template **Homepagina** hebben.
 5. Druk op de site op Tab tot de focus in de slider komt.
    **Je ziet:** rechtsonder een knop "Pauzeren". Enter stopt de slider en de knop heet dan "Afspelen"; nogmaals Enter laat hem weer lopen.
 6. Zet het type op **Video**, vul een kop in en sla op.
-   **Je ziet:** de video van het thema over de volle breedte (680 px hoog op 1440 px, 500 px op 768 px, 300 px op 375 px), zonder geluid, in een lus, met de kop eroverheen. Vergelijk met de oude site als daar de video aan staat.
+   **Je ziet:** de video van het thema over de volle breedte (680 px hoog op 1440 px, 500 px op 800–1024 px, 400 px op 768 px, 300 px op 375 px), zonder geluid, in een lus, met de kop eroverheen. Vergelijk met de oude site als daar de video aan staat.
 7. Tab naar de knop "Pauzeren" in de video.
    **Je ziet:** de video stopt en start met de knop.
 

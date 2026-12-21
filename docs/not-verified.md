@@ -47,3 +47,4 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 - `prefers-reduced-motion`: geen wisselende slides en een stilstaande video.
 - Het kruimelpad bij kalenderitems (posttype-archief) is pas te testen als het posttype voor kalenderitems bestaat (latere fase); de regel staat er al.
 - De vertalingen van het editorscript (`wp_set_script_translations`) werken pas met een JSON-vertaalbestand; er is nog geen vertaling, de teksten zijn al Nederlands.
+- Na de test op de testsite (zie `testrapport-fase-2-claude.md`) zijn alle punten hierboven gemeten, behalve de knoppen Omhoog, Omlaag en Slide verwijderen in de editor en `debug.log` (`WP_DEBUG` staat uit). De vertalingen van het editorscript blijven open.
