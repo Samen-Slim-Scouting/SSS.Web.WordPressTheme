@@ -2,7 +2,7 @@
 
 Een WordPress-thema voor scoutingverenigingen, aangeboden door [Samen Slim Scouting](https://samenslimscouting.nl). Het thema ziet eruit en werkt zoals het Scouting Nederland-thema "scoutingnl 2020", maar vereist geen enkele plugin.
 
-> **Status: in ontwikkeling (fase 4 van 5).** Deze versie bevat de instellingen, menu's, kleuren, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems en de twee widgets. De afronding volgt in fase 5.
+> **Status: in ontwikkeling (fase 5 van 5).** Deze versie bevat de instellingen, menu's, kleuren, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems, de twee widgets en de updatecontrole via GitHub. Vertalingen, toegankelijkheid en de definitieve documentatie volgen.
 
 ## Over Samen Slim Scouting
 
@@ -34,7 +34,7 @@ Onder *Weergave → Site-instellingen*, in vijf tabs:
 - **Footer:** kop en lijst van social media (naam, Font Awesome-icoon, adres), copyright, en de regel "Thema door Samen Slim Scouting" (standaard aan).
 - **Menu:** menutype (bovenaan of aan de zijkant), notificatie (tekst en link), bel-, mail- en zoekicoon.
 - **Themakleuren:** hoofdkleur en steunkleur, elk groen, blauw, geel, rood, oranje of paars.
-- **Diversen:** pagina voor "niet gevonden" (404) en de tegel-URL van het kaartblok (standaard OpenStreetMap).
+- **Diversen:** pagina voor "niet gevonden" (404), de tegel-URL van het kaartblok (standaard OpenStreetMap) en *Updates via GitHub*.
 
 ### Banner, slider en kruimelpad
 
@@ -83,12 +83,20 @@ Wat **niet** automatisch meegaat:
 
 ## Privacy en externe aanroepen
 
-Het thema laadt geen bestanden van andere servers: lettertypen, iconen en scripts (ook Leaflet voor de kaart) staan in het thema zelf. Er is geen tracking. Twee externe aanroepen blijven over:
+Het thema laadt geen bestanden van andere servers: lettertypen, iconen en scripts (ook Leaflet voor de kaart) staan in het thema zelf. Er is geen tracking. Drie externe aanroepen blijven over:
 
 - **Kaarttegels (kaartblok):** op een pagina met een kaartblok haalt de browser van de bezoeker de kaarttegels op bij de tegelserver (standaard `tile.openstreetmap.org`), pas als de kaart in beeld komt. Daarbij ziet de tegelserver het IP-adres van de bezoeker. Pagina's zonder kaartblok laden geen kaart en geen tegels. De OpenStreetMap-tegels zijn gratis voor gewoon gebruik, maar vallen onder het [gebruiksbeleid van OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/): geen zwaar verkeer, geen massaal downloaden. Voor een drukbezochte site kan een eigen of betaalde tegelleverancier nodig zijn; vul die in onder *Site-instellingen → Diversen → Tegel-URL*.
 - **Adres zoeken (alleen in de editor):** de knop *Zoek coördinaten* in het kaartblok vraagt het adres op bij Nominatim van OpenStreetMap, alleen na een klik, hoogstens één keer per seconde. Bezoekers van de site doen deze aanroep nooit. Wil je dat niet, vul dan de coördinaten zelf in.
 
-Een latere fase voegt een updatecontrole via GitHub toe; die staat dan hier beschreven.
+- **Updatecontrole (alleen de server):** de server vraagt hoogstens twee keer per dag bij `api.github.com` de nieuwste release van het thema op, alleen tijdens de gewone updatecontrole van WordPress (in het beheer of via WP-Cron), nooit bij een bezoek aan de site. GitHub ziet daarbij het IP-adres van de server en de themaversie (in de User-Agent), geen gegevens van bezoekers of gebruikers. Er is geen token of account nodig. Zet het uit onder *Site-instellingen → Diversen → Updates via GitHub*, of zet in `wp-config.php`: `define( 'SSS_DISABLE_GITHUB_UPDATES', true );`.
+
+## Updates
+
+Nieuwe versies verschijnen onder *Dashboard → Updates*, zoals bij elk ander thema. Het thema kijkt naar de nieuwste gepubliceerde release in de GitHub-repository en installeert alleen het bijgevoegde bestand `samen-slim-scouting.zip`; concepten en pre-releases worden overgeslagen. Je instellingen blijven bij een update bewaard.
+
+Zolang de repository niet is ingesteld, doet de updatecontrole niets; de instellingenpagina meldt dan "Nog niet actief". Een andere repository (bijvoorbeeld een eigen kopie) stel je in met het filter `sss_updater_repo`, dat `eigenaar/naam` teruggeeft.
+
+Hoe je een release maakt, staat in [docs/releasing.md](../../docs/releasing.md).
 
 ## Ondersteuning
 

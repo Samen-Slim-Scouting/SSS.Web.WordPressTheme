@@ -123,8 +123,9 @@ function sss_register_settings_fields(): void {
 			'supportColor' => array( __( 'Steunkleur', 'samen-slim-scouting' ), 'sss_field_select', sss_support_colors() ),
 		),
 		'misc'   => array(
-			'notFoundPage' => array( __( 'Pagina niet gevonden', 'samen-slim-scouting' ), 'sss_field_page', __( 'Deze pagina wordt getoond als een adres niet bestaat (404). Zonder keuze toont het thema een korte standaardtekst.', 'samen-slim-scouting' ) ),
-			'mapTileUrl'   => array( __( 'Tegel-URL', 'samen-slim-scouting' ), 'sss_field_text', __( 'Voor het kaartblok. Standaard de kaarttegels van OpenStreetMap. Vul alleen een andere URL in als je een eigen tegelleverancier gebruikt; de URL begint met https:// en bevat {z}, {x} en {y}. Een ongeldige of lege URL zet de standaard terug.', 'samen-slim-scouting' ) ),
+			'notFoundPage'  => array( __( 'Pagina niet gevonden', 'samen-slim-scouting' ), 'sss_field_page', __( 'Deze pagina wordt getoond als een adres niet bestaat (404). Zonder keuze toont het thema een korte standaardtekst.', 'samen-slim-scouting' ) ),
+			'mapTileUrl'    => array( __( 'Tegel-URL', 'samen-slim-scouting' ), 'sss_field_text', __( 'Voor het kaartblok. Standaard de kaarttegels van OpenStreetMap. Vul alleen een andere URL in als je een eigen tegelleverancier gebruikt; de URL begint met https:// en bevat {z}, {x} en {y}. Een ongeldige of lege URL zet de standaard terug.', 'samen-slim-scouting' ) ),
+			'githubUpdates' => array( __( 'Updates via GitHub', 'samen-slim-scouting' ), 'sss_field_checkbox', sss_updater_help() ),
 		),
 	);
 
@@ -397,6 +398,11 @@ function sss_diagnostics_text(): string {
 		'Menutype: ' . sss_get_setting( 'menuType' ),
 		'Kleuren: ' . sss_get_setting( 'primaryColor' ) . ' / ' . sss_get_setting( 'supportColor' ),
 		'Taal: ' . get_locale(),
+		'Updates via GitHub: ' . array(
+			'on'           => 'aan',
+			'off'          => 'uit',
+			'unconfigured' => 'niet ingesteld',
+		)[ sss_updater_status() ],
 		'Bestanden gebouwd: ' . ( is_readable( get_template_directory() . '/assets/build/css/theme.css' ) ? 'ja' : 'nee' ),
 	);
 
@@ -469,4 +475,19 @@ function sss_render_settings_page(): void {
 		</div>
 	</div>
 	<?php
+}
+
+/**
+ * Help text of the setting "Updates via GitHub", with the current status.
+ */
+function sss_updater_help(): string {
+	$help = __( 'Zoekt in het beheer twee keer per dag op GitHub (api.github.com) naar een nieuwe versie van het thema; die verschijnt dan onder Dashboard → Updates. GitHub ziet daarbij het IP-adres van de server. Bezoekers van de site merken hier niets van.', 'samen-slim-scouting' );
+
+	if ( 'unconfigured' === sss_updater_status() ) {
+		$help .= ' ' . __( 'Nog niet actief: de GitHub-repository van het thema is nog niet ingesteld.', 'samen-slim-scouting' );
+	} elseif ( defined( 'SSS_DISABLE_GITHUB_UPDATES' ) && SSS_DISABLE_GITHUB_UPDATES ) {
+		$help .= ' ' . __( 'Uitgezet met de constante SSS_DISABLE_GITHUB_UPDATES in wp-config.php.', 'samen-slim-scouting' );
+	}
+
+	return $help;
 }

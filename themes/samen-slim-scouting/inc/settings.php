@@ -93,6 +93,7 @@ function sss_settings_defaults(): array {
 		// Tab "Diversen".
 		'notFoundPage'       => 0,
 		'mapTileUrl'         => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+		'githubUpdates'      => true,
 	);
 }
 
@@ -108,7 +109,7 @@ function sss_settings_tabs(): array {
 		'footer' => array( 'socialHeading', 'socialLinks', 'copyright', 'footerCredit' ),
 		'menu'   => array( 'menuType', 'showSearchIcon', 'searchPage', 'notificationText', 'notificationLink', 'showMailIcon', 'mailAddress', 'showPhoneIcon', 'phoneNumber' ),
 		'colors' => array( 'primaryColor', 'supportColor' ),
-		'misc'   => array( 'notFoundPage', 'mapTileUrl' ),
+		'misc'   => array( 'notFoundPage', 'mapTileUrl', 'githubUpdates' ),
 	);
 }
 
@@ -180,6 +181,7 @@ function sss_sanitize_value( string $key, $value, $fallback ) {
 		case 'showSearchIcon':
 		case 'showMailIcon':
 		case 'showPhoneIcon':
+		case 'githubUpdates':
 			return is_scalar( $value ) ? (bool) $value : $fallback;
 
 		case 'socialHeading':
@@ -307,7 +309,7 @@ function sss_sanitize_settings_form( $input ): array {
 		return sss_sanitize_values( array_merge( $current, $input ) );
 	}
 
-	$booleans = array( 'showLogoBackground', 'footerCredit', 'showSearchIcon', 'showMailIcon', 'showPhoneIcon' );
+	$booleans = array( 'showLogoBackground', 'footerCredit', 'showSearchIcon', 'showMailIcon', 'showPhoneIcon', 'githubUpdates' );
 	$defaults = sss_settings_defaults();
 
 	foreach ( $tabs[ $tab ] as $key ) {

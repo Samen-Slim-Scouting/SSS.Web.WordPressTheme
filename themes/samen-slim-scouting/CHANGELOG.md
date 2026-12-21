@@ -1,6 +1,14 @@
 # Changelog
 
-## 2.0.23 (in ontwikkeling)
+## 2.0.24 (in ontwikkeling)
+
+### Fase 5.1: updates via GitHub
+
+- Het thema kan nieuwe versies vinden via de publieke GitHub-repository: ze verschijnen dan gewoon onder *Dashboard → Updates*. Alleen een gepubliceerde release met het bestand `samen-slim-scouting.zip` telt; concepten en pre-releases niet.
+- Nieuwe instelling *Updates via GitHub* (tab Diversen, standaard aan). Uit te zetten met de instelling of met de constante `SSS_DISABLE_GITHUB_UPDATES` in `wp-config.php`.
+- Nog niet actief: de repository is nog niet ingesteld. De instellingenpagina meldt dat.
+
+## 2.0.23
 
 ### Fase 4.2.1: herstel galerij
 
