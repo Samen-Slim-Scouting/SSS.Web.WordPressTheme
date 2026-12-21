@@ -78,3 +78,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.3 (blok Featured items)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van beide blokken (het item alleen binnen Featured items), toevoegen, verplaatsen en verwijderen van items, het editorvoorbeeld, de uitvoer van beide `render.php`-bestanden, de kleuren per hoofd- en steunkleur en de indeling op verschillende breedtes.
+
+## Fase 3.3.1 (herstel Featured items in de editor)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de marges van koppen in de blokken van het thema in de editor, de breedte van een item in de editor en het direct invoegen van een item met de **+**.

@@ -17,6 +17,8 @@ export default function Edit( { attributes, setAttributes } ) {
 			allowedBlocks: [ 'sss/featured-item' ],
 			template: TEMPLATE,
 			orientation: 'horizontal',
+			// Only one block type is allowed: the + adds an item directly.
+			directInsert: true,
 		}
 	);
 
