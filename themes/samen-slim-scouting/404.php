@@ -23,8 +23,10 @@ get_header();
 		<div class="container no-padding">
 			<h1><?php echo esc_html( get_the_title( $sss_page ) ); ?></h1>
 		</div>
-		<div class="item-image">
-			<?php echo get_the_post_thumbnail( $sss_page, 'large', array( 'class' => 'img-fluid' ) ); ?>
+		<div class="container no-padding">
+			<div class="item-image">
+				<?php echo get_the_post_thumbnail( $sss_page, 'large', array( 'class' => 'img-fluid' ) ); ?>
+			</div>
 		</div>
 		<div id="item-content">
 			<?php

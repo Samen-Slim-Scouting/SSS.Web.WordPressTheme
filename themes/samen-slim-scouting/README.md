@@ -48,6 +48,8 @@ Wat **niet** automatisch meegaat:
 
 - De blokken en velden hebben andere namen en een ander opslagformaat. Bestaande inhoud met `acf/*`-blokken, de ACF-instellingen ("Site Settings") en de velden per pagina (banner, slider) worden **niet** overgenomen. Stel ze in dit thema opnieuw in.
 - Het thema is dus geen drop-in-vervanging. Een migratiescript valt buiten dit thema.
+- **Extra CSS** (*Weergave → Customizer → Extra CSS*) bewaart WordPress per thema. Gebruikte je die in het oude thema (bijvoorbeeld voor eigen klassen als vinkjes in lijsten of schaduw op afbeeldingen), kopieer de CSS dan vóór het wisselen en plak hem daarna in de Customizer van dit thema. Anders verdwijnt die opmaak.
+- Geneste blokken (bijvoorbeeld kolommen in kolommen) springen op tablet en mobiel niet meer per niveau extra in, en knoppen in een kolom worden niet meer over de volle breedte getoond. Alleen bovenliggende blokken krijgen de omwikkeling `gb-standard container no-padding`.
 - Het kruimelpad kwam in het oude thema van Yoast SEO; dit thema heeft een eigen kruimelpad (vanaf fase 2).
 - Gravity Forms-hulpklassen heten nu `sss-gf-name`, `sss-gf-email`, `sss-gf-address`, `sss-gf-city`, `sss-gf-country` en `sss-gf-html` (was `scoutingnl-gf-…`).
 - Social-media-iconen: Font Awesome 5 Free, stijlen `fas` (solid) en `fab` (brands).

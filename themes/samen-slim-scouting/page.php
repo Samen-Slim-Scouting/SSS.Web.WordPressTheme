@@ -23,8 +23,10 @@ while ( have_posts() ) :
 		<div class="container no-padding">
 			<h1 class="title"><?php the_title(); ?></h1>
 		</div>
-		<div class="item-image">
-			<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid' ) ); ?>
+		<div class="container no-padding">
+			<div class="item-image">
+				<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid' ) ); ?>
+			</div>
 		</div>
 		<div class="item-content">
 			<?php the_content(); ?>

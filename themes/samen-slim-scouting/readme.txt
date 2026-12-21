@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Status: in ontwikkeling (fase 1 van 5).
 
 == Overstappen van scoutingnl 2020 ==
 
-Bestaande acf/*-blokken, ACF-instellingen en paginavelden worden niet overgenomen; stel ze in dit thema opnieuw in. Zie README.md.
+Bestaande acf/*-blokken, ACF-instellingen en paginavelden worden niet overgenomen; stel ze in dit thema opnieuw in. Extra CSS uit de Customizer hoort bij het oude thema: kopieer die vóór het wisselen en plak hem daarna in de Customizer van dit thema. Zie README.md.
 
 == Frequently Asked Questions ==
 

@@ -32,3 +32,8 @@ Statisch gecontroleerd: `php -l` (PHP 8.0.30), PHPCS met WordPress Coding Standa
 
 - **Gecontroleerd met de testsite als bron, niet op de testsite zelf:** de nieuwe CSS is beoordeeld op kopieën (via curl) van `/`, `/contact/` en de 404 van test.scouting-collect.nl, in Edge 159, met de 404-markup met de hand aangepast naar de nieuwe template. Of de geïnstalleerde zip hetzelfde laat zien, moet de test uitwijzen.
 - **`:has()`** voor de sitetitel zonder logo werkt in alle huidige browsers; in een browser van vóór 2023 blijft de oude weergave (onderstreept, lager), zonder andere gevolgen.
+
+## Fase 1.2 (herstelronde)
+
+- **Menu:** de breedte en plaats van de menu-items zijn gemeten met de nieuwe CSS op de opgehaalde HTML van de testsite, met de witruimte van de nieuwe walker met de hand nagebootst (gelijk aan het oude thema: 941 px). Niet gemeten met de geïnstalleerde zip.
+- **Uitgelichte afbeelding in de container** en de uitlijning van "Verwijderen": alleen gelezen, niet in een browser bekeken.

@@ -111,7 +111,7 @@ function sss_menu_notification(): void {
 		echo '<div class="nav-link">&nbsp;</div>';
 	}
 
-	echo '</li>';
+	echo "</li>\n";
 }
 
 /**

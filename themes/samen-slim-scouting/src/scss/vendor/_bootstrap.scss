@@ -205,6 +205,17 @@ a > code {
 	position: relative;
 }
 
+// Nav link (from _nav.scss), base only.
+.nav-link {
+	display: block;
+	padding: 0.5rem 1rem;
+
+	&:hover,
+	&:focus {
+		text-decoration: none;
+	}
+}
+
 // Buttons (from _buttons.scss), base only.
 .btn {
 	background-color: transparent;

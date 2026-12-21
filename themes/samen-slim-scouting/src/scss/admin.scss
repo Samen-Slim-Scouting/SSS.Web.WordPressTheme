@@ -53,6 +53,15 @@
 		max-width: 300px;
 	}
 
+	.sss-media-choose,
+	.sss-media-remove {
+		vertical-align: middle;
+	}
+
+	.sss-media-remove {
+		margin-left: 8px;
+	}
+
 	.sss-diagnostics textarea {
 		font-family: monospace;
 		max-width: 960px;

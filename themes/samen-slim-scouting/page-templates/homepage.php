@@ -20,8 +20,10 @@ while ( have_posts() ) :
 	the_post();
 	?>
 	<div id="container-page" class="home">
-		<div class="item-image">
-			<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid' ) ); ?>
+		<div class="container no-padding">
+			<div class="item-image">
+				<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid' ) ); ?>
+			</div>
 		</div>
 		<div id="item-content">
 			<?php the_content(); ?>

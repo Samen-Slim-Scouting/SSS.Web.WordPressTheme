@@ -1,8 +1,15 @@
 # Changelog
 
-## 2.0.1 (in ontwikkeling)
+## 2.0.2 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 1.2: herstelronde
+
+- Menu even breed als in scoutingnl 2020: de basisregel `.nav-link` uit Bootstrap is toegevoegd (ook het lege notificatie-item krijgt weer zijn ruimte) en tussen de menu-items staat weer witruimte.
+- De uitgelichte afbeelding van pagina's (ook Homepagina, Pagina met zoekformulier en de gekozen 404-pagina) staat in de container in plaats van tegen de linkerrand.
+- Instellingenpagina: "Verwijderen" staat op één lijn met "Kies afbeelding".
+- README: Extra CSS uit de Customizer en de inspringing van geneste blokken bij het overstappen.
 
 ### Fase 1.1: herstelronde
 

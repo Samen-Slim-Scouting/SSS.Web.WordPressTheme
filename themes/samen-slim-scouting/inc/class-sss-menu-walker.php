@@ -97,6 +97,8 @@ class SSS_Menu_Walker extends Walker_Nav_Menu {
 	 * @param stdClass $args        wp_nav_menu() arguments.
 	 */
 	public function end_el( &$output, $data_object, $depth = 0, $args = null ) {
-		$output .= '</li>';
+		// The line break matters: the top-level items are inline-block, and the
+		// original theme had whitespace between them.
+		$output .= "</li>\n";
 	}
 }
