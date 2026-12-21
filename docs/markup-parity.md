@@ -45,3 +45,5 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 - **A19 Printstijlen:** het oude thema laadde zijn stylesheet met `media="screen"`, waardoor de printregels nooit werkten. Het nieuwe thema laadt de CSS voor alle media, dus de printregels werken nu.
 - **A20 Focusrand:** het oude thema haalde de focusrand overal weg (`*:focus { outline: none }`). Nu alleen als de browser geen focusrand zou tonen (`:focus:not(:focus-visible)`): voor muisgebruikers gelijk, toetsenbordgebruikers zien weer waar ze zijn.
 - **A21 Minder beweging:** bij `prefers-reduced-motion: reduce` staan animaties en overgangen (bijna) uit.
+- **A22 Kop van de 404 (fase 1.1):** de `h1` staat in `<div class="container no-padding">`, zoals op gewone pagina's. In het oude thema stond hij direct in `#container-page` en daardoor tegen de linkerrand, terwijl de inhoud eronder in de container stond. Gevonden bij de test op test.scouting-collect.nl.
+- **A23 Keuzemenu's (fase 1.1):** `select { max-width: 100% }`. In het oude thema kon een keuzemenu met een lange optie (bijvoorbeeld in Contact Form 7) de pagina op een smal scherm breder maken dan het scherm.

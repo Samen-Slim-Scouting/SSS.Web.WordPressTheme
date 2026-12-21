@@ -2,6 +2,12 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/placeholders";
 
+// New: a select with a long option must not make the page wider than
+// the screen.
+select {
+	max-width: 100%;
+}
+
 ::placeholder {
 	font-size: 0.9rem;
 	font-style: italic;

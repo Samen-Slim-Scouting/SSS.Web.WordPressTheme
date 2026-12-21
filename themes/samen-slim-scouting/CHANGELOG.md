@@ -1,8 +1,14 @@
 # Changelog
 
-## 2.0.0 (in ontwikkeling)
+## 2.0.1 (in ontwikkeling)
 
-Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen").
+Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 1.1: herstelronde
+
+- Keuzemenu's (`select`) zijn nooit breder dan hun ruimte; het contactformulier op een smal scherm scrollt niet meer horizontaal.
+- De kop van de 404-pagina staat in de container, uitgelijnd met de tekst eronder.
+- Sitetitel zonder logo: niet onderstreept, op de hoogte van het menu, in de hoofdkleur.
 
 ### Fase 1: skelet en statische pagina's
 

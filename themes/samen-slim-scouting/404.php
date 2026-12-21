@@ -20,7 +20,9 @@ get_header();
 ?>
 <div id="container-page" class="page not-found">
 	<?php if ( $sss_page ) : ?>
-		<h1><?php echo esc_html( get_the_title( $sss_page ) ); ?></h1>
+		<div class="container no-padding">
+			<h1><?php echo esc_html( get_the_title( $sss_page ) ); ?></h1>
+		</div>
 		<div class="item-image">
 			<?php echo get_the_post_thumbnail( $sss_page, 'large', array( 'class' => 'img-fluid' ) ); ?>
 		</div>
@@ -31,7 +33,9 @@ get_header();
 			?>
 		</div>
 	<?php else : ?>
-		<h1><?php esc_html_e( 'Pagina niet gevonden', 'samen-slim-scouting' ); ?></h1>
+		<div class="container no-padding">
+			<h1><?php esc_html_e( 'Pagina niet gevonden', 'samen-slim-scouting' ); ?></h1>
+		</div>
 		<div class="item-image"></div>
 		<div id="item-content">
 			<div class="gb-standard container no-padding">

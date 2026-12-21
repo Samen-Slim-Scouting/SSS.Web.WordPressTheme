@@ -27,3 +27,8 @@ Statisch gecontroleerd: `php -l` (PHP 8.0.30), PHPCS met WordPress Coding Standa
 - **Vertalingen:** er is nog geen `.pot`-bestand (volgt in fase 5); alle teksten staan wel in `__()` met het tekstdomein.
 - **Node-versie:** `@wordpress/scripts` 38 vraagt Node 24.15 of hoger; gebouwd is met Node 24.12 (alleen een waarschuwing van npm, de build slaagde).
 - **Categoriearchieven met kalenderitems** (fase 4): of de hoofdquery van een categoriearchief ook kalenderitems toont, hangt af van WordPress; controleren als het posttype er is.
+
+## Fase 1.1 (herstelronde)
+
+- **Gecontroleerd met de testsite als bron, niet op de testsite zelf:** de nieuwe CSS is beoordeeld op kopieën (via curl) van `/`, `/contact/` en de 404 van test.scouting-collect.nl, in Edge 159, met de 404-markup met de hand aangepast naar de nieuwe template. Of de geïnstalleerde zip hetzelfde laat zien, moet de test uitwijzen.
+- **`:has()`** voor de sitetitel zonder logo werkt in alle huidige browsers; in een browser van vóór 2023 blijft de oude weergave (onderstreept, lager), zonder andere gevolgen.
