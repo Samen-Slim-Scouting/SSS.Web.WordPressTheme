@@ -35,5 +35,4 @@ Statisch gecontroleerd: `php -l` (PHP 8.0.30), PHPCS met WordPress Coding Standa
 
 ## Fase 1.2 (herstelronde)
 
-- **Menu:** de breedte en plaats van de menu-items zijn gemeten met de nieuwe CSS op de opgehaalde HTML van de testsite, met de witruimte van de nieuwe walker met de hand nagebootst (gelijk aan het oude thema: 941 px). Niet gemeten met de geïnstalleerde zip.
-- **Uitgelichte afbeelding in de container** en de uitlijning van "Verwijderen": alleen gelezen, niet in een browser bekeken.
+- Gemeten op de testsite met de geïnstalleerde zip: zie `testrapport-fase-1.2-claude.md`. Alleen `debug.log` bleef onbekend (`WP_DEBUG` staat uit).
