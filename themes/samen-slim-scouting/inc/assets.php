@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function sss_theme_version(): string {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 
-	return is_string( $version ) && '' !== $version ? $version : '2.0.19';
+	return is_string( $version ) && '' !== $version ? $version : '2.0.20';
 }
 
 /**
@@ -89,12 +89,12 @@ add_action( 'wp_enqueue_scripts', 'sss_enqueue_slider' );
 
 /**
  * Enqueues the banner and slider panels in the block editor of posts and
- * pages. Not in the widget editor: the script needs wp-editor, which
+ * pages, and the event date panel of calendar items. Not in the widget editor: the script needs wp-editor, which
  * WordPress does not allow there.
  */
 function sss_enqueue_editor(): void {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-	if ( ! $screen || 'post' !== $screen->base || ! in_array( $screen->post_type, array( 'post', 'page' ), true ) ) {
+	if ( ! $screen || 'post' !== $screen->base || ! in_array( $screen->post_type, array( 'post', 'page', SSS_EVENT_TYPE ), true ) ) {
 		return;
 	}
 

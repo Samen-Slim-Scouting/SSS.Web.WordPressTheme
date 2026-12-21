@@ -158,21 +158,16 @@ function sss_news_items( $ids ): array {
 }
 
 /**
- * The next published events (post type sss_event, phase 4), with an event
- * date from today on in the site's time zone, soonest first. Without the post
- * type the list is empty.
+ * The next published calendar items (inc/events.php), with an event date
+ * from today on in the site's time zone, soonest first.
  *
  * @param int $count Number of events, 1 to 20.
  * @return array<int, array{url: string, title: string, date: string}>
  */
 function sss_upcoming_events( int $count ): array {
-	if ( ! post_type_exists( 'sss_event' ) ) {
-		return array();
-	}
-
 	$posts = get_posts(
 		array(
-			'post_type'        => 'sss_event',
+			'post_type'        => SSS_EVENT_TYPE,
 			'post_status'      => 'publish',
 			'posts_per_page'   => min( 20, max( 1, $count ) ),
 			'no_found_rows'    => true,
@@ -180,7 +175,7 @@ function sss_upcoming_events( int $count ): array {
 			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the event date lives in post meta; the list is short.
 			'meta_query'       => array(
 				'event_date' => array(
-					'key'     => 'sss_event_date',
+					'key'     => SSS_EVENT_DATE_KEY,
 					'value'   => wp_date( 'Ymd' ),
 					'compare' => '>=',
 					'type'    => 'NUMERIC',
@@ -195,14 +190,14 @@ function sss_upcoming_events( int $count ): array {
 
 	$events = array();
 	foreach ( $posts as $post ) {
-		$date = DateTimeImmutable::createFromFormat( '!Ymd', (string) get_post_meta( $post->ID, 'sss_event_date', true ) );
-		if ( ! $date ) {
+		$date = sss_event_date_label( $post->ID );
+		if ( '' === $date ) {
 			continue;
 		}
 		$events[] = array(
 			'url'   => (string) get_permalink( $post ),
 			'title' => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
-			'date'  => $date->format( 'd.m.Y' ),
+			'date'  => $date,
 		);
 	}
 

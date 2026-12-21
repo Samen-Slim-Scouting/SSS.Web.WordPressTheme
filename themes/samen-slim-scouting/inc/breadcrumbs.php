@@ -50,7 +50,8 @@ function sss_breadcrumb_items(): array {
 		$post_type = get_post_type();
 		if ( 'post' !== $post_type && 'attachment' !== $post_type && $post_type && get_post_type_archive_link( $post_type ) ) {
 			$object  = get_post_type_object( $post_type );
-			$items[] = $link( $object ? $object->labels->name : '', get_post_type_archive_link( $post_type ) );
+			$label   = SSS_EVENT_TYPE === $post_type ? sss_event_archive_title( '', $post_type ) : ( $object ? $object->labels->name : '' );
+			$items[] = $link( $label, get_post_type_archive_link( $post_type ) );
 		}
 		$items[] = $link( get_the_title( get_queried_object_id() ), '' );
 	} elseif ( is_home() ) {
@@ -76,6 +77,9 @@ function sss_breadcrumb_items(): array {
 		$items[] = $link( get_the_date( 'F Y' ), '' );
 	} elseif ( is_year() ) {
 		$items[] = $link( get_the_date( 'Y' ), '' );
+	} elseif ( is_post_type_archive( SSS_EVENT_TYPE ) && sss_current_event_period() ) {
+		$items[] = $link( __( 'Kalender', 'samen-slim-scouting' ), get_post_type_archive_link( SSS_EVENT_TYPE ) );
+		$items[] = $link( post_type_archive_title( '', false ), '' );
 	} elseif ( is_post_type_archive() ) {
 		$items[] = $link( post_type_archive_title( '', false ), '' );
 	} elseif ( is_tax() ) {

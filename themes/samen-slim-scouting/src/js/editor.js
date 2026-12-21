@@ -1,7 +1,8 @@
 /**
  * Block editor panels for the banner (posts and pages, not the template
- * "Homepagina") and the slider (pages with the template "Homepagina").
- * The values are the post meta sss_banner and sss_slider (inc/meta.php).
+ * "Homepagina"), the slider (pages with the template "Homepagina") and the
+ * event date (calendar items). The values are the post meta sss_banner,
+ * sss_slider (inc/meta.php) and sss_event_date (inc/events.php).
  */
 /* eslint-disable import/no-unresolved, import/no-extraneous-dependencies -- the @wordpress packages are externals that WordPress provides at run time. */
 import { registerPlugin } from '@wordpress/plugins';
@@ -15,6 +16,7 @@ import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import {
 	BaseControl,
 	Button,
+	DatePicker,
 	Flex,
 	FlexItem,
 	RadioControl,
@@ -334,6 +336,65 @@ function SliderPanel() {
 	);
 }
 
+// Ymd (post meta) to and from the ISO date of the date picker.
+const toIso = ( ymd ) =>
+	/^\d{8}$/.test( ymd )
+		? `${ ymd.slice( 0, 4 ) }-${ ymd.slice( 4, 6 ) }-${ ymd.slice( 6, 8 ) }T00:00:00`
+		: null;
+const toYmd = ( iso ) => ( iso || '' ).slice( 0, 10 ).replace( /-/g, '' );
+const toLabel = ( ymd ) =>
+	`${ ymd.slice( 6, 8 ) }.${ ymd.slice( 4, 6 ) }.${ ymd.slice( 0, 4 ) }`;
+
+function EventDatePanel() {
+	const value = useSelect(
+		( select ) =>
+			select( editorStore ).getEditedPostAttribute( 'meta' )
+				?.sss_event_date || '',
+		[]
+	);
+	const { editPost } = useDispatch( editorStore );
+	const update = ( ymd ) => editPost( { meta: { sss_event_date: ymd } } );
+	const iso = toIso( value );
+
+	return (
+		<PluginDocumentSettingPanel
+			name="sss-event-date"
+			title={ __( 'Datum', 'samen-slim-scouting' ) }
+			initialOpen
+		>
+			<p>
+				{ iso
+					? sprintf(
+							/* translators: %s: event date, for example 14.07.2027. */
+							__(
+								'Datum van de activiteit: %s',
+								'samen-slim-scouting'
+							),
+							toLabel( value )
+						)
+					: __(
+							'Nog geen datum gekozen. Zonder datum staat het item niet in de kalender.',
+							'samen-slim-scouting'
+						) }
+			</p>
+			<DatePicker
+				currentDate={ iso }
+				onChange={ ( date ) => update( toYmd( date ) ) }
+				startOfWeek={ 1 }
+			/>
+			{ iso && (
+				<Button
+					variant="secondary"
+					style={ { marginTop: 12 } }
+					onClick={ () => update( '' ) }
+				>
+					{ __( 'Datum wissen', 'samen-slim-scouting' ) }
+				</Button>
+			) }
+		</PluginDocumentSettingPanel>
+	);
+}
+
 function Panels() {
 	const { postType, template } = useSelect( ( select ) => {
 		const editor = select( editorStore );
@@ -343,6 +404,9 @@ function Panels() {
 		};
 	}, [] );
 
+	if ( postType === 'sss_event' ) {
+		return <EventDatePanel />;
+	}
 	if ( postType === 'post' ) {
 		return <BannerPanel />;
 	}

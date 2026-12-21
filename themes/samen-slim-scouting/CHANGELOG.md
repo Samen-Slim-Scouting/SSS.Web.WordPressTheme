@@ -1,6 +1,15 @@
 # Changelog
 
-## 2.0.19 (in ontwikkeling)
+## 2.0.20 (in ontwikkeling)
+
+### Fase 4.1: kalenderitems
+
+- Nieuw posttype **Kalenderitems** (menu onder Berichten, adres `/kalenderitems/titel/`), met titel, inhoud, uitgelichte afbeelding, volgorde, categorieën en tags.
+- In de editor kies je de datum van de activiteit in het paneel *Datum* rechts in de zijbalk.
+- Archief `/kalenderitems/`: de komende activiteiten, de eerstvolgende bovenaan, 30 per pagina. Datumarchieven `/kalenderitems/2026/`, `/kalenderitems/2026/12/` en `/kalenderitems/2026/12/23/` tonen de activiteiten van dat jaar, die maand of die dag (op de datum van de activiteit), met feed en paginering. Per item de datum als dd.mm.jjjj en de eerste 20 woorden.
+- Kruimelpad: "Home » Kalender » Titel" en "Home » Kalender » december 2026".
+- Het blok Activiteitenkalender toont nu de komende kalenderitems.
+- De adressen werken direct na het activeren of bijwerken van het thema; bij het overschakelen naar een ander thema blijven ze niet achter.
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
 

@@ -104,3 +104,8 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok, de instellingen in de zijbalk (kop, aantal), het servervoorbeeld in de editor, de lege toestand en de kleuren per hoofd- en steunkleur.
 - Niet te controleren vóór fase 4: de lijst met echte activiteiten (selectie vanaf vandaag in de tijdzone van de site, volgorde, aantal, uitlichten van de eerstvolgende, datumnotatie, links), want het posttype `sss_event` bestaat nog niet.
+
+## Fase 4.1 (kalenderitems)
+
+- Gelezen, gebouwd en statisch gecontroleerd; de datumlogica (perioden, schrikkeljaar, ongeldige datums, opschonen van de datum) is los getest met PHP 8.0 en nagebootste WordPress-functies. Nog niet in WordPress gezien: het posttype in het beheer, het datumpaneel, het opslaan van de datum via REST, de rewrite rules (archief, datumarchieven, feeds, paginering), het automatisch flushen na het bijwerken, het opruimen bij een ander thema, de titels en het kruimelpad, en het blok Activiteitenkalender met echte items.
+- Bekende beperking (ook in het oude thema): een kalenderitem waarvan het adres (slug) alleen uit vier cijfers bestaat (bijvoorbeeld "2027") is niet bereikbaar: `/kalenderitems/2027/` is het jaararchief.

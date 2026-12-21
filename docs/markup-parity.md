@@ -29,6 +29,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Blok Featured items | 19 | `src/blocks/featured-items/`, `src/blocks/featured-item/` | Gelijk, op A36 na |
 | Blok Kaart | 23 | `src/blocks/map/`, `inc/map.php`, `src/js/map.js` | Gelijk, op A38 na |
 | Blok Activiteitenkalender | - (ontwerp D3 in `fase-0-vragen.md`) | `src/blocks/calendar/`, `sss_upcoming_events()` in `inc/blocks.php` | Nieuw (A39) |
+| Kalenderitems: archief en datumarchieven | 14 | `inc/events.php`, `template-parts/archive-item.php` | Gelijk, op A40 na |
 | Blok Nieuws items | 22 | `src/blocks/news-items/`, `sss_news_items()` in `inc/blocks.php` | Gelijk, op A37 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
@@ -108,3 +109,10 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Een lege kop in de editor geeft de vertaalbare standaardkop "Komende activiteiten" (een standaardwaarde in `block.json` is niet vertaalbaar).
   - De eerstvolgende activiteit heeft de lichte tint van de hoofdkleur als achtergrond, met een rand links in de hoofdkleur en **donkere tekst** (`#222`). In de oude widget was de tekst in de hoofdkleur; die haalt op de eigen tint alleen bij blauw en paars AA voor gewone tekst (zie `contrast.md`).
   - De andere activiteiten staan op wit in `#222`, met de datum vet; bij hover en focus wordt de regel onderstreept.
+- **A40 Kalenderitems (fase 4.1):** posttype `sss_event` (was `kalenderitems`, AGENTS.md: Engelse sleutels) met dezelfde adressen (`/kalenderitems/…`), dezelfde `supports`, categorieën en tags, menupositie 5. De datum is post-meta `sss_event_date` (`Ymd`, was het ACF-veld `datum`). Het archief gebruikt de markup van `expected-markup/14` met de Engelse klassen (`image`, `date`, `title`, `summary`, `read-more`). Bewuste verschillen:
+  - De h1 is "Kalender", of de periode van een datumarchief ("2026", "december 2026", "23 december 2026"); oud was hij leeg (de query-var `category_name`).
+  - Datumarchieven tonen de items van die periode op de eventdatum. Oud toonden jaar- en maandarchieven alle toekomstige items en klopten dagarchieven voor dag 10 tot en met 31 niet (fouten, niet overgenomen). Een ongeldige datum (bijvoorbeeld maand 13) geeft een leeg archief.
+  - 30 items per pagina met paginering (oud: alles op één pagina, paginering uitgeschakeld). Bij gelijke datum sorteert de titel.
+  - De datumarchieven gebruiken een eigen query-var `sss_period` in plaats van `year`/`monthnum`/`day`, zodat WordPress niet op de publicatiedatum filtert.
+  - Het kruimelpad heeft een tussenstap "Kalender" (link naar het archief).
+  - Geen bannerpaneel bij kalenderitems, net als oud (inventaris sectie 3).
