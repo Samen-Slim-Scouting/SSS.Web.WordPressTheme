@@ -24,7 +24,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Banner | 07a, 07b | `template-parts/banner.php`, `inc/page-head.php` | Gelijk, op A28 na |
 | Kruimelpad | 08 | `inc/breadcrumbs.php` | Gelijk aan de oude site, op A29 na |
 | Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
-| Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 na |
+| Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 en A34 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
 
@@ -69,3 +69,4 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Een nieuw blok begint met het icoon kompas; in het oude blok stond er standaard niets. "Geen" is te kiezen.
   - De knop verschijnt alleen met een link, zoals in het oude blok.
   - De CSS staat in `theme.css` (zoals in het oude thema) en in `editor.css`; in de editor is er geen bewegende skyline.
+- **A34 Links in de callout (fase 3.1.1):** links in de tekst van een callout zijn wit en onderstreept (`.gb-callout .callout .content a:not(.btn)`). In het oude thema kregen ze de linkkleur (`body.<kleur>-main a`), dezelfde kleur als de achtergrond van het blok, en waren ze onzichtbaar (gevonden bij de test van fase 3.1). De knop zelf blijft gelijk.

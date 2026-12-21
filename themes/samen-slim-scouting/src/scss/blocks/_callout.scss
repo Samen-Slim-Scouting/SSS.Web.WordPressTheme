@@ -39,6 +39,12 @@
 
 		.content {
 			grid-area: content;
+
+			// Links would get the main colour, the same as the background.
+			a:not(.btn) {
+				color: #fff;
+				text-decoration: underline;
+			}
 		}
 
 		h5 {

@@ -62,3 +62,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.1 (blok Callout)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok en de categorie, het editorvoorbeeld (iconenkiezer, mediakiezer, titel, tekst, knop), de uitvoer van `render.php`, de skyline-achtergrond per hoofdkleur en de URL van de skyline in `editor.css`.
+
+## Fase 3.1.1 (herstel Callout)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de witte, onderstreepte links in de callout (site en editor), de breedte van het linkveld in de zijbalk (inline stijl op `wp-block-editor`) en de hulptekst bij de knopkleur.

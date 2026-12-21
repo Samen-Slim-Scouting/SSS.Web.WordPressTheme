@@ -38,6 +38,7 @@ export function ButtonControls( { value, onChange, id } ) {
 			>
 				<URLInput
 					id={ id }
+					className="sss-url-input"
 					value={ button.url }
 					onChange={ ( url ) => set( { url } ) }
 					__nextHasNoMarginBottom
@@ -45,6 +46,10 @@ export function ButtonControls( { value, onChange, id } ) {
 			</BaseControl>
 			<RadioControl
 				label={ __( 'Kleur', 'samen-slim-scouting' ) }
+				help={ __(
+					'Kies een andere kleur dan de hoofdkleur van de site, anders valt de knop weg tegen de achtergrond.',
+					'samen-slim-scouting'
+				) }
 				selected={ button.color }
 				options={ [
 					{

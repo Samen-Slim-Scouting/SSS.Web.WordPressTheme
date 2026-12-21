@@ -70,6 +70,9 @@ function sss_block_editor_data(): void {
 	);
 
 	wp_add_inline_script( 'wp-blocks', 'window.sssTheme = ' . wp_json_encode( $data ) . ';', 'before' );
+
+	// The URL input has a minimum width of 300px, wider than the sidebar.
+	wp_add_inline_style( 'wp-block-editor', '.sss-url-input.block-editor-url-input{min-width:0;width:100%}' );
 }
 add_action( 'enqueue_block_editor_assets', 'sss_block_editor_data' );
 

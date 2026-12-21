@@ -1,8 +1,14 @@
 # Changelog
 
-## 2.0.9 (in ontwikkeling)
+## 2.0.10 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.1.1: herstel Callout
+
+- Links in de tekst van een callout zijn wit en onderstreept (ze hadden de hoofdkleur, dezelfde kleur als de achtergrond, en waren onzichtbaar).
+- Het linkveld van de knop is zo breed als de zijbalk (het stak 35 px buiten de zijbalk uit).
+- Bij de knopkleur staat een hulptekst: kies een andere kleur dan de hoofdkleur van de site.
 
 ### Fase 3.1: blok Callout
 
