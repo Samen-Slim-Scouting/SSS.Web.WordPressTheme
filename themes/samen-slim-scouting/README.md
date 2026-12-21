@@ -90,6 +90,10 @@ Het thema laadt geen bestanden van andere servers: lettertypen, iconen en script
 
 - **Updatecontrole (alleen de server):** de server vraagt hoogstens twee keer per dag bij `api.github.com` de nieuwste release van het thema op, alleen tijdens de gewone updatecontrole van WordPress (in het beheer of via WP-Cron), nooit bij een bezoek aan de site. GitHub ziet daarbij het IP-adres van de server en de themaversie (in de User-Agent), geen gegevens van bezoekers of gebruikers. Er is geen token of account nodig. Zet het uit onder *Site-instellingen → Diversen → Updates via GitHub*, of zet in `wp-config.php`: `define( 'SSS_DISABLE_GITHUB_UPDATES', true );`.
 
+## Vertalen
+
+De teksten van het thema zijn Nederlands. Het vertaalsjabloon staat in `languages/samen-slim-scouting.pot` (tekstdomein `samen-slim-scouting`). Maak daarmee bijvoorbeeld met Poedit een `.po`- en `.mo`-bestand, zoals `samen-slim-scouting-en_US.mo`, en zet dat in `wp-content/languages/themes/`, zodat het bij een update van het thema blijft staan.
+
 ## Updates
 
 Nieuwe versies verschijnen onder *Dashboard → Updates*, zoals bij elk ander thema. Het thema kijkt naar de nieuwste gepubliceerde release in de GitHub-repository en installeert alleen het bijgevoegde bestand `samen-slim-scouting.zip`; concepten en pre-releases worden overgeslagen. Je instellingen blijven bij een update bewaard.

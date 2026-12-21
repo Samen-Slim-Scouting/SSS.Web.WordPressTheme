@@ -20,7 +20,7 @@ const label = ( post ) =>
 	'publish' === post.status
 		? title( post )
 		: sprintf(
-				/* translators: %s: post title. */
+				/* translators: %s: title of a page or post that is not published. */
 				__( '%s (niet gepubliceerd)', 'samen-slim-scouting' ),
 				title( post )
 			);

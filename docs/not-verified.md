@@ -128,3 +128,9 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 - Niet gezien in WordPress: de instelling en de hulptekst op de instellingenpagina, de regel in de diagnose, het vullen van de update-transient, de melding onder *Dashboard → Updates*, het downloaden en uitpakken van de zip, het hernoemen van de map door `upgrader_source_selection` en het behoud van de instellingen na een update.
 - Niet aangeroepen: `api.github.com`. Er is nog geen repository; het echte antwoord van GitHub is alleen vergeleken met de gedocumenteerde velden (`tag_name`, `draft`, `prerelease`, `html_url`, `assets[].name`, `assets[].browser_download_url`).
 - Automatische thema-updates (de knop *Automatische updates inschakelen*) zijn niet getest.
+
+## Fase 5.2 (vertalingen en toegankelijkheid)
+
+- Het vertaalsjabloon is gemaakt met `wp i18n make-pot` uit de bronbestanden (PHP, JS in `src/`, `block.json`, de themakop). Niet geprobeerd: een vertaling (`.po`/`.mo`) maken en laden op een site, en de vertaling van de editorscripts (daarvoor zijn ook JSON-bestanden nodig via `wp i18n make-json`, met verwijzingen naar de gebouwde bestanden).
+- De regel voor `.screen-reader-text` en de Gravity Forms-wijzigingen zijn gebouwd en in de CSS gecontroleerd. Op de testsite staat geen Gravity Forms; die wijzigingen zijn niet in een browser gezien.
+- Toegankelijkheid is in de code nagelopen (menu en slider met toetsenbord, `aria`, `alt`, labels, `prefers-reduced-motion`), niet met een schermlezer getest.

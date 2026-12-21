@@ -14,11 +14,12 @@ De repository is ingesteld in `themes/samen-slim-scouting/inc/updater.php`: de c
    - `themes/samen-slim-scouting/inc/assets.php` (de versie voor de CSS en JS, tegen verouderde bestanden in de browser);
    - `themes/samen-slim-scouting/package.json` (`version`), daarna `npm install` zodat `package-lock.json` meeloopt.
 2. **CHANGELOG bijwerken:** in `themes/samen-slim-scouting/CHANGELOG.md` een kop `## 2.1.0` met de wijzigingen, zonder "(in ontwikkeling)".
-3. **Controleren:** `npm run lint`, `npm run check` en PHPCS (zie de README in de hoofdmap), zonder fouten.
-4. **Zip bouwen:** in `themes/samen-slim-scouting/` het commando `npm run zip:release`. Dat bouwt de scripts en stijlen en maakt `dist/samen-slim-scouting.zip`. De zip is reproduceerbaar: twee keer bouwen geeft hetzelfde bestand. Controleer dat de bovenste map `samen-slim-scouting/` heet en dat er geen `node_modules`, `src`, `docs`, `tests`, `tools` of `.git` in zit.
-5. **Committen en taggen:** commit de versiewijziging, maak de tag `v2.1.0` (met `v`, gelijk aan de versie in `style.css`) en push commit en tag.
-6. **GitHub Release maken:** op GitHub *Releases → Draft a new release*, kies de tag `v2.1.0`, titel `2.1.0`, de tekst uit de CHANGELOG, en voeg `dist/samen-slim-scouting.zip` toe als bijlage. De naam moet precies `samen-slim-scouting.zip` zijn. Laat *Set as a pre-release* uit en klik op *Publish release*.
-7. **Nakijken:** op een testsite met de vorige versie, onder *Dashboard → Updates*, *Opnieuw controleren*. De nieuwe versie verschijnt; het thema vraagt GitHub hoogstens twee keer per dag, dus een eerdere controle kan nog in de cache zitten. Een instelling wijzigen en opslaan op de pagina Site-instellingen wist die cache.
+3. **Vertaalsjabloon bijwerken:** `composer pot` in de hoofdmap. Dat leest alleen de bronbestanden; er is geen WordPress-site voor nodig. Commit de gewijzigde `languages/samen-slim-scouting.pot`.
+4. **Controleren:** `npm run lint`, `npm run check` en PHPCS (zie de README in de hoofdmap), zonder fouten.
+5. **Zip bouwen:** in `themes/samen-slim-scouting/` het commando `npm run zip:release`. Dat bouwt de scripts en stijlen en maakt `dist/samen-slim-scouting.zip`. De zip is reproduceerbaar: twee keer bouwen geeft hetzelfde bestand. Controleer dat de bovenste map `samen-slim-scouting/` heet en dat er geen `node_modules`, `src`, `docs`, `tests`, `tools` of `.git` in zit.
+6. **Committen en taggen:** commit de versiewijziging, maak de tag `v2.1.0` (met `v`, gelijk aan de versie in `style.css`) en push commit en tag.
+7. **GitHub Release maken:** op GitHub *Releases → Draft a new release*, kies de tag `v2.1.0`, titel `2.1.0`, de tekst uit de CHANGELOG, en voeg `dist/samen-slim-scouting.zip` toe als bijlage. De naam moet precies `samen-slim-scouting.zip` zijn. Laat *Set as a pre-release* uit en klik op *Publish release*.
+8. **Nakijken:** op een testsite met de vorige versie, onder *Dashboard → Updates*, *Opnieuw controleren*. De nieuwe versie verschijnt; het thema vraagt GitHub hoogstens twee keer per dag, dus een eerdere controle kan nog in de cache zitten. Een instelling wijzigen en opslaan op de pagina Site-instellingen wist die cache.
 
 ## Wat het thema van een release verwacht
 

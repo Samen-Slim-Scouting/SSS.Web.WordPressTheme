@@ -1,6 +1,7 @@
 // Gravity Forms, ported from overrides/_wp-plugins.scss. The theme works
 // with the plugin but does not need it. Editors add the sss-gf-* classes
 // to fields themselves.
+@use "../abstracts/placeholders";
 
 .gform_wrapper {
 	max-width: 100%;
@@ -78,7 +79,6 @@
 						color: #fff;
 						cursor: pointer;
 						display: block;
-						outline: none;
 					}
 				}
 			}
@@ -94,11 +94,7 @@
 			li.gfield.sss-gf-address span label,
 			li.gfield.sss-gf-city label,
 			li.gfield.sss-gf-country label {
-				display: none;
-			}
-
-			.screen-reader-text {
-				display: none;
+				@extend %visually-hidden;
 			}
 		}
 

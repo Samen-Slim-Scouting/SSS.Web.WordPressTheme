@@ -1,0 +1,1160 @@
+# Copyright (C) 2026 Samen Slim Scouting
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Samen Slim Scouting 2.0.25\n"
+"Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T18:17:20+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: samen-slim-scouting\n"
+
+#. Theme Name of the theme
+#. Author of the theme
+#: style.css:2
+#: style.css:4
+#: inc/blocks.php:53
+msgid "Samen Slim Scouting"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css:3
+#: style.css:5
+msgid "https://samenslimscouting.nl"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Thema voor scoutingverenigingen. Een uitbreiding op het Scouting Nederland-thema 'scoutingnl 2020', zonder verplichte plugins. Aangeboden door Samen Slim Scouting."
+msgstr ""
+
+#: 404.php:39
+#: inc/settings-page.php:126
+msgid "Pagina niet gevonden"
+msgstr ""
+
+#: 404.php:44
+msgid "De pagina die je zoekt bestaat niet (meer). Kijk in het menu of ga naar de homepagina."
+msgstr ""
+
+#. translators: %s: name of a social media site, for example Instagram.
+#: footer.php:34
+#, php-format
+msgid "Bekijk ons op %s"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: required WordPress version.
+#: functions.php:36
+#, php-format
+msgid "Het thema Samen Slim Scouting vereist PHP %1$s en WordPress %2$s of hoger. Het thema is niet geladen."
+msgstr ""
+
+#: inc/breadcrumbs.php:26
+msgid "Home"
+msgstr ""
+
+#: inc/breadcrumbs.php:39
+msgid "404-fout: pagina niet gevonden"
+msgstr ""
+
+#. translators: %s: the search term.
+#: inc/breadcrumbs.php:42
+#, php-format
+msgid "Je zocht naar %s"
+msgstr ""
+
+#. translators: %s: tag name.
+#: inc/breadcrumbs.php:70
+#, php-format
+msgid "Tag: %s"
+msgstr ""
+
+#. translators: %s: author name.
+#: inc/breadcrumbs.php:73
+#, php-format
+msgid "Archief van %s"
+msgstr ""
+
+#: inc/breadcrumbs.php:81
+#: inc/events.php:46
+#: inc/events.php:252
+msgid "Kalender"
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:33
+msgid "Galerij"
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:35
+msgid "Kleine afbeeldingen met een subtitel; een klik opent de afbeelding."
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:114
+#: inc/class-sss-links-widget.php:163
+msgid "Titel:"
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:118
+#: inc/class-sss-links-widget.php:167
+msgid "Subtitel:"
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:122
+msgid "Afbeeldingen:"
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:142
+msgid "Afbeeldingen kiezen"
+msgstr ""
+
+#: inc/class-sss-gallery-widget.php:143
+msgid "Alle afbeeldingen verwijderen"
+msgstr ""
+
+#: inc/class-sss-links-widget.php:37
+msgid "Pagina's en berichten"
+msgstr ""
+
+#: inc/class-sss-links-widget.php:39
+msgid "Een lijst met links naar gekozen pagina’s en berichten, met een subtitel."
+msgstr ""
+
+#: inc/class-sss-links-widget.php:111
+#: inc/settings-page.php:283
+msgid "Pagina’s"
+msgstr ""
+
+#: inc/class-sss-links-widget.php:112
+#: inc/settings-page.php:284
+#: src/blocks/news-items/edit.js:154
+msgid "Berichten"
+msgstr ""
+
+#. translators: %s: title of a page or post that is not published.
+#: inc/class-sss-links-widget.php:145
+#: src/blocks/news-items/edit.js:24
+#, php-format,js-format
+msgid "%s (niet gepubliceerd)"
+msgstr ""
+
+#: inc/class-sss-links-widget.php:171
+msgid "Pagina’s en berichten, in deze volgorde:"
+msgstr ""
+
+#. translators: %d: position in the list, starting at 1.
+#: inc/class-sss-links-widget.php:181
+#, php-format
+msgid "Link %d"
+msgstr ""
+
+#: inc/class-sss-links-widget.php:185
+#: inc/settings-page.php:268
+#: inc/settings-page.php:288
+#: src/blocks/news-items/edit.js:140
+msgid "— Geen —"
+msgstr ""
+
+#: inc/class-sss-links-widget.php:198
+msgid "Sla op voor meer lege regels. Kies \"— Geen —\" om een link te verwijderen. Alleen gepubliceerde pagina’s en berichten verschijnen op de site."
+msgstr ""
+
+#: inc/events.php:33
+#: inc/events.php:35
+msgid "Kalenderitems"
+msgstr ""
+
+#: inc/events.php:34
+msgid "Kalenderitem"
+msgstr ""
+
+#: inc/events.php:36
+msgid "Alle kalenderitems"
+msgstr ""
+
+#: inc/events.php:37
+#: inc/events.php:38
+#: inc/events.php:39
+msgid "Nieuw kalenderitem"
+msgstr ""
+
+#: inc/events.php:40
+msgid "Kalenderitem bewerken"
+msgstr ""
+
+#: inc/events.php:41
+msgid "Kalenderitem bekijken"
+msgstr ""
+
+#: inc/events.php:42
+msgid "Kalenderitems bekijken"
+msgstr ""
+
+#: inc/events.php:43
+msgid "Kalenderitems zoeken"
+msgstr ""
+
+#: inc/events.php:44
+msgid "Geen kalenderitems gevonden."
+msgstr ""
+
+#: inc/events.php:45
+msgid "Geen kalenderitems in de prullenbak."
+msgstr ""
+
+#: inc/events.php:47
+msgid "Kalenderitem gepubliceerd."
+msgstr ""
+
+#: inc/events.php:48
+msgid "Kalenderitem bijgewerkt."
+msgstr ""
+
+#: inc/events.php:49
+msgid "Lijst met kalenderitems"
+msgstr ""
+
+#: inc/events.php:50
+msgid "Navigatie door de kalenderitems"
+msgstr ""
+
+#: inc/events.php:51
+msgid "Kalenderitems filteren"
+msgstr ""
+
+#: inc/map.php:37
+msgid "OpenStreetMap-bijdragers"
+msgstr ""
+
+#: inc/settings-page.php:25
+msgid "Beelden"
+msgstr ""
+
+#: inc/settings-page.php:26
+msgid "Footer"
+msgstr ""
+
+#: inc/settings-page.php:27
+#: template-parts/main-menu.php:20
+msgid "Menu"
+msgstr ""
+
+#: inc/settings-page.php:28
+msgid "Themakleuren"
+msgstr ""
+
+#: inc/settings-page.php:29
+msgid "Diversen"
+msgstr ""
+
+#: inc/settings-page.php:48
+#: inc/settings-page.php:49
+#: inc/settings-page.php:425
+msgid "Site-instellingen"
+msgstr ""
+
+#: inc/settings-page.php:82
+msgid "Kies een afbeelding"
+msgstr ""
+
+#: inc/settings-page.php:83
+msgid "Gebruik deze afbeelding"
+msgstr ""
+
+#: inc/settings-page.php:100
+msgid "Logo"
+msgstr ""
+
+#: inc/settings-page.php:101
+msgid "Achtergrond logo tonen"
+msgstr ""
+
+#: inc/settings-page.php:101
+msgid "Toont de stempel achter het logo (alleen bij \"Menu bovenaan\")."
+msgstr ""
+
+#: inc/settings-page.php:102
+msgid "Standaard bannerbeeld"
+msgstr ""
+
+#: inc/settings-page.php:102
+msgid "Voor de banner op categoriepagina’s en als een pagina geen eigen beeld heeft."
+msgstr ""
+
+#: inc/settings-page.php:105
+msgid "Kop social media"
+msgstr ""
+
+#: inc/settings-page.php:106
+msgid "Social media"
+msgstr ""
+
+#: inc/settings-page.php:107
+msgid "Copyright"
+msgstr ""
+
+#: inc/settings-page.php:108
+msgid "Regel \"Thema door Samen Slim Scouting\""
+msgstr ""
+
+#: inc/settings-page.php:108
+msgid "Toon onderaan de footer een link naar Samen Slim Scouting."
+msgstr ""
+
+#: inc/settings-page.php:111
+msgid "Menutype"
+msgstr ""
+
+#: inc/settings-page.php:112
+msgid "Notificatie: tekst"
+msgstr ""
+
+#: inc/settings-page.php:112
+msgid "Wordt als eerste menu-item in rood getoond, alleen samen met een link."
+msgstr ""
+
+#: inc/settings-page.php:113
+msgid "Notificatie: link"
+msgstr ""
+
+#: inc/settings-page.php:114
+msgid "Belicoon tonen"
+msgstr ""
+
+#: inc/settings-page.php:115
+msgid "Telefoonnummer"
+msgstr ""
+
+#: inc/settings-page.php:116
+msgid "Mailicoon tonen"
+msgstr ""
+
+#: inc/settings-page.php:117
+msgid "E-mailadres"
+msgstr ""
+
+#: inc/settings-page.php:118
+msgid "Zoekicoon tonen"
+msgstr ""
+
+#: inc/settings-page.php:119
+msgid "Zoekpagina"
+msgstr ""
+
+#: inc/settings-page.php:122
+msgid "Hoofdkleur"
+msgstr ""
+
+#: inc/settings-page.php:123
+msgid "Steunkleur"
+msgstr ""
+
+#: inc/settings-page.php:126
+msgid "Deze pagina wordt getoond als een adres niet bestaat (404). Zonder keuze toont het thema een korte standaardtekst."
+msgstr ""
+
+#: inc/settings-page.php:127
+msgid "Tegel-URL"
+msgstr ""
+
+#: inc/settings-page.php:127
+msgid "Voor het kaartblok. Standaard de kaarttegels van OpenStreetMap. Vul alleen een andere URL in als je een eigen tegelleverancier gebruikt; de URL begint met https:// en bevat {z}, {x} en {y}. Een ongeldige of lege URL zet de standaard terug."
+msgstr ""
+
+#: inc/settings-page.php:128
+msgid "Updates via GitHub"
+msgstr ""
+
+#: inc/settings-page.php:332
+#: src/blocks/callout/edit.js:157
+#: src/js/editor.js:89
+msgid "Kies afbeelding"
+msgstr ""
+
+#: inc/settings-page.php:333
+#: inc/settings-page.php:352
+#: src/blocks/news-items/edit.js:103
+#: src/js/editor.js:104
+msgid "Verwijderen"
+msgstr ""
+
+#: inc/settings-page.php:349
+msgid "Naam, bijv. Instagram"
+msgstr ""
+
+#: inc/settings-page.php:349
+msgid "Naam"
+msgstr ""
+
+#: inc/settings-page.php:350
+msgid "Icoon, bijv. fab fa-instagram"
+msgstr ""
+
+#: inc/settings-page.php:350
+msgid "Icoon (Font Awesome-klassen)"
+msgstr ""
+
+#: inc/settings-page.php:351
+msgid "Adres (URL)"
+msgstr ""
+
+#: inc/settings-page.php:375
+msgid "Rij toevoegen"
+msgstr ""
+
+#. translators: %s: example of Font Awesome classes.
+#: inc/settings-page.php:380
+#, php-format
+msgid "Icoon: de klassen van een Font Awesome 5-icoon, bijvoorbeeld %s. Rijen zonder adres worden niet opgeslagen."
+msgstr ""
+
+#. translators: %s: link to Samen Slim Scouting.
+#: inc/settings-page.php:433
+#, php-format
+msgid "Aangeboden door %s"
+msgstr ""
+
+#: inc/settings-page.php:453
+msgid "Instellingen opslaan"
+msgstr ""
+
+#: inc/settings-page.php:458
+msgid "Hulp nodig?"
+msgstr ""
+
+#. translators: 1: e-mail link, 2: website link.
+#: inc/settings-page.php:463
+#, php-format
+msgid "Mail naar %1$s of kijk op %2$s."
+msgstr ""
+
+#: inc/settings-page.php:472
+msgid "Diagnose"
+msgstr ""
+
+#: inc/settings-page.php:473
+msgid "Kopieer dit bij het melden van een probleem:"
+msgstr ""
+
+#: inc/settings-page.php:484
+msgid "Zoekt in het beheer twee keer per dag op GitHub (api.github.com) naar een nieuwe versie van het thema; die verschijnt dan onder Dashboard → Updates. GitHub ziet daarbij het IP-adres van de server. Bezoekers van de site merken hier niets van."
+msgstr ""
+
+#: inc/settings-page.php:487
+msgid "Nog niet actief: de GitHub-repository van het thema is nog niet ingesteld."
+msgstr ""
+
+#: inc/settings-page.php:489
+msgid "Uitgezet met de constante SSS_DISABLE_GITHUB_UPDATES in wp-config.php."
+msgstr ""
+
+#: inc/settings.php:27
+#: inc/settings.php:43
+#: src/blocks/shared/button-controls.js:76
+msgid "Groen"
+msgstr ""
+
+#: inc/settings.php:28
+#: inc/settings.php:44
+#: src/blocks/shared/button-controls.js:72
+msgid "Blauw"
+msgstr ""
+
+#: inc/settings.php:29
+#: inc/settings.php:45
+msgid "Geel"
+msgstr ""
+
+#: inc/settings.php:30
+#: inc/settings.php:46
+msgid "Rood"
+msgstr ""
+
+#: inc/settings.php:31
+#: inc/settings.php:47
+msgid "Oranje"
+msgstr ""
+
+#: inc/settings.php:32
+#: inc/settings.php:48
+msgid "Paars"
+msgstr ""
+
+#: inc/settings.php:59
+msgid "Menu bovenaan"
+msgstr ""
+
+#: inc/settings.php:60
+msgid "Menu aan de zijkant (uitschuifbaar)"
+msgstr ""
+
+#: inc/setup.php:30
+msgid "Hoofdnavigatie"
+msgstr ""
+
+#: inc/setup.php:32
+msgid "Footernavigatie"
+msgstr ""
+
+#: inc/setup.php:45
+msgid "Sidebar-widgets"
+msgstr ""
+
+#: inc/setup.php:47
+msgid "Widgets naast de inhoud op pagina’s met de template \"Pagina met sidebar\"."
+msgstr ""
+
+#: inc/setup.php:57
+msgid "Footer-widgets"
+msgstr ""
+
+#: inc/setup.php:59
+msgid "Widgets in de rechterkolom van de footer."
+msgstr ""
+
+#: inc/template-tags.php:123
+msgid "Bel ons"
+msgstr ""
+
+#: inc/template-tags.php:132
+msgid "Stuur een e-mail"
+msgstr ""
+
+#: inc/template-tags.php:141
+msgid "Zoeken"
+msgstr ""
+
+#: inc/template-tags.php:207
+msgid "vorige"
+msgstr ""
+
+#: inc/template-tags.php:218
+msgid "volgende"
+msgstr ""
+
+#: inc/template-tags.php:263
+msgid "Thema door Samen Slim Scouting"
+msgstr ""
+
+#: inc/updater.php:173
+msgid "De themamap van de update kon niet worden hernoemd."
+msgstr ""
+
+#: inc/widgets.php:44
+msgid "Kies de afbeeldingen"
+msgstr ""
+
+#: inc/widgets.php:45
+msgid "Afbeeldingen gebruiken"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/homepage.php:3
+msgid "Homepagina"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/page-search.php:3
+msgid "Pagina met zoekformulier"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/page-sidebar.php:3
+msgid "Pagina met sidebar"
+msgstr ""
+
+#. translators: 1: number of results, 2: search term.
+#: search.php:32
+#, php-format
+msgid "%1$s zoekresultaat voor ‘%2$s’"
+msgid_plural "%1$s zoekresultaten voor ‘%2$s’"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: search term.
+#: search.php:59
+#, php-format
+msgid "Helaas! We hebben niks gevonden dat past bij ‘%s’"
+msgstr ""
+
+#: src/blocks/calendar/render.php:19
+#: src/blocks/calendar/edit.js:16
+msgid "Komende activiteiten"
+msgstr ""
+
+#: src/blocks/calendar/render.php:39
+msgid "Er zijn geen komende activiteiten."
+msgstr ""
+
+#: src/blocks/featured-item/render.php:21
+msgid "Meer lezen"
+msgstr ""
+
+#: src/blocks/news-items/render.php:47
+msgid "Lees meer"
+msgstr ""
+
+#. translators: %s: category name, for example "Nieuws".
+#: src/blocks/news-items/render.php:55
+#, php-format
+msgid "Meer %s"
+msgstr ""
+
+#. translators: %s: post title.
+#: template-parts/archive-item.php:22
+#, php-format
+msgid "Meer lezen - %s"
+msgstr ""
+
+#: template-parts/archive-item.php:38
+msgid "Lees verder"
+msgstr ""
+
+#: template-parts/search-form.php:22
+msgid "typ je zoekwoord ..."
+msgstr ""
+
+#: template-parts/search-form.php:22
+msgid "Zoekwoord"
+msgstr ""
+
+#: template-parts/search-form.php:23
+msgid "doorzoek de website"
+msgstr ""
+
+#: template-parts/search-form.php:23
+msgid "vind"
+msgstr ""
+
+#: template-parts/slider.php:21
+msgid "Afspelen"
+msgstr ""
+
+#: template-parts/slider.php:21
+msgid "Pauzeren"
+msgstr ""
+
+#: src/blocks/calendar/edit.js:22
+msgid "Instellingen"
+msgstr ""
+
+#: src/blocks/calendar/edit.js:25
+#: src/blocks/featured-item/edit.js:86
+#: src/blocks/two-columns/edit.js:127
+#: src/blocks/two-columns/edit.js:161
+#: src/js/editor.js:143
+#: src/js/editor.js:220
+#: src/js/editor.js:252
+msgid "Kop"
+msgstr ""
+
+#: src/blocks/calendar/edit.js:26
+msgid "Leeg laten voor de standaardkop."
+msgstr ""
+
+#: src/blocks/calendar/edit.js:39
+msgid "Aantal activiteiten"
+msgstr ""
+
+#: src/blocks/calendar/edit.js:43
+msgid "Alleen kalenderitems met een datum vanaf vandaag, de eerstvolgende bovenaan."
+msgstr ""
+
+#: src/blocks/callout/edit.js:22
+msgid "bijl"
+msgstr ""
+
+#: src/blocks/callout/edit.js:23
+msgid "boei"
+msgstr ""
+
+#: src/blocks/callout/edit.js:24
+msgid "gps"
+msgstr ""
+
+#: src/blocks/callout/edit.js:25
+msgid "haken"
+msgstr ""
+
+#: src/blocks/callout/edit.js:26
+msgid "hout"
+msgstr ""
+
+#: src/blocks/callout/edit.js:27
+msgid "kompas"
+msgstr ""
+
+#: src/blocks/callout/edit.js:28
+msgid "lamp"
+msgstr ""
+
+#: src/blocks/callout/edit.js:29
+msgid "touw"
+msgstr ""
+
+#: src/blocks/callout/edit.js:30
+msgid "zaklamp"
+msgstr ""
+
+#: src/blocks/callout/edit.js:31
+msgid "zakmes"
+msgstr ""
+
+#: src/blocks/callout/edit.js:37
+#: src/blocks/featured-item/edit.js:19
+#: src/blocks/two-columns/edit.js:24
+#: src/blocks/two-columns/edit.js:139
+msgid "Tekst…"
+msgstr ""
+
+#: src/blocks/callout/edit.js:49
+#: src/blocks/callout/edit.js:118
+msgid "Afbeelding"
+msgstr ""
+
+#: src/blocks/callout/edit.js:83
+msgid "Geen"
+msgstr ""
+
+#: src/blocks/callout/edit.js:120
+msgid "Eigen beeld"
+msgstr ""
+
+#: src/blocks/callout/edit.js:123
+msgid "Een afbeelding uit de mediabibliotheek."
+msgstr ""
+
+#: src/blocks/callout/edit.js:127
+msgid "Een van de afbeeldingen van het thema."
+msgstr ""
+
+#: src/blocks/callout/edit.js:153
+#: src/js/editor.js:85
+msgid "Andere afbeelding"
+msgstr ""
+
+#: src/blocks/callout/edit.js:177
+msgid "Kies een andere kleur dan de hoofdkleur van de site, anders valt de knop weg tegen de achtergrond."
+msgstr ""
+
+#: src/blocks/callout/edit.js:201
+msgid "Titel"
+msgstr ""
+
+#: src/blocks/featured-item/edit.js:35
+#: src/blocks/two-columns/edit.js:47
+msgid "Beeld"
+msgstr ""
+
+#: src/blocks/featured-item/edit.js:46
+#: src/blocks/two-columns/edit.js:58
+msgid "Ander beeld"
+msgstr ""
+
+#: src/blocks/featured-item/edit.js:50
+#: src/blocks/two-columns/edit.js:62
+msgid "Kies beeld"
+msgstr ""
+
+#: src/blocks/featured-item/edit.js:65
+#: src/blocks/two-columns/edit.js:77
+msgid "Verwijder beeld"
+msgstr ""
+
+#: src/blocks/featured-item/edit.js:72
+msgid "De knop krijgt altijd de steunkleur van de site. Met een link wordt ook de kop een link."
+msgstr ""
+
+#: src/blocks/featured-items/edit.js:36
+msgid "Kop (optioneel)"
+msgstr ""
+
+#: src/blocks/map/edit.js:64
+msgid "Adres niet gevonden. Vul de coördinaten zelf in."
+msgstr ""
+
+#: src/blocks/map/edit.js:73
+msgid "Zoeken lukte niet. Vul de coördinaten zelf in."
+msgstr ""
+
+#: src/blocks/map/edit.js:85
+msgid "Locatie"
+msgstr ""
+
+#: src/blocks/map/edit.js:87
+msgid "Adres"
+msgstr ""
+
+#: src/blocks/map/edit.js:102
+msgid "Zoek coördinaten"
+msgstr ""
+
+#: src/blocks/map/edit.js:105
+msgid "Zoekt het adres op bij Nominatim van OpenStreetMap (© OpenStreetMap-bijdragers), alleen als je op de knop klikt."
+msgstr ""
+
+#: src/blocks/map/edit.js:120
+msgid "Breedtegraad (lat)"
+msgstr ""
+
+#: src/blocks/map/edit.js:133
+msgid "Lengtegraad (lng)"
+msgstr ""
+
+#: src/blocks/map/edit.js:146
+msgid "Zoom"
+msgstr ""
+
+#: src/blocks/map/edit.js:161
+msgid "Kaart"
+msgstr ""
+
+#. translators: 1: latitude, 2: longitude, 3: zoom level.
+#: src/blocks/map/edit.js:166
+#, js-format
+msgid "Speld op %1$s, %2$s (zoom %3$d). De kaart verschijnt op de site."
+msgstr ""
+
+#: src/blocks/map/edit.js:174
+msgid "Vul rechts een adres in en klik op Zoek coördinaten, of vul de coördinaten zelf in."
+msgstr ""
+
+#: src/blocks/map/edit.js:185
+msgid "Bekijk op OpenStreetMap"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:30
+msgid "(geen titel)"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:65
+msgid "Bericht toevoegen"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:66
+msgid "Typ om te zoeken. Alleen gepubliceerde berichten worden getoond."
+msgstr ""
+
+#: src/blocks/news-items/edit.js:88
+#: src/js/editor.js:273
+msgid "Omhoog"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:95
+#: src/js/editor.js:290
+msgid "Omlaag"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:129
+#: src/blocks/news-items/edit.js:131
+msgid "Categorie"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:132
+msgid "De naam staat boven de berichten en linkt naar het archief van de categorie."
+msgstr ""
+
+#: src/blocks/news-items/edit.js:174
+msgid "Nieuws items"
+msgstr ""
+
+#: src/blocks/news-items/edit.js:175
+msgid "Kies rechts een categorie en de berichten."
+msgstr ""
+
+#: src/blocks/shared/button-controls.js:40
+msgid "Knop"
+msgstr ""
+
+#: src/blocks/shared/button-controls.js:42
+msgid "Tekst"
+msgstr ""
+
+#: src/blocks/shared/button-controls.js:50
+msgid "Link"
+msgstr ""
+
+#: src/blocks/shared/button-controls.js:51
+msgid "Zonder link wordt de knop niet getoond."
+msgstr ""
+
+#: src/blocks/shared/button-controls.js:67
+msgid "Kleur"
+msgstr ""
+
+#: src/blocks/shared/button-controls.js:80
+msgid "Zwart"
+msgstr ""
+
+#: src/blocks/two-columns/edit.js:83
+msgid "Knop links"
+msgstr ""
+
+#: src/blocks/two-columns/edit.js:85
+msgid "Deze knop krijgt altijd de steunkleur van de site."
+msgstr ""
+
+#: src/blocks/two-columns/edit.js:96
+msgid "Knop rechts"
+msgstr ""
+
+#: src/blocks/two-columns/edit.js:143
+msgid "Tekst links"
+msgstr ""
+
+#: src/js/editor.js:117
+msgid "Banner"
+msgstr ""
+
+#: src/js/editor.js:120
+msgid "Banner tonen"
+msgstr ""
+
+#: src/js/editor.js:129
+msgid "Achtergrondbeeld"
+msgstr ""
+
+#: src/js/editor.js:137
+msgid "Zonder eigen beeld gebruikt het thema het standaard bannerbeeld uit de Site-instellingen."
+msgstr ""
+
+#: src/js/editor.js:150
+#: src/js/editor.js:204
+msgid "Type"
+msgstr ""
+
+#: src/js/editor.js:154
+msgid "Hoog"
+msgstr ""
+
+#: src/js/editor.js:158
+msgid "Laag"
+msgstr ""
+
+#: src/js/editor.js:193
+#: src/js/editor.js:208
+msgid "Slider"
+msgstr ""
+
+#: src/js/editor.js:196
+msgid "Slider tonen"
+msgstr ""
+
+#: src/js/editor.js:212
+msgid "Video"
+msgstr ""
+
+#. translators: %d: number of the slide.
+#: src/js/editor.js:243
+#, js-format
+msgid "Slide %d"
+msgstr ""
+
+#: src/js/editor.js:309
+msgid "Slide verwijderen"
+msgstr ""
+
+#: src/js/editor.js:331
+msgid "Slide toevoegen"
+msgstr ""
+
+#: src/js/editor.js:379
+msgid "Datum activiteit"
+msgstr ""
+
+#. translators: %s: event date, for example 14.07.2027.
+#: src/js/editor.js:385
+#, js-format
+msgid "Datum van de activiteit: %s"
+msgstr ""
+
+#: src/js/editor.js:391
+msgid "Nog geen datum gekozen. Zonder datum staat het item niet in de kalender."
+msgstr ""
+
+#: src/js/editor.js:407
+msgid "Datum wissen"
+msgstr ""
+
+#: src/blocks/calendar/block.json
+msgctxt "block title"
+msgid "Activiteitenkalender"
+msgstr ""
+
+#: src/blocks/calendar/block.json
+msgctxt "block description"
+msgid "Een lijst met de komende activiteiten uit de kalenderitems, de eerstvolgende uitgelicht."
+msgstr ""
+
+#: src/blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "kalender"
+msgstr ""
+
+#: src/blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "activiteiten"
+msgstr ""
+
+#: src/blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "agenda"
+msgstr ""
+
+#: src/blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "kalenderitems"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block title"
+msgid "Callout"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block description"
+msgid "Blok in de hoofdkleur met links een afbeelding en rechts een titel, tekst en een knop."
+msgstr ""
+
+#: src/blocks/callout/block.json
+#: src/blocks/two-columns/block.json
+msgctxt "block keyword"
+msgid "tekst"
+msgstr ""
+
+#: src/blocks/callout/block.json
+#: src/blocks/featured-items/block.json
+#: src/blocks/news-items/block.json
+#: src/blocks/two-columns/block.json
+msgctxt "block keyword"
+msgid "blok"
+msgstr ""
+
+#: src/blocks/callout/block.json
+#: src/blocks/featured-items/block.json
+#: src/blocks/news-items/block.json
+msgctxt "block keyword"
+msgid "ankeiler"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block keyword"
+msgid "callout"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block keyword"
+msgid "cta"
+msgstr ""
+
+#: src/blocks/featured-item/block.json
+msgctxt "block title"
+msgid "Featured item"
+msgstr ""
+
+#: src/blocks/featured-item/block.json
+msgctxt "block description"
+msgid "Een uitgelicht item met een kop, beeld, tekst en knop."
+msgstr ""
+
+#: src/blocks/featured-items/block.json
+msgctxt "block title"
+msgid "Featured items"
+msgstr ""
+
+#: src/blocks/featured-items/block.json
+msgctxt "block description"
+msgid "Een rij uitgelichte items, elk met een kop, beeld, tekst en knop."
+msgstr ""
+
+#: src/blocks/featured-items/block.json
+#: src/blocks/news-items/block.json
+msgctxt "block keyword"
+msgid "featured"
+msgstr ""
+
+#: src/blocks/featured-items/block.json
+#: src/blocks/news-items/block.json
+msgctxt "block keyword"
+msgid "nieuws"
+msgstr ""
+
+#: src/blocks/featured-items/block.json
+msgctxt "block keyword"
+msgid "uitgelicht"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block title"
+msgid "Kaart"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block description"
+msgid "Een kaart van OpenStreetMap met een rode speld op een adres of coördinaten."
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "kaart"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "map"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "adres"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "locatie"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "openstreetmap"
+msgstr ""
+
+#: src/blocks/news-items/block.json
+msgctxt "block title"
+msgid "Nieuws items"
+msgstr ""
+
+#: src/blocks/news-items/block.json
+msgctxt "block description"
+msgid "Gekozen berichten met beeld, datum, titel en een korte tekst, onder de naam van een categorie."
+msgstr ""
+
+#: src/blocks/news-items/block.json
+msgctxt "block keyword"
+msgid "berichten"
+msgstr ""
+
+#: src/blocks/two-columns/block.json
+msgctxt "block title"
+msgid "Twee kolommen"
+msgstr ""
+
+#: src/blocks/two-columns/block.json
+msgctxt "block description"
+msgid "Twee kolommen. Links een beeld met kop, tekst en een knop. Rechts een kop, opgemaakte tekst en een knop."
+msgstr ""
+
+#: src/blocks/two-columns/block.json
+msgctxt "block keyword"
+msgid "kolommen"
+msgstr ""
+
+#: src/blocks/two-columns/block.json
+msgctxt "block keyword"
+msgid "WYSIWYG"
+msgstr ""

@@ -15,12 +15,13 @@ Nodig: Node 24.15 of hoger met npm, en voor de PHP-controles PHP 8.0 of hoger me
 
 ```sh
 npm install            # gedeelde dev-afhankelijkheden (npm-workspaces)
-composer install       # PHPCS met WordPress Coding Standards en PHPCompatibilityWP
+composer install       # PHPCS met WordPress Coding Standards en PHPCompatibilityWP, en wp i18n make-pot
 
 npm run build          # bouwt CSS, JS en vendorbestanden van alle thema's en plugins
 npm run lint           # ESLint en Stylelint
 npm run check          # pakketcontrole en klassencontrole
 vendor/bin/phpcs       # PHP-codestandaarden en PHP 8.0-compatibiliteit
+composer pot           # maakt het vertaalsjabloon languages/samen-slim-scouting.pot opnieuw
 npm run zip            # bouwt de installeerbare zip(s) in dist/
 ```
 

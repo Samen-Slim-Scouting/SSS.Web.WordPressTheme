@@ -1,14 +1,18 @@
 # Changelog
 
-## 2.0.24 (in ontwikkeling)
+## 2.0.25 (in ontwikkeling)
+
+### Fase 5.2: vertalingen en toegankelijkheid
+
+- Vertaalsjabloon `languages/samen-slim-scouting.pot` met alle teksten van het beheer, de blokken en de site (252 teksten), zodat het thema in andere talen kan worden vertaald.
+- Tekst die alleen voor schermlezers is (de WordPress-klasse `screen-reader-text`, bijvoorbeeld in kernwidgets en de paginanavigatie), staat nu verborgen op het scherm en wordt wel voorgelezen.
+- Gravity Forms: de verborgen labels van naam, e-mail, adres, plaats en land worden nu voorgelezen door schermlezers (ze waren ook voor schermlezers weg); het bestandsveld toont weer een focusrand bij bediening met het toetsenbord.
 
 ### Fase 5.1: updates via GitHub
 
 - Het thema kan nieuwe versies vinden via de publieke GitHub-repository: ze verschijnen dan gewoon onder *Dashboard → Updates*. Alleen een gepubliceerde release met het bestand `samen-slim-scouting.zip` telt; concepten en pre-releases niet.
 - Nieuwe instelling *Updates via GitHub* (tab Diversen, standaard aan). Uit te zetten met de instelling of met de constante `SSS_DISABLE_GITHUB_UPDATES` in `wp-config.php`.
 - Nog niet actief: de repository is nog niet ingesteld. De instellingenpagina meldt dat.
-
-## 2.0.23
 
 ### Fase 4.2.1: herstel galerij
 

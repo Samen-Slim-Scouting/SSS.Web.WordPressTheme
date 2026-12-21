@@ -8,6 +8,7 @@
  * - file names contain only letters, digits, spaces and . _ -;
  * - every block.json parses and its files exist;
  * - the style.css header has the required fields;
+ * - languages/<slug>.pot exists, for the same text domain;
  * - the class check (tools/check-classes.mjs).
  *
  * Usage: node tools/check-theme.mjs <theme-folder>
@@ -90,6 +91,14 @@ for ( const file of files.filter( ( f ) => f.endsWith( '.php' ) ) ) {
 			errors.push( `Other text domain "${ match[ 1 ] }" in ${ rel( file ) }` );
 		}
 	}
+}
+
+// Translation template.
+const pot = join( theme, 'languages', `${ slug }.pot` );
+if ( ! existsSync( pot ) ) {
+	errors.push( `Missing languages/${ slug }.pot (composer pot)` );
+} else if ( ! readFileSync( pot, 'utf8' ).includes( `"X-Domain: ${ slug }\\n"` ) ) {
+	errors.push( `languages/${ slug }.pot has another text domain` );
 }
 
 // File names (also the built files, they go into the zip).
