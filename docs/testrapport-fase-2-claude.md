@@ -39,4 +39,4 @@
 - Pagina 24 (de voorpagina) heeft nu opgeslagen meta `sss_banner` en `sss_slider` met de standaardwaarden (alles uit). Dat geeft hetzelfde resultaat als geen meta.
 - In de editorvoorkeuren van de gebruiker `claude` staan de welkomstgids en de patroonkeuze bij een nieuwe pagina uit.
 
-Niet te controleren: `debug.log` (`WP_DEBUG` staat uit).
+**Correctie (21-12-2026, fase 3.0):** `WP_DEBUG` stond tijdens deze test wel aan; ik had `debug.log` niet bekeken. Het log (via FTP, vanaf 10:31) bevat alleen de melding "print_emoji_styles is verouderd", veroorzaakt door het thema; hersteld in 2.0.6 (zie `testrapport-fase-3.0-claude.md`). Geen andere meldingen van het thema.

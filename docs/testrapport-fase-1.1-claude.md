@@ -89,4 +89,4 @@ Bestanden gebouwd: ja
 
 ## debug.log
 
-Niet beschikbaar: `WP_DEBUG` staat uit en `wp-config.php` is niet bereikbaar met het FTP-account.
+Niet beschikbaar: `WP_DEBUG` stond tijdens deze test uit (diagnoseblok) en `wp-config.php` is niet bereikbaar met het FTP-account. Later is `WP_DEBUG` aangezet; zie de correctie in `testrapport-fase-3.0-claude.md`.

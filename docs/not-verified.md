@@ -35,7 +35,7 @@ Statisch gecontroleerd: `php -l` (PHP 8.0.30), PHPCS met WordPress Coding Standa
 
 ## Fase 1.2 (herstelronde)
 
-- Gemeten op de testsite met de geïnstalleerde zip: zie `testrapport-fase-1.2-claude.md`. Alleen `debug.log` bleef onbekend (`WP_DEBUG` staat uit).
+- Gemeten op de testsite met de geïnstalleerde zip: zie `testrapport-fase-1.2-claude.md`. `debug.log` is later bekeken (correctie in fase 3.0): alleen de emoji-melding, hersteld in 2.0.6.
 
 ## Fase 2 (banner, slider en kruimelpad)
 
@@ -47,7 +47,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 - `prefers-reduced-motion`: geen wisselende slides en een stilstaande video.
 - Het kruimelpad bij kalenderitems (posttype-archief) is pas te testen als het posttype voor kalenderitems bestaat (latere fase); de regel staat er al.
 - De vertalingen van het editorscript (`wp_set_script_translations`) werken pas met een JSON-vertaalbestand; er is nog geen vertaling, de teksten zijn al Nederlands.
-- Na de test op de testsite (zie `testrapport-fase-2-claude.md`) zijn alle punten hierboven gemeten, behalve de knoppen Omhoog, Omlaag en Slide verwijderen in de editor en `debug.log` (`WP_DEBUG` staat uit). De vertalingen van het editorscript blijven open.
+- Na de test op de testsite (zie `testrapport-fase-2-claude.md`) zijn alle punten hierboven gemeten, behalve de knoppen Omhoog, Omlaag en Slide verwijderen in de editor. De vertalingen van het editorscript blijven open.
 
 ## Fase 2.1 (herstelronde)
 

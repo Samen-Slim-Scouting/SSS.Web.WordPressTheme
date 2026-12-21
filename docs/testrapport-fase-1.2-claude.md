@@ -17,4 +17,4 @@
 | 5.1 | OK | Op de homepagina vinkjes in de lijst en schaduw op de afbeelding van het media-en-tekstblok, uit de overgenomen Extra CSS. |
 | Overig | OK | Geen JavaScript-fouten. |
 
-Niet te controleren: `debug.log` (`WP_DEBUG` staat uit).
+**Correctie (21-12-2026, fase 3.0):** `WP_DEBUG` stond tijdens deze test mogelijk al aan (het log begint om 10:31); ik had `debug.log` niet bekeken. Het log (via FTP, vanaf 10:31) bevat alleen de melding "print_emoji_styles is verouderd", veroorzaakt door het thema; hersteld in 2.0.6 (zie `testrapport-fase-3.0-claude.md`). Geen andere meldingen van het thema.
