@@ -10,7 +10,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Kop `menu-top` | 02 | `header.php` | Gelijk, op A4 en A5 na |
 | Kop `menu-side` | 03 | `header.php` | Gelijk, op A4 en A5 na |
 | Menu, alle niveaus | 04 | `template-parts/main-menu.php`, `inc/class-sss-menu-walker.php` | Gelijk, op A5 tot en met A7 na |
-| Pagina | 09 | `page.php` | Gelijk, op A8 na; kruimelpad volgt in fase 2 |
+| Pagina | 09 | `page.php` | Gelijk, op A8 na |
 | Pagina met sidebar | 10 | `page-templates/page-sidebar.php`, `sidebar.php` | Gelijk, op A8 na |
 | Pagina met zoekformulier | 11 | `page-templates/page-search.php`, `template-parts/search-form.php` | Gelijk, op A9 na |
 | Bericht | 12 | `single.php` | Gelijk |
@@ -18,13 +18,17 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Paginering | 14b | `inc/template-tags.php` (`sss_paging`) | Gelijk, op A12 na |
 | Zoekresultaten | 15, 15b | `search.php`, `template-parts/search-item.php` | Gelijk, op A13 na |
 | 404 | 16, 26 | `404.php` | Bewuste afwijking (A14) |
-| Homepagina | 26 | `page-templates/homepage.php` | Gelijk; slider volgt in fase 2 |
+| Homepagina | 26 | `page-templates/homepage.php` | Gelijk |
+| Slider | 05 | `template-parts/slider.php`, `inc/page-head.php`, `src/js/slider.js` | Gelijk, op A26 en A27 na |
+| Videoslider | 06 | `template-parts/slider.php` | Gelijk, op A26 na (`container-kop` heet `container-heading`) |
+| Banner | 07a, 07b | `template-parts/banner.php`, `inc/page-head.php` | Gelijk, op A28 na |
+| Kruimelpad | 08 | `inc/breadcrumbs.php` | Bewuste afwijking (A29) |
 | Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 
 ## Bewuste afwijkingen
 
-- **A1 Doctype:** in de modus `modern` een geldige `<!DOCTYPE html>` als eerste regel (standards mode). Alleen de tijdelijke modus `compatibel` zet `<html>` ervoor, zoals het oude thema. Reden: opdracht 5.4.
+- **A1 Doctype:** een geldige `<!DOCTYPE html>` als eerste regel (standards mode). Reden: opdracht 5.4. De tijdelijke instelling "Weergavemodus" om het oude gedrag (`<html>` vóór de doctype) te vergelijken is in fase 2 verwijderd, na het besluit van de gebruiker om standards mode te houden (21-12-2026).
 - **A2 Head:** geen IE-conditionals, geen `X-UA-Compatible`, geen dubbele `Content-Type`-meta, geen vaste favicon en geen handmatige `<title>`. De titel komt van `title-tag`, het icoon van het WordPress-siteicoon. Reden: verouderd; opdracht 5.6 en 5.8 punt 10.
 - **A3 Body:** geen `data-template="base.twig"` (verboden term, geen functie). `wp_body_open()` staat direct na `<body>` (WordPress-standaard voor plugins).
 - **A4 Logo:** de afbeelding krijgt de sitenaam als `alt` (was leeg) en `width`/`height` van het bestand. Zonder logo staat de sitetitel als tekst in `span.site-title` (was `<img src="">`). Reden: toegankelijkheid, prestaties, opdracht 5.8 punt 11.
@@ -49,3 +53,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 - **A23 Keuzemenu's (fase 1.1):** `select { max-width: 100% }`. In het oude thema kon een keuzemenu met een lange optie (bijvoorbeeld in Contact Form 7) de pagina op een smal scherm breder maken dan het scherm.
 - **A24 Uitgelichte afbeelding (fase 1.2):** op pagina's (standaard, Homepagina, Pagina met zoekformulier en de gekozen 404-pagina) staat `<div class="item-image">` in `<div class="container no-padding">`. In het oude thema stond hij er direct in `#container-page` en daardoor tegen de linkerrand. Besluit van de gebruiker na de test.
 - **A25 Witruimte tussen menu-items (fase 1.2):** na elke `</li>` van het menu staat een regeleinde. Het oude thema had witruimte tussen de items (uit de Twig-template); omdat de items `inline-block` zijn, bepaalt die witruimte mee de breedte van het menu. Daarmee is de markup weer gelijk; staat hier omdat het een bewuste keuze in de walker is.
+- **A26 Pauzeknop slider en video (fase 2):** in `#container-slider` (alleen bij meer dan één slide) en `#container-video` staat een `<button class="sss-pause" aria-pressed="false">` "Pauzeren". De knop is onzichtbaar tot hij toetsenbordfocus krijgt; daarna stopt of hervat hij de slider of de video. Het oude thema had geen manier om de beweging te stoppen. Reden: toegankelijkheid (WCAG 2.2.2, AGENTS.md sectie 7).
+- **A27 Slider zonder bxSlider (fase 2):** dezelfde markup (`ul#slider > li.slide`), maar een klein eigen script in plaats van jQuery en bxSlider. Instellingen gelijk: automatisch bij meer dan één slide, zonder pijlen of bolletjes, oneindig, 5 s per slide, 1,5 s overgang. Het script zet een kopie van de eerste slide achteraan (met `aria-hidden="true"`) voor een naadloze lus, zoals bxSlider dat ook deed, en zet de beweging stil bij hover en focus. Bij `prefers-reduced-motion: reduce` beweegt de slider niet (eerste slide blijft staan) en start de video niet vanzelf.
+- **A28 Banner zonder beeld (fase 2):** zonder eigen beeld en zonder standaardbannerbeeld ontbreekt het `style`-attribuut, in plaats van `background-image:url(  )` met een lege URL. Zelfde uiterlijk (grijs vlak).
+- **A29 Kruimelpad (fase 2):** eigen functie met de markup van Yoast SEO (`#breadcrumbs > span > span … » … span.breadcrumb_last`), ook zonder Yoast. Het laatste item krijgt `aria-current="page"`. De teksten zijn Nederlands en vertaalbaar: "Je zocht naar "x"", "Pagina niet gevonden", "Tag: x", "Archief van x" (Yoast: Engels). Een bericht krijgt "Home » Titel", zonder categorie (vraag V7).

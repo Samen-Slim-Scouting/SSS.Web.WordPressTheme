@@ -36,3 +36,14 @@ Statisch gecontroleerd: `php -l` (PHP 8.0.30), PHPCS met WordPress Coding Standa
 ## Fase 1.2 (herstelronde)
 
 - Gemeten op de testsite met de geïnstalleerde zip: zie `testrapport-fase-1.2-claude.md`. Alleen `debug.log` bleef onbekend (`WP_DEBUG` staat uit).
+
+## Fase 2 (banner, slider en kruimelpad)
+
+Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
+
+- Het editorpaneel (`src/js/editor.js`): of het paneel verschijnt, of de keuze van de template "Homepagina" direct wisselt tussen Banner en Slider, en of opslaan van `sss_banner` en `sss_slider` via de REST API slaagt (schema met `additionalProperties: false`).
+- Het wisselen van de slides, de lus via de kopie van de eerste slide, de pauze bij hover en focus en de pauzeknop.
+- De videoslider: de video-CSS is overgenomen; `#video` staat absoluut binnen `#container-video` (dat krijgt `position: relative`, net als elk element via `html *` in het oude thema). Afspelen, de kop over de video en de pauzeknop zijn niet gezien.
+- `prefers-reduced-motion`: geen wisselende slides en een stilstaande video.
+- Het kruimelpad bij kalenderitems (posttype-archief) is pas te testen als het posttype voor kalenderitems bestaat (latere fase); de regel staat er al.
+- De vertalingen van het editorscript (`wp_set_script_translations`) werken pas met een JSON-vertaalbestand; er is nog geen vertaling, de teksten zijn al Nederlands.

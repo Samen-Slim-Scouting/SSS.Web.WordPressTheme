@@ -34,11 +34,15 @@ Onder *Weergave → Site-instellingen*, in vijf tabs:
 - **Footer:** kop en lijst van social media (naam, Font Awesome-icoon, adres), copyright, en de regel "Thema door Samen Slim Scouting" (standaard aan).
 - **Menu:** menutype (bovenaan of aan de zijkant), notificatie (tekst en link), bel-, mail- en zoekicoon.
 - **Themakleuren:** hoofdkleur en steunkleur, elk groen, blauw, geel, rood, oranje of paars.
-- **Diversen:** pagina voor "niet gevonden" (404) en de tijdelijke weergavemodus.
+- **Diversen:** pagina voor "niet gevonden" (404).
 
-### Weergavemodus (tijdelijk)
+### Banner, slider en kruimelpad
 
-Het oude thema liet de browser in "quirks mode" werken. Dit thema gebruikt standaard geldige HTML5 (`modern`). Met de modus `compatibel` gedraagt de browser zich weer zoals bij het oude thema, zodat je beide kunt vergelijken. **Deze schakelaar is een tijdelijk testmiddel en verdwijnt zodra er een keuze is gemaakt.**
+In de blokeditor staat rechts, onder *Bericht* of *Pagina*, een paneel:
+
+- **Banner** (berichten en pagina's, behalve met de template "Homepagina"): "Banner tonen", een achtergrondbeeld (zonder eigen beeld gebruikt het thema het standaard bannerbeeld uit *Beelden*), een kop en het type Hoog (580 px) of Laag (380 px). Categoriearchieven tonen altijd een lage banner met het standaard bannerbeeld.
+- **Slider** (pagina's met de template "Homepagina", alleen zichtbaar als die pagina de voorpagina is): "Slider tonen" en het type **Slider** (slides met elk een beeld en een kop; bij meer dan één slide wisselen ze elke 5 seconden) of **Video** (de video van het thema met een kop). Met de Tab-toets verschijnt een knop "Pauzeren". Bezoekers die in hun systeem minder beweging hebben gekozen, zien geen wisselende slides en geen automatisch startende video.
+- **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 
 ## Overstappen van scoutingnl 2020
 
@@ -50,7 +54,7 @@ Wat **niet** automatisch meegaat:
 - Het thema is dus geen drop-in-vervanging. Een migratiescript valt buiten dit thema.
 - **Extra CSS** (*Weergave → Customizer → Extra CSS*) bewaart WordPress per thema. Gebruikte je die in het oude thema (bijvoorbeeld voor eigen klassen als vinkjes in lijsten of schaduw op afbeeldingen), kopieer de CSS dan vóór het wisselen en plak hem daarna in de Customizer van dit thema. Anders verdwijnt die opmaak.
 - Geneste blokken (bijvoorbeeld kolommen in kolommen) springen op tablet en mobiel niet meer per niveau extra in, en knoppen in een kolom worden niet meer over de volle breedte getoond. Alleen bovenliggende blokken krijgen de omwikkeling `gb-standard container no-padding`.
-- Het kruimelpad kwam in het oude thema van Yoast SEO; dit thema heeft een eigen kruimelpad (vanaf fase 2).
+- Het kruimelpad kwam in het oude thema van Yoast SEO; dit thema heeft een eigen kruimelpad met dezelfde markup en Nederlandse teksten. Ook met Yoast SEO actief toont het thema alleen zijn eigen kruimelpad.
 - Gravity Forms-hulpklassen heten nu `sss-gf-name`, `sss-gf-email`, `sss-gf-address`, `sss-gf-city`, `sss-gf-country` en `sss-gf-html` (was `scoutingnl-gf-…`).
 - Social-media-iconen: Font Awesome 5 Free, stijlen `fas` (solid) en `fab` (brands).
 - De shortcode `[gallery]` doet niets, net als in het oude thema.

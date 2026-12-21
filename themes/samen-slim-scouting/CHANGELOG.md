@@ -1,8 +1,17 @@
 # Changelog
 
-## 2.0.2 (in ontwikkeling)
+## 2.0.3 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 2: banner, slider en kruimelpad
+
+- Banner per bericht en pagina (beeld, kop, hoog of laag), op categoriearchieven altijd, met het standaard bannerbeeld als terugval.
+- Slider op de voorpagina met de template "Homepagina": slides (beeld en kop) of de video van het thema. Eigen script zonder jQuery of bxSlider, met een pauzeknop voor het toetsenbord en zonder beweging bij "minder beweging".
+- Paneel "Banner" of "Slider" in de blokeditor; de waarden staan in de post-meta `sss_banner` en `sss_slider`.
+- Eigen kruimelpad met de markup van Yoast SEO en Nederlandse teksten, op alles behalve de voorpagina.
+- De tijdelijke instelling "Weergavemodus" is verwijderd: het thema gebruikt altijd standards mode (HTML5).
+- Let op: de zip is ongeveer 17 MB groter door de video.
 
 ### Fase 1.2: herstelronde
 

@@ -2,7 +2,7 @@
 
 ## Herkomst
 
-Dit thema is een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" (versie 1.7.10), oorspronkelijk gemaakt door RWW voor Scouting Nederland. De code is volledig opnieuw geschreven. Het uiterlijk, de stijlafbeeldingen en het lettertype UrbanJungle komen uit dat thema en worden met bronvermelding hergebruikt.
+Dit thema is een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" (versie 1.7.10), oorspronkelijk gemaakt door RWW voor Scouting Nederland. De code is volledig opnieuw geschreven. Het uiterlijk, de stijlafbeeldingen, de video voor de videoslider en het lettertype UrbanJungle komen uit dat thema en worden met bronvermelding hergebruikt.
 
 ## Bestanden van derden
 
@@ -10,6 +10,7 @@ Dit thema is een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" (
 |---|---|---|---|
 | Stijlafbeeldingen (achtergronden, iconen, stempel) | `assets/img/style/` | Thema "scoutingnl 2020" van Scouting Nederland | Hergebruik met bronvermelding |
 | Lettertype UrbanJungle | `assets/fonts/` | Thema "scoutingnl 2020" van Scouting Nederland | Licentie van Scouting Nederland |
+| Video voor de videoslider (`video-banner.mp4`) | `assets/video/` | Thema "scoutingnl 2020" van Scouting Nederland | Hergebruik met bronvermelding |
 | Poppins | `assets/build/fonts/` | The Poppins Project Authors (Indian Type Foundry), via het npm-pakket `@fontsource/poppins` | SIL Open Font License 1.1 |
 | Roboto Slab | `assets/build/fonts/` | Christian Robertson (Google), via het npm-pakket `@fontsource/roboto-slab` | Apache License 2.0 |
 | Font Awesome Free 5.15.4 (CSS, solid en brands) | `assets/build/fontawesome/` | Fonticons, Inc. | CSS: MIT, lettertypen: SIL OFL 1.1, iconen: CC BY 4.0 |

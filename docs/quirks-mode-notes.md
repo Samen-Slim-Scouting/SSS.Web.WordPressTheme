@@ -1,6 +1,6 @@
 # Quirks mode en standards mode
 
-Het oude thema zet `<html>` vóór de doctype. De browser ziet daardoor geen geldige doctype als eerste en rendert de pagina in **quirks mode** (`document.compatMode === "BackCompat"`). Het nieuwe thema gebruikt standaard geldige HTML5 en dus **standards mode** (`"CSS1Compat"`). De tijdelijke instelling *Site-instellingen → Diversen → Weergavemodus* zet met `compatibel` het oude gedrag terug, zodat je beide kunt vergelijken.
+Het oude thema zet `<html>` vóór de doctype. De browser ziet daardoor geen geldige doctype als eerste en rendert de pagina in **quirks mode** (`document.compatMode === "BackCompat"`). Het nieuwe thema gebruikt standaard geldige HTML5 en dus **standards mode** (`"CSS1Compat"`). De tijdelijke instelling "Weergavemodus" (`modern` of `compatibel`) om beide te vergelijken is in fase 2 verwijderd: de gebruiker heeft na de tests in fase 1 besloten standards mode te houden (21-12-2026).
 
 Ik kan de pagina's niet renderen (geen WordPress). Hieronder staat welke regels van de oude CSS gevoelig zijn voor het verschil, en wat ik daarmee heb gedaan. De waarden van de oude CSS zijn het uitgangspunt en zijn niet aangepast.
 
@@ -17,3 +17,7 @@ Ik kan de pagina's niet renderen (geen WordPress). Hieronder staat welke regels 
 ## Wat de gebruiker vergelijkt
 
 Zie het testplan van fase 1: dezelfde pagina op de testsite www.scouting-collect.nl in de modus `modern` en `compatibel`, op 375, 768 en 1440 px. Let vooral op de footer op korte pagina's, de ruimte onder het logo en onder afbeeldingen, en de hoogte van het menu.
+
+## Besluit
+
+Na de tests van fase 1 tot en met 1.2 op test.scouting-collect.nl heeft de gebruiker gekozen voor standards mode (`modern`). De instelling "Weergavemodus" en de regel in het diagnoseblok zijn in fase 2 (2.0.3) verwijderd. Een opgeslagen oude waarde wordt bij het opslaan genegeerd.

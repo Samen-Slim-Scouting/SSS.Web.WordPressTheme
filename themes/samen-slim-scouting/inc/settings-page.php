@@ -99,7 +99,7 @@ function sss_register_settings_fields(): void {
 		'images' => array(
 			'logo'               => array( __( 'Logo', 'samen-slim-scouting' ), 'sss_field_image' ),
 			'showLogoBackground' => array( __( 'Achtergrond logo tonen', 'samen-slim-scouting' ), 'sss_field_checkbox', __( 'Toont de stempel achter het logo (alleen bij "Menu bovenaan").', 'samen-slim-scouting' ) ),
-			'defaultBannerImage' => array( __( 'Standaard bannerbeeld', 'samen-slim-scouting' ), 'sss_field_image', __( 'Voor de banner op categoriepagina’s en als een pagina geen eigen beeld heeft (volgt in fase 2).', 'samen-slim-scouting' ) ),
+			'defaultBannerImage' => array( __( 'Standaard bannerbeeld', 'samen-slim-scouting' ), 'sss_field_image', __( 'Voor de banner op categoriepagina’s en als een pagina geen eigen beeld heeft.', 'samen-slim-scouting' ) ),
 		),
 		'footer' => array(
 			'socialHeading' => array( __( 'Kop social media', 'samen-slim-scouting' ), 'sss_field_text' ),
@@ -124,7 +124,6 @@ function sss_register_settings_fields(): void {
 		),
 		'misc'   => array(
 			'notFoundPage' => array( __( 'Pagina niet gevonden', 'samen-slim-scouting' ), 'sss_field_page', __( 'Deze pagina wordt getoond als een adres niet bestaat (404). Zonder keuze toont het thema een korte standaardtekst.', 'samen-slim-scouting' ) ),
-			'displayMode'  => array( __( 'Weergavemodus', 'samen-slim-scouting' ), 'sss_field_radio', sss_display_modes(), __( 'Tijdelijke testinstelling om beide weergaven te vergelijken. Verdwijnt na de keuze.', 'samen-slim-scouting' ) ),
 		),
 	);
 
@@ -394,7 +393,6 @@ function sss_diagnostics_text(): string {
 		'PHP: ' . PHP_VERSION,
 		'WP_DEBUG: ' . ( defined( 'WP_DEBUG' ) && WP_DEBUG ? 'aan' : 'uit' ),
 		'WP_DEBUG_LOG: ' . ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ? 'aan' : 'uit' ),
-		'Weergavemodus: ' . sss_get_setting( 'displayMode' ),
 		'Menutype: ' . sss_get_setting( 'menuType' ),
 		'Kleuren: ' . sss_get_setting( 'primaryColor' ) . ' / ' . sss_get_setting( 'supportColor' ),
 		'Taal: ' . get_locale(),

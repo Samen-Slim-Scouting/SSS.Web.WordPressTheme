@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function sss_theme_version(): string {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 
-	return is_string( $version ) && '' !== $version ? $version : '2.0.2';
+	return is_string( $version ) && '' !== $version ? $version : '2.0.3';
 }
 
 /**
@@ -62,3 +62,43 @@ function sss_enqueue_assets(): void {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'sss_enqueue_assets' );
+
+/**
+ * Enqueues the slider script, only on a front page that shows a slider
+ * with more than one slide or the video.
+ */
+function sss_enqueue_slider(): void {
+	$slider = sss_current_slider();
+	if ( ! $slider || ( 'slider' === $slider['type'] && count( $slider['slides'] ) < 2 ) ) {
+		return;
+	}
+
+	$asset = sss_script_asset( 'slider' );
+	wp_enqueue_script(
+		'sss-slider',
+		get_template_directory_uri() . '/assets/build/js/slider.js',
+		$asset['dependencies'],
+		$asset['version'],
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'sss_enqueue_slider' );
+
+/**
+ * Enqueues the banner and slider panels in the block editor.
+ */
+function sss_enqueue_editor(): void {
+	$asset = sss_script_asset( 'editor' );
+	wp_enqueue_script(
+		'sss-editor',
+		get_template_directory_uri() . '/assets/build/js/editor.js',
+		$asset['dependencies'],
+		$asset['version'],
+		true
+	);
+	wp_set_script_translations( 'sss-editor', 'samen-slim-scouting', get_template_directory() . '/languages' );
+}
+add_action( 'enqueue_block_editor_assets', 'sss_enqueue_editor' );

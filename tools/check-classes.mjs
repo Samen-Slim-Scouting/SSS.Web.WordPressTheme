@@ -29,6 +29,7 @@ const markupOnly = new Set( [
 	'container-archive', 'container-search-form', 'social-media', 'item-search-result',
 	's', 'previous', 'next', 'page-number', 'widget', 'sidebar', 'footer',
 	'theme-credit', 'site-title', 'grid', 'main', 'copyright', 'frm-search-button',
+	'slide', 'breadcrumb_last', 'has-banner',
 	// Font Awesome.
 	'fa', 'fas', 'fab', 'fa-bars', 'fa-search', 'fa-phone', 'fa-envelope',
 	'fa-exclamation-triangle',
@@ -41,7 +42,7 @@ const markupOnly = new Set( [
 // attribute. Keep this list in step with the code.
 const dynamicNames = [
 	'menu-top', 'menu-side', 'has-bg', 'no-bg', 'no-banner', 'odd', 'even',
-	'mobile', 'hide-mobile', 'previous', 'next', 'page-number', 'youtube', 'vimeo',
+	'has-banner', 'high', 'low', 'mobile', 'hide-mobile', 'previous', 'next', 'page-number', 'youtube', 'vimeo',
 	'green-main', 'blue-main', 'yellow-main', 'red-main', 'orange-main', 'purple-main',
 	'green-support', 'blue-support', 'yellow-support', 'red-support', 'orange-support', 'purple-support',
 	'custom-background', 'menu-item-has-children', 'current-menu-item', 'current_page_item',
@@ -49,7 +50,7 @@ const dynamicNames = [
 ];
 
 // Files that are not front-end markup.
-const skipFiles = [ 'inc/settings-page.php', 'inc/settings.php', 'functions.php' ];
+const skipFiles = [ 'inc/settings-page.php', 'inc/settings.php', 'functions.php', 'src/js/editor.js' ];
 
 /**
  * Lists files below a folder.

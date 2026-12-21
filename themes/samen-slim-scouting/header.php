@@ -41,4 +41,6 @@ sss_document_start();
 				<?php get_template_part( 'template-parts/main-menu', null, array( 'menu_type' => $sss_menu_type ) ); ?>
 			</div>
 		<?php endif; ?>
+		<?php sss_page_head(); ?>
 		<div id="main" class="<?php echo esc_attr( sss_main_class() ); ?>">
+			<?php sss_breadcrumbs(); ?>

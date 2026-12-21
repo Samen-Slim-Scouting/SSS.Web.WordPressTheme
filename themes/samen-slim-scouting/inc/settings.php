@@ -62,18 +62,6 @@ function sss_menu_types(): array {
 }
 
 /**
- * Allowed display modes. Temporary, see the README.
- *
- * @return array<string, string> Value => label.
- */
-function sss_display_modes(): array {
-	return array(
-		'modern'     => __( 'Modern (standaard, HTML5)', 'samen-slim-scouting' ),
-		'compatibel' => __( 'Compatibel (zoals scoutingnl 2020, quirks mode)', 'samen-slim-scouting' ),
-	);
-}
-
-/**
  * Default values of every setting.
  *
  * @return array<string, mixed>
@@ -104,7 +92,6 @@ function sss_settings_defaults(): array {
 		'supportColor'       => 'blue-support',
 		// Tab "Diversen".
 		'notFoundPage'       => 0,
-		'displayMode'        => 'modern',
 	);
 }
 
@@ -120,7 +107,7 @@ function sss_settings_tabs(): array {
 		'footer' => array( 'socialHeading', 'socialLinks', 'copyright', 'footerCredit' ),
 		'menu'   => array( 'menuType', 'showSearchIcon', 'searchPage', 'notificationText', 'notificationLink', 'showMailIcon', 'mailAddress', 'showPhoneIcon', 'phoneNumber' ),
 		'colors' => array( 'primaryColor', 'supportColor' ),
-		'misc'   => array( 'notFoundPage', 'displayMode' ),
+		'misc'   => array( 'notFoundPage' ),
 	);
 }
 
@@ -214,9 +201,6 @@ function sss_sanitize_value( string $key, $value, $fallback ) {
 
 		case 'supportColor':
 			return sss_pick( $value, array_keys( sss_support_colors() ), $fallback );
-
-		case 'displayMode':
-			return sss_pick( $value, array_keys( sss_display_modes() ), $fallback );
 	}
 
 	return $fallback;

@@ -14,17 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Prints the doctype and the opening html tag.
- *
- * In the temporary display mode "compatibel" an <html> tag comes before
- * the doctype, like in scoutingnl 2020, so the browser renders in quirks
- * mode. See docs/quirks-mode-notes.md.
+ * Prints the HTML5 doctype and the opening html tag. The original theme
+ * printed <html> before the doctype (quirks mode); this theme does not.
  */
 function sss_document_start(): void {
-	if ( 'compatibel' === sss_get_setting( 'displayMode' ) ) {
-		echo "<html>\n";
-	}
-
 	echo "<!DOCTYPE html>\n";
 	echo '<html ';
 	language_attributes();
@@ -166,14 +159,6 @@ function sss_post_link( int $post_id ): string {
 	$link = get_permalink( $post_id );
 
 	return is_string( $link ) ? $link : '';
-}
-
-/**
- * Returns the class of #main: empty on the front page, otherwise
- * no-banner. The banner (has-banner) follows in phase 2.
- */
-function sss_main_class(): string {
-	return is_front_page() ? '' : 'no-banner';
 }
 
 /**
