@@ -14,9 +14,9 @@ Ik kan de pagina's niet renderen (geen WordPress). Hieronder staat welke regels 
 6. **`position: relative` op elk element** (`html *`) is in beide modi gelijk, maar bepaalt veel van de opbouw (onder andere het absoluut geplaatste logo). Overgenomen.
 7. **Breedte van `.container`** (Bootstrap 540/720/960/1140 px) is in beide modi gelijk.
 
-## Wat de gebruiker vergelijkt
+## Wat is vergeleken
 
-Zie het testplan van fase 1: dezelfde pagina op de testsite www.scouting-collect.nl in de modus `modern` en `compatibel`, op 375, 768 en 1440 px. Let vooral op de footer op korte pagina's, de ruimte onder het logo en onder afbeeldingen, en de hoogte van het menu.
+In fase 1 tot en met 1.2 (zie de testplannen en -rapporten): dezelfde pagina's op de testsite test.scouting-collect.nl in de modus `modern` en `compatibel`, op 375, 768 en 1440 px, vooral de footer op korte pagina's, de ruimte onder het logo en onder afbeeldingen, en de hoogte van het menu.
 
 ## Besluit
 

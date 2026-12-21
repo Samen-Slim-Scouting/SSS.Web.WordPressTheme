@@ -1,4 +1,4 @@
-# Kleurcontrast per kleur (fase 1)
+# Kleurcontrast per kleur en per combinatie
 
 Berekend met de WCAG 2-formule op de kleurwaarden uit de CSS (niet in een browser gemeten). Norm WCAG AA: **4,5 : 1** voor gewone tekst, **3 : 1** voor grote tekst (vanaf 24 px, of 18,7 px vet).
 
@@ -40,4 +40,23 @@ Daarom is de tekst donker. De balk met de kop heeft witte tekst op de steunkleur
 
 - **Groen** haalt AA alleen voor grote tekst. De `h1.title` (40 px vet) is in orde; links in lopende tekst, het menu en de footertekst in groen niet. Dit is ook de kleur van vrijheid.scouting.nl.
 - **Oranje en geel** zijn als tekstkleur op wit, en als footerachtergrond met witte tekst, slecht leesbaar.
-- Het thema neemt de kleuren ongewijzigd over, omdat het uiterlijk gelijk moet blijven aan scoutingnl 2020. **Beslissing voor de gebruiker (open vraag):** de kleuren zo laten, of voor geel en oranje (en eventueel groen) een donkerdere tekstvariant gebruiken. Dat verandert het uiterlijk.
+- Het thema neemt de kleuren ongewijzigd over, omdat het uiterlijk gelijk moet blijven aan scoutingnl 2020.
+
+## Besluit
+
+De kleuren blijven zoals in scoutingnl 2020, zonder donkerdere tekstvariant voor geel, oranje of groen. Besluit van de gebruiker na fase 5.2 (21-12-2026). Wie een goed leesbare site wil, kiest blauw, rood of paars als hoofdkleur en steunkleur; de tabel hieronder laat per combinatie zien wat dat oplevert.
+
+## Per combinatie
+
+Het laagste contrast van de combinatie: de hoofdkleur (links in de inhoud, titels, footer met witte tekst) of de steunkleur (menu, kruimelpad, "Lees verder"), elk op wit. Voor geel als steunkleur geldt de menukleur `#f6d503`. Tussen haakjes: **AA** = haalt AA voor gewone tekst (4,5), **groot** = alleen voor grote tekst (3), **nee** = haalt geen van beide.
+
+| Hoofdkleur ↓ / steunkleur → | groen | blauw | geel | rood | oranje | paars |
+|---|---|---|---|---|---|---|
+| groen | 3,23 (groot) | 3,23 (groot) | 1,45 (nee) | 3,23 (groot) | 2,33 (nee) | 3,23 (groot) |
+| blauw | 3,23 (groot) | 5,93 (AA) | 1,45 (nee) | 4,94 (AA) | 2,33 (nee) | 5,93 (AA) |
+| geel | 1,36 (nee) | 1,36 (nee) | 1,36 (nee) | 1,36 (nee) | 1,36 (nee) | 1,36 (nee) |
+| rood | 3,23 (groot) | 4,94 (AA) | 1,45 (nee) | 4,94 (AA) | 2,33 (nee) | 4,94 (AA) |
+| oranje | 2,33 (nee) | 2,33 (nee) | 1,45 (nee) | 2,33 (nee) | 2,33 (nee) | 2,33 (nee) |
+| paars | 3,23 (groot) | 5,93 (AA) | 1,45 (nee) | 4,94 (AA) | 2,33 (nee) | 7,79 (AA) |
+
+De standaardcombinatie `green-main` / `blue-support` haalt 3,23: AA voor grote tekst, niet voor gewone tekst.

@@ -2,7 +2,7 @@
 
 Een WordPress-thema voor scoutingverenigingen, aangeboden door [Samen Slim Scouting](https://samenslimscouting.nl). Het thema ziet eruit en werkt zoals het Scouting Nederland-thema "scoutingnl 2020", maar vereist geen enkele plugin.
 
-> **Status: in ontwikkeling (fase 5 van 5).** Deze versie bevat de instellingen, menu's, kleuren, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems, de twee widgets en de updatecontrole via GitHub. Vertalingen, toegankelijkheid en de definitieve documentatie volgen.
+Het thema bevat de instellingen, beide menutypen, de zes kleuren voor hoofd- en steunkleur, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems, de twee widgets, een vertaalsjabloon en de updatecontrole via GitHub.
 
 ## Over Samen Slim Scouting
 
@@ -56,7 +56,7 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 - **Kaart:** een kaart van OpenStreetMap, 400 px hoog, met een rode speld. Vul rechts onder *Locatie* een adres in en klik op *Zoek coördinaten*, of vul de breedte- en lengtegraad zelf in; kies de zoom (1 tot 19). In de editor staat een vlak met de coördinaten en een link naar OpenStreetMap; de kaart zelf verschijnt op de site. Zoomen kan met dubbelklikken, knijpen of het toetsenbord, niet met het muiswiel (zoals de oude Google-kaart).
 
-- **Activiteitenkalender:** de komende activiteiten uit de kalenderitems (vanaf vandaag, de eerstvolgende bovenaan en uitgelicht), met de datum en de titel als link. Kies rechts onder *Instellingen* de kop (leeg laten geeft "Komende activiteiten") en het aantal (1 tot 20, standaard 5). Zonder komende activiteiten staat er "Er zijn geen komende activiteiten.". Het posttype Kalenderitems komt in een volgende versie.
+- **Activiteitenkalender:** de komende activiteiten uit de kalenderitems (vanaf vandaag, de eerstvolgende bovenaan en uitgelicht), met de datum en de titel als link. Kies rechts onder *Instellingen* de kop (leeg laten geeft "Komende activiteiten") en het aantal (1 tot 20, standaard 5). Zonder komende activiteiten staat er "Er zijn geen komende activiteiten.".
 
 - **Kalenderitems:** in het beheer onder *Kalenderitems* (onder Berichten). Kies bij elk item rechts in de zijbalk onder *Datum activiteit* de dag van de activiteit (niet de publicatiedatum erboven); zonder datum staat het item niet in de kalender. De pagina `/kalenderitems/` toont de komende activiteiten; `/kalenderitems/2026/12/` (of een jaar of een dag) de activiteiten van die periode. Werken de adressen niet (een "pagina niet gevonden"), sla dan eenmaal *Instellingen → Permalinks* op.
 
@@ -68,7 +68,7 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 ## Overstappen van scoutingnl 2020
 
-Wat gelijk blijft: het uiterlijk, de kleurcombinaties, de menutypen, de instellingen en (vanaf fase 3) dezelfde zes blokken.
+Wat gelijk blijft: het uiterlijk, de kleurcombinaties, de menutypen, de instellingen en dezelfde zes blokken.
 
 Wat **niet** automatisch meegaat:
 
@@ -108,6 +108,6 @@ Mail naar info@samenslimscouting.nl of kijk op https://samenslimscouting.nl.
 
 ## Licentie
 
-De code valt onder de GNU General Public License, versie 2 of later (zie [LICENSE](LICENSE)). Het logo en de naam Samen Slim Scouting vallen daar niet onder (zie [assets/brand/README.md](assets/brand/README.md)).
+De code valt onder de GNU General Public License, versie 2 of later (zie [LICENSE](LICENSE)). Het logo en de naam Samen Slim Scouting vallen daar niet onder (zie [assets/brand/README.md](assets/brand/README.md)). Waar het merk in het thema staat en hoe je het aanpast: [docs/brand.md](../../docs/brand.md).
 
 © 2026 Samen Slim Scouting B.V. (KvK 42133615)

@@ -134,3 +134,20 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 - Het vertaalsjabloon is gemaakt met `wp i18n make-pot` uit de bronbestanden (PHP, JS in `src/`, `block.json`, de themakop). Niet geprobeerd: een vertaling (`.po`/`.mo`) maken en laden op een site, en de vertaling van de editorscripts (daarvoor zijn ook JSON-bestanden nodig via `wp i18n make-json`, met verwijzingen naar de gebouwde bestanden).
 - De regel voor `.screen-reader-text` en de Gravity Forms-wijzigingen zijn gebouwd en in de CSS gecontroleerd. Op de testsite staat geen Gravity Forms; die wijzigingen zijn niet in een browser gezien.
 - Toegankelijkheid is in de code nagelopen (menu en slider met toetsenbord, `aria`, `alt`, labels, `prefers-reduced-motion`), niet met een schermlezer getest.
+
+## Fase 5.3 (afronding)
+
+Alleen documentatie; geen wijziging in de code. De 6 × 6-tabel in `contrast.md` is berekend uit dezelfde kleurwaarden als de tabel per kleur, niet in een browser gemeten.
+
+## Stand bij de oplevering (2.0.26)
+
+Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:
+
+- **Updates via GitHub, deel B:** een echte update, want de repository is nog de placeholder `OWNER/REPO` (`testplan-fase-5.1.md`).
+- **Een vertaling** (`.po`/`.mo`, en JSON voor de editorscripts) laden op een site.
+- **Gravity Forms:** de hulpklassen `sss-gf-*` en de toegankelijkheidswijzigingen; de plugin staat niet op de testsite.
+- **Schermlezer:** toegankelijkheid is in code nagelopen en met de browser gemeten, niet met een schermlezer gebruikt.
+- **ACF en Timber actief:** niet geprobeerd; het thema roept ze niet aan.
+- **Customizer:** het bewerken van de widgets in de Customizer-voorvertoning.
+- **Overschakelen naar een ander thema** (en terug) op de testsite: niet gedaan, omdat dat daar niet is toegestaan; het opruimen van de adresregels bij `switch_theme` is alleen gelezen.
+- **Automatische thema-updates** en multisite.

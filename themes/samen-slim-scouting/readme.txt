@@ -1,9 +1,9 @@
 === Samen Slim Scouting ===
 Contributors: samenslimscouting
 Requires at least: 7.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.25
+Stable tag: 2.0.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Samen Slim Scouting (https://samenslimscouting.nl) is het overkoepelende initiat
 
 Herkomst: uitbreiding op het Scouting Nederland-thema "scoutingnl 2020", oorspronkelijk gemaakt door RWW voor Scouting Nederland. Geen child theme; het oude thema is niet nodig.
 
-Status: in ontwikkeling (fase 1 van 5).
+Met instellingenpagina, twee menutypen, zes kleuren, banner en slider per pagina, kruimelpad, zes eigen blokken (Callout, Twee kolommen, Featured items, Nieuws items, Kaart, Activiteitenkalender), kalenderitems met datumarchieven en twee widgets.
 
 == Installation ==
 
@@ -31,6 +31,10 @@ Status: in ontwikkeling (fase 1 van 5).
 Bestaande acf/*-blokken, ACF-instellingen en paginavelden worden niet overgenomen; stel ze in dit thema opnieuw in. Extra CSS uit de Customizer hoort bij het oude thema: kopieer die vóór het wisselen en plak hem daarna in de Customizer van dit thema. Zie README.md.
 
 == Frequently Asked Questions ==
+
+= Doet het thema aanroepen naar andere servers? =
+
+Alleen waar nodig: kaarttegels van OpenStreetMap op pagina's met een kaartblok, het zoeken van een adres in de editor na een klik, en hoogstens twee keer per dag een updatecontrole van de server bij api.github.com (uit te zetten onder Site-instellingen > Diversen). Geen tracking. Zie README.md, "Privacy en externe aanroepen".
 
 = Waar krijg ik hulp? =
 

@@ -7,7 +7,7 @@ Deze repository bevat de WordPress-thema's en -plugins van [Samen Slim Scouting]
 | `themes/samen-slim-scouting/` | Thema "Samen Slim Scouting", een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" ([README](themes/samen-slim-scouting/README.md)) |
 | `plugins/` | Nog leeg; voor latere plugins |
 | `tools/` | Gedeelde scripts: vendorbestanden kopiëren, controles, zip, screenshot |
-| `docs/` | Opdracht, inventaris, klassenmapping, verwachte markup, testplannen |
+| `docs/` | Opdracht, inventaris, klassenmapping, verwachte markup, testplannen en -rapporten, merk (`brand.md`), releases (`releasing.md`), risico's, externe aanroepen, contrast |
 
 ## Ontwikkelen
 

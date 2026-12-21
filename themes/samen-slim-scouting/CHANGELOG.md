@@ -1,6 +1,13 @@
 # Changelog
 
-## 2.0.25 (in ontwikkeling)
+## 2.0.26 (21-12-2026)
+
+Eerste volledige versie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins, met het uiterlijk en de functies van scoutingnl 2020. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). De versies 2.0.0 tot en met 2.0.25 waren testrondes; het versienummer ging per ronde omhoog, zodat browsers de nieuwe CSS laden. Hieronder per fase wat erbij kwam.
+
+### Fase 5.3: afronding
+
+- Documentatie afgerond: pagina "Merk" (`docs/brand.md`), kleurcontrast per kleurcombinatie (`docs/contrast.md`), README en `readme.txt` bijgewerkt.
+- Geen wijzigingen in de code van het thema.
 
 ### Fase 5.2: vertalingen en toegankelijkheid
 
@@ -38,8 +45,6 @@
 - Kruimelpad: "Home » Kalender » Titel" en "Home » Kalender » december 2026".
 - Het blok Activiteitenkalender toont nu de komende kalenderitems.
 - De adressen werken direct na het activeren of bijwerken van het thema; bij het overschakelen naar een ander thema blijven ze niet achter.
-
-Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
 
 ### Fase 3.6: blok Activiteitenkalender
 
