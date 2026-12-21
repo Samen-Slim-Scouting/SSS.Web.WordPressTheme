@@ -25,6 +25,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Kruimelpad | 08 | `inc/breadcrumbs.php` | Gelijk aan de oude site, op A29 na |
 | Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
+| Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
 
 ## Bewuste afwijkingen
 
@@ -58,3 +59,4 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 - **A28 Banner zonder beeld (fase 2):** zonder eigen beeld en zonder standaardbannerbeeld ontbreekt het `style`-attribuut, in plaats van `background-image:url(  )` met een lege URL. Zelfde uiterlijk (grijs vlak).
 - **A29 Kruimelpad (fase 2):** eigen functie met de markup van Yoast SEO (`#breadcrumbs > span > span … » … span.breadcrumb_last`), ook zonder Yoast. Het laatste item krijgt `aria-current="page"`. De teksten zijn Nederlands en vertaalbaar. Sinds fase 2.1 zijn "404-fout: pagina niet gevonden" en "Je zocht naar x" gelijk aan de Nederlandse teksten van Yoast op scouting-collect.nl. "Tag: x" en "Archief van x" zijn eigen teksten: op de oude site bestaan geen tag-, auteur- of datumarchieven om mee te vergelijken. Een bericht krijgt "Home » Titel", zonder categorie (vraag V7).
 - **A30 Bannerkop op kleine schermen (fase 2.1):** `#banner h1` krijgt tot 1024 px 2,5 rem (max. 80 %) en tot 575 px 2 rem (max. 90 %), dezelfde stappen als de kop van de slider. Het oude thema hield 5 rem op elk scherm; op 375 px braken woorden en scrolde de pagina 141 px opzij (gevonden bij de test van fase 2).
+- **A31 Editorstijl (fase 3.0):** het oude `gb-editor-styles.css` had drie regels: kolommen als flex, een rode rand om elke kolom (een ontwikkelrestje) en `.wp-block` 90 % breed tot 1100 px. Het nieuwe `editor.css` toont de lettertypen, tekstgrootte, koppen en linkkleur van de voorkant en zet `.wp-block` op 1140 px (de containerbreedte); kolommen gebruiken de opmaak van WordPress zelf. De linkkleur volgt de hoofdkleur uit de instellingen. Brede en volle uitlijning (`alignwide`, `alignfull`) biedt het thema niet aan, net als het oude thema (geen `align-wide`).

@@ -1,0 +1,30 @@
+// Block editor canvas: the fonts, text and content width of the front end,
+// so that core blocks look like they will on the site. Loaded with
+// add_editor_style(), which scopes every rule to the editor canvas.
+// The link colour follows the main colour and is added in inc/editor.php.
+@use "abstracts/variables" as *;
+@use "abstracts/placeholders";
+@use "base/fonts";
+@use "base/typography";
+
+body {
+	@extend %font;
+	font-size: $font-size-base;
+}
+
+p {
+	font-size: 1.125rem;
+	// Same value as base/_global.scss.
+	// stylelint-disable-next-line declaration-property-unit-allowed-list
+	line-height: 190%;
+}
+
+a {
+	color: $blue;
+	text-decoration: underline;
+}
+
+// Same width as .container on a wide screen (Bootstrap 4: 1140px).
+.wp-block {
+	max-width: 1140px;
+}

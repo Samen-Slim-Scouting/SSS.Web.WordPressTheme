@@ -1,8 +1,13 @@
 # Changelog
 
-## 2.0.4 (in ontwikkeling)
+## 2.0.5 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.0: kernblokken
+
+- Editorstijl: de blokeditor toont de lettertypen (Poppins, Roboto Slab), de tekstgrootte, de koppen en de linkkleur (hoofdkleur) van de voorkant, met een inhoudsbreedte van 1140 px zoals de container. De rode rand rond kolommen uit de oude editorstijl (een ontwikkelrestje) is niet overgenomen.
+- De omwikkeling van bovenliggende kernblokken (sinds fase 1) is op alle pagina's van scouting-collect.nl vergeleken met het oude thema.
 
 ### Fase 2.1: herstelronde
 

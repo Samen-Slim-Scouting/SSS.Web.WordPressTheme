@@ -53,3 +53,8 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 
 - Gelezen en statisch gecontroleerd, nog niet op de testsite gezien: de kleinere bannerkop, de nieuwe kruimelpadteksten en de ruimte in het editorpaneel.
 - Testsite: op verzoek van de gebruiker staat de slider van de oude site (2 slides) blijvend op de homepagina (pagina 24).
+
+## Fase 3.0 (kernblokken)
+
+- Gemeten vóór de installatie van 3.0 (met 2.0.4; de omwikkeling is niet gewijzigd): op de 12 pagina's van scouting-collect.nl, 376 blokken op 1440 en 375 px. Alle verschillen vallen onder A17 (knoppen niet over de volle kolombreedte; geen extra inspringing op mobiel).
+- De editorstijl (`editor.css`, linkkleur via `block_editor_settings_all`) is gelezen en gebouwd, nog niet in de editor gezien.
