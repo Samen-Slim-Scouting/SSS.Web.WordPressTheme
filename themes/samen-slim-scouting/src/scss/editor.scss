@@ -9,6 +9,7 @@
 @use "blocks/callout";
 @use "blocks/two-columns";
 @use "blocks/featured-items";
+@use "blocks/news-items";
 
 body {
 	@extend %font;

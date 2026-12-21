@@ -86,3 +86,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.3.2 (herstel koppen in de editor)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: marges en regelhoogte van de koppen in de blokken van het thema in de editor.
+
+## Fase 3.4 (blok Nieuws items)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok, de categorie- en berichtkeuze in de zijbalk (zoeken, volgorde, verwijderen), het servervoorbeeld in de editor, de uitvoer van `render.php` (beeld, datum in het Nederlands, 25 woorden, links), het overslaan van niet-gepubliceerde berichten, de kleuren per hoofd- en steunkleur en de indeling op verschillende breedtes.

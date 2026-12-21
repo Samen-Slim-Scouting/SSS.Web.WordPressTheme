@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function sss_block_names(): array {
-	return array( 'callout', 'two-columns', 'featured-items', 'featured-item' );
+	return array( 'callout', 'two-columns', 'featured-items', 'featured-item', 'news-items' );
 }
 
 /**
@@ -119,4 +119,40 @@ function sss_block_button( $button, string $title = '' ): string {
 	$title = '' === $title ? '' : ' title="' . esc_attr( $title ) . '"';
 
 	return '<a class="btn ' . esc_attr( $color ) . '" href="' . esc_url( $url ) . '"' . $title . '>' . esc_html( $text ) . '</a>';
+}
+
+/**
+ * The published posts of the news items block, in the chosen order, with
+ * the data that render.php prints. Unknown, unpublished and other post types
+ * are skipped; a password protected post shows no text.
+ *
+ * @param mixed $ids Post IDs (block attribute).
+ * @return array<int, array{url: string, image: string, date: string, title: string, text: string}>
+ */
+function sss_news_items( $ids ): array {
+	$items = array();
+
+	foreach ( is_array( $ids ) ? $ids : array() as $id ) {
+		$post = get_post( absint( $id ) );
+		if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
+			continue;
+		}
+
+		$text = '';
+		if ( ! post_password_required( $post ) ) {
+			// 25 words of the content, as in the original theme.
+			$text = wp_trim_words( strip_shortcodes( $post->post_content ), 25, ' ...' );
+			$text = html_entity_decode( $text, ENT_QUOTES, get_bloginfo( 'charset' ) );
+		}
+
+		$items[] = array(
+			'url'   => (string) get_permalink( $post ),
+			'image' => (string) get_the_post_thumbnail_url( $post, 'medium' ),
+			'date'  => (string) get_the_date( 'd F Y', $post ),
+			'title' => html_entity_decode( get_the_title( $post ), ENT_QUOTES, get_bloginfo( 'charset' ) ),
+			'text'  => $text,
+		);
+	}
+
+	return $items;
 }

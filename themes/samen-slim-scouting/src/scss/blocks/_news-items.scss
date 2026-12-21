@@ -1,0 +1,148 @@
+// News items block, ported from components/_gutenberg.scss and the colour
+// loops in common/_colors.scss. In the editor the canvas body has no colour
+// class, so the preview carries .sss-preview-{colour} itself.
+@use "sass:color";
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/placeholders";
+
+.gb-news-items {
+	margin: $space-double 0;
+
+	a {
+		color: $green;
+		text-decoration: none;
+
+		h4 {
+			color: inherit;
+			font-size: $h2;
+		}
+
+		&:hover {
+			color: $blue;
+		}
+	}
+
+	.news-items {
+		display: grid;
+		gap: $space;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		grid-template-rows: auto;
+		margin: $space-double 0;
+
+		.news-item {
+
+			a {
+				text-decoration: none;
+			}
+
+			.title {
+				display: grid;
+				grid-template-areas:
+					"image"
+					"title";
+				grid-template-columns: 1fr;
+				grid-template-rows: 200px minmax(100px, 150px);
+			}
+
+			h5 {
+				background-color: $green;
+				color: #fff;
+				display: block;
+				font-family: $font-heading;
+				font-size: 1.65rem;
+				font-weight: 700;
+				grid-area: title;
+				margin: 0;
+				padding: $space;
+			}
+
+			.image {
+				@extend %bg;
+				grid-area: image;
+				height: 200px;
+				// The date sits on the image (the original theme lacked this).
+				position: relative;
+				width: 100%;
+			}
+
+			.date {
+				bottom: 0;
+				color: #fff;
+				font-weight: 700;
+				left: 0;
+				padding: $space;
+				position: absolute;
+				text-shadow: 1px 1px 0 #000;
+			}
+
+			.text {
+				@extend %excerpt;
+				font-size: 1.125rem;
+				line-height: 190%; // stylelint-disable-line declaration-property-unit-allowed-list
+				margin: $space-double 0;
+			}
+
+			.read-more {
+				color: $green;
+
+				&::after {
+					content: " >";
+				}
+
+				&:hover {
+					color: $blue;
+				}
+			}
+		}
+	}
+
+	.more-news {
+		@extend %btn;
+		background-color: $blue;
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+
+	body.#{$name} .gb-news-items,
+	.sss-preview-#{$name} .gb-news-items {
+
+		h4 {
+			color: $hex;
+		}
+
+		.news-item {
+
+			h5 {
+				background-color: $hex;
+			}
+
+			.read-more:hover {
+				color: $hex;
+			}
+		}
+	}
+}
+
+@each $name, $hex in $support-colors {
+
+	body.#{$name} .gb-news-items,
+	.sss-preview-#{$name} .gb-news-items {
+
+		.news-item .read-more {
+			color: $hex;
+
+			@if $name == "yellow-support" {
+				color: color.adjust($hex, $lightness: -5%);
+				font-weight: 700;
+			}
+		}
+
+		.more-news {
+			background-color: $hex;
+		}
+	}
+}

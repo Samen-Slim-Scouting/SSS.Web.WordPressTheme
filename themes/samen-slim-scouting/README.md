@@ -52,6 +52,8 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 - **Featured items:** een optionele kop met daaronder een rij items. Voeg items toe met de **+** in het blok; verplaats of verwijder ze met de werkbalk van het item. Elk item heeft een kop, een beeld (rechts onder *Beeld*), tekst en een knop. De knop krijgt altijd de steunkleur van de site; met een link wordt ook de kop van het item een link.
 
+- **Nieuws items:** kies rechts onder *Categorie* een categorie en onder *Berichten* de berichten (typ om te zoeken; zet ze met de pijltjes in de goede volgorde). Per bericht staan de uitgelichte afbeelding met de datum, de titel, de eerste 25 woorden en "Lees meer". Alleen gepubliceerde berichten verschijnen; van een bericht met een wachtwoord staat geen tekst.
+
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 
 ## Overstappen van scoutingnl 2020

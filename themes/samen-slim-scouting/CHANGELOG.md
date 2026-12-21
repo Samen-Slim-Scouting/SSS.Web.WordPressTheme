@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.0.15 (in ontwikkeling)
+## 2.0.16 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.4: blok Nieuws items
+
+- Nieuw blok **Nieuws items**: gekozen berichten in een vaste volgorde, elk met de uitgelichte afbeelding en de datum erop, de titel, de eerste 25 woorden en "Lees meer". Daarboven de naam van een categorie als link naar het archief, onderaan de knop "Meer {categorie}". Kies de categorie en de berichten rechts in de zijbalk; de editor toont het blok zoals op de site.
 
 ### Fase 3.3.2: herstel koppen in de editor
 

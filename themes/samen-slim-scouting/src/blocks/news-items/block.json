@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sss/news-items",
+	"title": "Nieuws items",
+	"category": "samen-slim-scouting",
+	"description": "Gekozen berichten met beeld, datum, titel en een korte tekst, onder de naam van een categorie.",
+	"keywords": [ "nieuws", "berichten", "blok", "ankeiler", "featured" ],
+	"textdomain": "samen-slim-scouting",
+	"icon": "excerpt-view",
+	"attributes": {
+		"categoryId": {
+			"type": "integer",
+			"default": 0
+		},
+		"postIds": {
+			"type": "array",
+			"items": {
+				"type": "integer"
+			},
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": true
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

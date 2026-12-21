@@ -27,6 +27,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 en A34 na |
 | Blok Twee kolommen | 20 | `src/blocks/two-columns/` | Gelijk, op A35 na |
 | Blok Featured items | 19 | `src/blocks/featured-items/`, `src/blocks/featured-item/` | Gelijk, op A36 na |
+| Blok Nieuws items | 22 | `src/blocks/news-items/`, `sss_news_items()` in `inc/blocks.php` | Gelijk, op A37 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
 
@@ -85,3 +86,10 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Zonder beeld ontbreekt het `style`-attribuut (was `background-image:url()` met een lege URL), zoals bij de banner (A28).
   - De knop krijgt de steunkleur zonder `!important`. In de editor is de kleurkeuze weggelaten, omdat de steunkleur hem altijd overschreef; de klasse blijft `btn blue`.
   - De tekst van een item bestaat uit alinea's en lijsten (binnenblokken) in plaats van een wysiwyg-veld; de uitvoer is dezelfde HTML.
+- **A37 Nieuws items (fase 3.4):** blok `sss/news-items` (was `acf/news-block`), markup gelijk aan `expected-markup/22` met `titel` → `title`, `beeld` → `image`, `datum` → `date`, `tekst` → `text`, `lees-meer` → `read-more` en `meer-nieuws` → `more-news`. Bewuste verschillen:
+  - Het beeld is zichtbaar: de oude `background-image:url(…;` miste het sluithaakje, waardoor het beeld nooit verscheen (bekende fout, niet overgenomen). Om de datum op het beeld te zetten krijgt `.image` `position: relative`; in het oude thema ontbrak dat (onzichtbaar, omdat het beeld niet verscheen).
+  - Zonder uitgelichte afbeelding ontbreekt het `style`-attribuut, zoals bij de banner (A28).
+  - `a.title` heeft geen leeg `title=""` meer (zoals A36).
+  - Zonder categorie ontbreken de kop en de knop "Meer …" (het oude blok gaf dan een lege link); zonder categorie en berichten toont het blok niets.
+  - Alleen gepubliceerde berichten verschijnen; concepten, privéberichten en verwijderde berichten worden overgeslagen. Van een bericht met een wachtwoord staat geen tekst (het oude blok toonde de beveiligde inhoud). Shortcodes worden uit de tekst gehaald.
+  - "Meer %s" en "Lees meer" zijn vertaalbaar.
