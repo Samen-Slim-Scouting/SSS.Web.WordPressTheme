@@ -82,3 +82,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.3.1 (herstel Featured items in de editor)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de marges van koppen in de blokken van het thema in de editor, de breedte van een item in de editor en het direct invoegen van een item met de **+**.
+
+## Fase 3.3.2 (herstel koppen in de editor)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: marges en regelhoogte van de koppen in de blokken van het thema in de editor.

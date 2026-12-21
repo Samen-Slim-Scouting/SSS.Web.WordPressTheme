@@ -1,12 +1,16 @@
 # Changelog
 
-## 2.0.14 (in ontwikkeling)
+## 2.0.15 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
 
+### Fase 3.3.2: herstel koppen in de editor
+
+- Koppen in de blokken van het thema hebben in de editor nu precies de marges (1 rem boven, 0,5 rem onder) en de regelhoogte (1,2) van de site. In 3.3.1 was de marge boven 0.
+
 ### Fase 3.3.1: herstel Featured items in de editor
 
-- De kop van een item is in de editor weer zichtbaar: koppen in de blokken van het thema krijgen in de editor dezelfde marges als op de site. Daardoor is ook de ruimte bij de koppen van Callout en Twee kolommen in de editor gelijk aan de site.
+- De kop van een item is in de editor weer zichtbaar: koppen in de blokken van het thema krijgen in de editor een marge in plaats van de standaardmarge van de browser.
 - Een item vult in de editor de hele kolombreedte, ook met weinig inhoud.
 - De **+** in Featured items voegt direct een nieuw item in.
 

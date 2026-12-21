@@ -52,8 +52,9 @@ a {
 	width: 100%;
 }
 
-// Headings in the theme's blocks get the margins of the front end
-// (vendor/_bootstrap.scss), which this canvas does not load.
+// Headings in the theme's blocks get the margins and line height of the
+// front end (base/_global.scss, vendor/_bootstrap.scss), which this canvas
+// does not load.
 .gb-callout,
 .gb-two-columns,
 .wp-block-sss-featured-items {
@@ -64,8 +65,8 @@ a {
 	h4,
 	h5,
 	h6 {
-		margin-bottom: 0.5rem;
-		margin-top: 0;
+		line-height: 1.2;
+		margin: $space 0 $space-half 0;
 	}
 }
 
