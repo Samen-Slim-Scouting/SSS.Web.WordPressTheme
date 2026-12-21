@@ -28,6 +28,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Blok Twee kolommen | 20 | `src/blocks/two-columns/` | Gelijk, op A35 na |
 | Blok Featured items | 19 | `src/blocks/featured-items/`, `src/blocks/featured-item/` | Gelijk, op A36 na |
 | Blok Kaart | 23 | `src/blocks/map/`, `inc/map.php`, `src/js/map.js` | Gelijk, op A38 na |
+| Blok Activiteitenkalender | - (ontwerp D3 in `fase-0-vragen.md`) | `src/blocks/calendar/`, `sss_upcoming_events()` in `inc/blocks.php` | Nieuw (A39) |
 | Blok Nieuws items | 22 | `src/blocks/news-items/`, `sss_news_items()` in `inc/blocks.php` | Gelijk, op A37 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
@@ -101,3 +102,9 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Zonder geldige coördinaten toont het blok niets (het oude blok gaf een leeg vak van 400 px).
   - In de editor staat een vlak met de coördinaten en een link naar OpenStreetMap in plaats van een werkende kaart (het oude ACF-veld toonde een Google-kaart). Reden: Leaflet in het editorframe is foutgevoelig en zou in het beheer al tegels laden.
   - De zoom ligt tussen 1 en 19 (de grenzen van de OpenStreetMap-tegels).
+- **A39 Activiteitenkalender (fase 3.6):** blok `sss/calendar`. Het oude blok had geen template en gaf niets weer; het nieuwe blok volgt ontwerp D3 (A) uit `docs/fase-0-vragen.md`, met de markup van het concept daar. Keuzes en verschillen:
+  - Selectie: gepubliceerde items van het posttype `sss_event` (fase 4) met een eventdatum (`sss_event_date`, `Ymd`) vanaf vandaag in de tijdzone van de site, oplopend op datum en bij gelijke datum op titel. Zolang het posttype niet bestaat, is de lijst leeg.
+  - Lege toestand: `p.no-events` met "Er zijn geen komende activiteiten." onder de balk, in plaats van `ul.dates`.
+  - Een lege kop in de editor geeft de vertaalbare standaardkop "Komende activiteiten" (een standaardwaarde in `block.json` is niet vertaalbaar).
+  - De eerstvolgende activiteit heeft de lichte tint van de hoofdkleur als achtergrond, met een rand links in de hoofdkleur en **donkere tekst** (`#222`). In de oude widget was de tekst in de hoofdkleur; die haalt op de eigen tint alleen bij blauw en paars AA voor gewone tekst (zie `contrast.md`).
+  - De andere activiteiten staan op wit in `#222`, met de datum vet; bij hover en focus wordt de regel onderstreept.

@@ -1,0 +1,96 @@
+// Calendar block: a list of upcoming events in the style of the old calendar
+// widget (navigation bar in the support colour, light tint of the main colour
+// for the next event). The text of the next event stays dark: the main colour
+// on its own light tint has too little contrast (docs/contrast.md).
+@use "sass:color";
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+
+.gb-calendar {
+	margin: $space-double 0;
+	overflow: hidden;
+
+	.calendar-nav {
+		background-color: $blue;
+		color: #fff;
+		line-height: 3;
+		padding: 0 $space;
+		text-align: center;
+	}
+
+	.dates,
+	.no-events {
+		background-color: #fff;
+		border: 1px solid $grey-light;
+		border-top: none;
+		margin: 0;
+	}
+
+	.dates {
+		display: grid;
+		gap: 0.125rem;
+		list-style: none;
+		padding: 0.25rem;
+	}
+
+	.no-events {
+		padding: $space;
+		text-align: center;
+	}
+
+	.date {
+		margin: 0;
+		padding: 0;
+
+		a.event {
+			background-color: #fff;
+			color: $grey-dark;
+			display: block;
+			line-height: 1.5;
+			padding: 0.75rem $space;
+			text-decoration: none;
+
+			&:hover,
+			&:focus {
+				text-decoration: underline;
+			}
+		}
+
+		.date-label {
+			font-weight: 700;
+			margin-right: $space-half;
+		}
+
+		&.next-event a.event {
+			background-color: $green-light;
+			border-left: 4px solid $green;
+			font-weight: 700;
+		}
+	}
+}
+
+@each $name, $hex in $support-colors {
+
+	body.#{$name} .gb-calendar,
+	.sss-preview-#{$name} .gb-calendar {
+
+		.calendar-nav {
+			background-color: $hex;
+		}
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+	$tint: color.adjust($hex, $lightness: list.nth($values, 2));
+
+	body.#{$name} .gb-calendar,
+	.sss-preview-#{$name} .gb-calendar {
+
+		.date.next-event a.event {
+			background-color: $tint;
+			border-left-color: $hex;
+		}
+	}
+}

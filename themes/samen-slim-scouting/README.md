@@ -56,6 +56,8 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 - **Kaart:** een kaart van OpenStreetMap, 400 px hoog, met een rode speld. Vul rechts onder *Locatie* een adres in en klik op *Zoek coördinaten*, of vul de breedte- en lengtegraad zelf in; kies de zoom (1 tot 19). In de editor staat een vlak met de coördinaten en een link naar OpenStreetMap; de kaart zelf verschijnt op de site. Zoomen kan met dubbelklikken, knijpen of het toetsenbord, niet met het muiswiel (zoals de oude Google-kaart).
 
+- **Activiteitenkalender:** de komende activiteiten uit de kalenderitems (vanaf vandaag, de eerstvolgende bovenaan en uitgelicht), met de datum en de titel als link. Kies rechts onder *Instellingen* de kop (leeg laten geeft "Komende activiteiten") en het aantal (1 tot 20, standaard 5). Zonder komende activiteiten staat er "Er zijn geen komende activiteiten.". Het posttype Kalenderitems komt in een volgende versie.
+
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 
 ## Overstappen van scoutingnl 2020

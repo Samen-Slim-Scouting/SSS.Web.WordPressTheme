@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function sss_block_names(): array {
-	return array( 'callout', 'two-columns', 'featured-items', 'featured-item', 'news-items', 'map' );
+	return array( 'callout', 'two-columns', 'featured-items', 'featured-item', 'news-items', 'map', 'calendar' );
 }
 
 /**
@@ -155,4 +155,56 @@ function sss_news_items( $ids ): array {
 	}
 
 	return $items;
+}
+
+/**
+ * The next published events (post type sss_event, phase 4), with an event
+ * date from today on in the site's time zone, soonest first. Without the post
+ * type the list is empty.
+ *
+ * @param int $count Number of events, 1 to 20.
+ * @return array<int, array{url: string, title: string, date: string}>
+ */
+function sss_upcoming_events( int $count ): array {
+	if ( ! post_type_exists( 'sss_event' ) ) {
+		return array();
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'        => 'sss_event',
+			'post_status'      => 'publish',
+			'posts_per_page'   => min( 20, max( 1, $count ) ),
+			'no_found_rows'    => true,
+			'suppress_filters' => false,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the event date lives in post meta; the list is short.
+			'meta_query'       => array(
+				'event_date' => array(
+					'key'     => 'sss_event_date',
+					'value'   => wp_date( 'Ymd' ),
+					'compare' => '>=',
+					'type'    => 'NUMERIC',
+				),
+			),
+			'orderby'          => array(
+				'event_date' => 'ASC',
+				'title'      => 'ASC',
+			),
+		)
+	);
+
+	$events = array();
+	foreach ( $posts as $post ) {
+		$date = DateTimeImmutable::createFromFormat( '!Ymd', (string) get_post_meta( $post->ID, 'sss_event_date', true ) );
+		if ( ! $date ) {
+			continue;
+		}
+		$events[] = array(
+			'url'   => (string) get_permalink( $post ),
+			'title' => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
+			'date'  => $date->format( 'd.m.Y' ),
+		);
+	}
+
+	return $events;
 }

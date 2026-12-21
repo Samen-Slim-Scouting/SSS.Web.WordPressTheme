@@ -1,0 +1,10 @@
+/* eslint-disable import/no-unresolved -- the @wordpress packages are externals that WordPress provides at run time. */
+import { registerBlockType } from '@wordpress/blocks';
+import metadata from './block.json';
+import Edit from './edit';
+
+registerBlockType( metadata.name, {
+	edit: Edit,
+	// Dynamic block: render.php reads the upcoming events.
+	save: () => null,
+} );

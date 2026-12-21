@@ -1,8 +1,13 @@
 # Changelog
 
-## 2.0.18 (in ontwikkeling)
+## 2.0.19 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.6: blok Activiteitenkalender
+
+- Nieuw blok **Activiteitenkalender** (het oude blok was leeg): een lijst met de komende activiteiten uit de kalenderitems, met een balk in de steunkleur met de kop (standaard "Komende activiteiten") en per activiteit de datum (dd.mm.jjjj) en de titel als link. De eerstvolgende activiteit staat in de lichte tint van de hoofdkleur. Kop en aantal (1 tot 20, standaard 5) zijn rechts in de zijbalk in te stellen.
+- De kalenderitems zelf komen in fase 4. Tot die tijd toont het blok "Er zijn geen komende activiteiten."
 
 ### Fase 3.5: blok Kaart
 

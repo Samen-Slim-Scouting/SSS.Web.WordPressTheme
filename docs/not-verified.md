@@ -99,3 +99,8 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok en het laden van Leaflet alleen op pagina's met een kaart (`viewScript`/`viewStyle`), het uitstellen tot de kaart in beeld komt, de kaart zelf (tegels, speld, bronvermelding, geen muiswielzoom, geen zoomknoppen), meerdere kaarten op één pagina, het zoeken via Nominatim vanuit de editor en de instelling Tegel-URL (opslaan, ongeldige waarde, terugzetten).
 - Niet te vergelijken zonder schermafbeelding: het uiterlijk naast de oude Google-kaart (de oude kaart staat op geen van de sites).
+
+## Fase 3.6 (blok Activiteitenkalender)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok, de instellingen in de zijbalk (kop, aantal), het servervoorbeeld in de editor, de lege toestand en de kleuren per hoofd- en steunkleur.
+- Niet te controleren vóór fase 4: de lijst met echte activiteiten (selectie vanaf vandaag in de tijdzone van de site, volgorde, aantal, uitlichten van de eerstvolgende, datumnotatie, links), want het posttype `sss_event` bestaat nog niet.

@@ -10,6 +10,7 @@
 @use "blocks/two-columns";
 @use "blocks/featured-items";
 @use "blocks/news-items";
+@use "blocks/calendar";
 
 body {
 	@extend %font;

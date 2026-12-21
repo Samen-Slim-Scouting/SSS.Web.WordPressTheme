@@ -30,8 +30,8 @@ const markupOnly = new Set( [
 	's', 'previous', 'next', 'page-number', 'widget', 'sidebar', 'footer',
 	'theme-credit', 'site-title', 'grid', 'main', 'copyright', 'frm-search-button',
 	'slide', 'breadcrumb_last', 'has-banner',
-	// Map block wrapper, as in the original theme (no CSS there either).
-	'container-gb-block', 'map',
+	// Map and calendar block hooks without CSS, as in the original theme.
+	'container-gb-block', 'map', 'container-calendar', 'future', 'period',
 	// Font Awesome.
 	'fa', 'fas', 'fab', 'fa-bars', 'fa-search', 'fa-phone', 'fa-envelope',
 	'fa-exclamation-triangle',

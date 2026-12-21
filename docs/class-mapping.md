@@ -124,6 +124,8 @@ Open punt (fase 3): de omwikkeling van kernblokken krijgt een Engelse klasse. Vo
 | `#theme-credit` | footer | Regel "Thema door Samen Slim Scouting" (opdracht 5.8 punt 4) |
 | `sss-preview-{kleur}` | blokken, alleen in de editor | Geeft het voorbeeld van een blok de hoofd- en steunkleur (bijvoorbeeld `sss-preview-blue-main sss-preview-blue-support`), omdat de editor geen kleurklasse op `body` heeft |
 | `sss-url-input` | blokken, alleen in de zijbalk van de editor | Maakt het linkveld van een blokknop zo breed als de zijbalk (inline stijl in `inc/blocks.php`) |
+| `date-label` | blok Activiteitenkalender | De datum vóór de titel van een activiteit |
+| `no-events` | blok Activiteitenkalender | Melding als er geen komende activiteiten zijn |
 | `sss-pause` | `#container-slider`, `#container-video` | Pauzeknop voor slider en video, alleen zichtbaar bij toetsenbordfocus (A26) |
 | `sss-*` | beheer | Klassen van de instellingenpagina (`sss-settings`, `sss-brand`, `sss-help`, `sss-media-*`, `sss-social-*`, `sss-diagnostics`); alleen in `admin.css` |
 
