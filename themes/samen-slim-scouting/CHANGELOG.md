@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.0.6 (in ontwikkeling)
+## 2.0.7 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.0.2: herstel
+
+- Geen melding over "wp-editor" meer bij *Weergave → Widgets*: het script van de panelen Banner en Slider laadt alleen nog in de editor van berichten en pagina's.
 
 ### Fase 3.0.1: herstel
 

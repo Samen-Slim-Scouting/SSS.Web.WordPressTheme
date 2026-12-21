@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function sss_theme_version(): string {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 
-	return is_string( $version ) && '' !== $version ? $version : '2.0.6';
+	return is_string( $version ) && '' !== $version ? $version : '2.0.7';
 }
 
 /**
@@ -88,9 +88,16 @@ function sss_enqueue_slider(): void {
 add_action( 'wp_enqueue_scripts', 'sss_enqueue_slider' );
 
 /**
- * Enqueues the banner and slider panels in the block editor.
+ * Enqueues the banner and slider panels in the block editor of posts and
+ * pages. Not in the widget editor: the script needs wp-editor, which
+ * WordPress does not allow there.
  */
 function sss_enqueue_editor(): void {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'post' !== $screen->base || ! in_array( $screen->post_type, array( 'post', 'page' ), true ) ) {
+		return;
+	}
+
 	$asset = sss_script_asset( 'editor' );
 	wp_enqueue_script(
 		'sss-editor',
