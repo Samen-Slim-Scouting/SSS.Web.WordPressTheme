@@ -70,3 +70,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.2 (blok Twee kolommen)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok, het editorvoorbeeld (beeld, koppen, platte tekst links, binnenblokken rechts, twee knoppen), de uitvoer van `render.php`, de kleuren per hoofd- en steunkleur en de indeling op tablet en telefoon.
+
+## Fase 3.2.1 (herstel Twee kolommen)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de `<br />` voor regelafbrekingen in de tekst links en het tekstvak zonder opmaak in de editor.

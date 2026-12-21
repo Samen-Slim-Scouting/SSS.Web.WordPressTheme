@@ -1,8 +1,13 @@
 # Changelog
 
-## 2.0.11 (in ontwikkeling)
+## 2.0.12 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.2.1: herstel Twee kolommen
+
+- Een regelafbreking in de tekst links staat op de site ook op een nieuwe regel, zoals in de editor.
+- Het tekstvak links ziet er in de editor uit als de tekst op de site (geen witte achtergrond, rand of sleephoek).
 
 ### Fase 3.2: blok Twee kolommen
 

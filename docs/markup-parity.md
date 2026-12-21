@@ -75,6 +75,6 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - `id="gb-two-columns-N"` komt van `wp_unique_id()`. Geen CSS of script gebruikt het.
   - Zonder beeld ontbreekt het `style`-attribuut (was `background-image:url()` met een lege URL), zoals bij de banner (A28).
   - De knop (`<a class="btn …">`) verschijnt alleen met een link; het oude blok toonde altijd een knop, ook zonder URL. De `div.button-wrapper` staat er altijd, zodat de kolomindeling gelijk blijft.
-  - De tekst links blijft platte tekst (geëscaped, zonder `<p>`), zoals het oude tekstvak. De tekst rechts bestaat uit alinea's, tussenkoppen en lijsten (binnenblokken) in plaats van een wysiwyg-veld.
+  - De tekst links blijft platte tekst (geëscaped, zonder `<p>`), zoals het oude tekstvak. Sinds fase 3.2.1 wordt een regelafbreking een `<br />` (`nl2br`); het oude tekstvak liet regelafbrekingen weg, waardoor de regels op de site doorliepen en in de editor niet (bevinding B1 van de test van fase 3.2). De tekst rechts bestaat uit alinea's, tussenkoppen en lijsten (binnenblokken) in plaats van een wysiwyg-veld.
   - De linkerknop krijgt de steunkleur zonder `!important`. In de editor is de kleurkeuze voor deze knop weggelaten, omdat de steunkleur hem altijd overschreef; de klasse blijft `btn blue`.
   - Tussenkoppen (h1 tot h4) in de rechterkolom krijgen de hoofdkleur. In het oude thema kreeg alleen `h2` de hoofdkleur en bleven h1, h3 en h4 groen, ook bij een andere hoofdkleur.

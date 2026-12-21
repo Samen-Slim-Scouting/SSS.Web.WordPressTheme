@@ -35,3 +35,18 @@ a {
 .wp-element-button:not(.has-text-color) {
 	color: #fff;
 }
+
+// The plain text field of the two columns block looks like the text on the
+// site, not like a form field.
+.editor-styles-wrapper .gb-two-columns .text textarea {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	margin: 0;
+	overflow: hidden;
+	padding: 0;
+	resize: none;
+	width: 100%;
+}

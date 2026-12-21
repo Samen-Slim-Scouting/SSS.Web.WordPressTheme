@@ -29,7 +29,7 @@ $sss_right_title = is_string( $attributes['rightTitle'] ?? null ) ? $attributes[
 						<h4><?php echo wp_kses( $sss_left_title, array() ); ?></h4>
 					</div>
 					<div class="text">
-						<?php echo esc_html( $sss_left_text ); ?>
+						<?php echo nl2br( esc_html( $sss_left_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by esc_html(); nl2br() only adds <br />. ?>
 					</div>
 					<div class="button-wrapper">
 						<?php echo sss_block_button( $attributes['leftButton'] ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in sss_block_button(). ?>
