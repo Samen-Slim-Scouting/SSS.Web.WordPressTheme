@@ -1,8 +1,13 @@
 # Changelog
 
-## 2.0.16 (in ontwikkeling)
+## 2.0.17 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.4.1: herstel Nieuws items
+
+- Een bericht zonder uitgelichte afbeelding krijgt een grijs beeldvak, zodat de witte datum leesbaar blijft.
+- Een gekozen bericht dat niet gepubliceerd is, staat in de zijbalk met zijn titel en "(niet gepubliceerd)" in plaats van een nummer.
 
 ### Fase 3.4: blok Nieuws items
 

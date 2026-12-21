@@ -90,3 +90,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.4 (blok Nieuws items)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok, de categorie- en berichtkeuze in de zijbalk (zoeken, volgorde, verwijderen), het servervoorbeeld in de editor, de uitvoer van `render.php` (beeld, datum in het Nederlands, 25 woorden, links), het overslaan van niet-gepubliceerde berichten, de kleuren per hoofd- en steunkleur en de indeling op verschillende breedtes.
+
+## Fase 3.4.1 (herstel Nieuws items)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: het grijze beeldvak zonder uitgelichte afbeelding en de titel met "(niet gepubliceerd)" in de zijbalk.

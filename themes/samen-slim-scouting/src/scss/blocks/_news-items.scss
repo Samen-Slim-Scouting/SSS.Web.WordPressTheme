@@ -60,6 +60,8 @@
 
 			.image {
 				@extend %bg;
+				// Without a featured image the white date stays readable.
+				background-color: $grey;
 				grid-area: image;
 				height: 200px;
 				// The date sits on the image (the original theme lacked this).

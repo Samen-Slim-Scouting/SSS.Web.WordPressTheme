@@ -1,5 +1,5 @@
 /* eslint-disable import/no-unresolved, import/no-extraneous-dependencies -- the @wordpress packages are externals that WordPress provides at run time. */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
@@ -16,6 +16,15 @@ import { decodeEntities } from '@wordpress/html-entities';
 import ServerSideRender from '@wordpress/server-side-render';
 import { previewClass } from '../shared/button-controls';
 
+const label = ( post ) =>
+	'publish' === post.status
+		? title( post )
+		: sprintf(
+				/* translators: %s: post title. */
+				__( '%s (niet gepubliceerd)', 'samen-slim-scouting' ),
+				title( post )
+			);
+
 const title = ( post ) =>
 	decodeEntities( post?.title?.rendered || '' ) ||
 	__( '(geen titel)', 'samen-slim-scouting' );
@@ -30,6 +39,7 @@ function PostList( { postIds, onChange } ) {
 					? core.getEntityRecords( 'postType', 'post', {
 							include: postIds,
 							per_page: postIds.length,
+							status: 'any',
 						} ) || []
 					: [],
 				found:
@@ -70,7 +80,7 @@ function PostList( { postIds, onChange } ) {
 				{ postIds.map( ( id, index ) => (
 					<li key={ id } style={ { marginBottom: 8 } }>
 						<div>
-							{ byId[ id ] ? title( byId[ id ] ) : `#${ id }` }
+							{ byId[ id ] ? label( byId[ id ] ) : `#${ id }` }
 						</div>
 						<Button
 							size="small"

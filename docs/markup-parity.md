@@ -88,7 +88,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - De tekst van een item bestaat uit alinea's en lijsten (binnenblokken) in plaats van een wysiwyg-veld; de uitvoer is dezelfde HTML.
 - **A37 Nieuws items (fase 3.4):** blok `sss/news-items` (was `acf/news-block`), markup gelijk aan `expected-markup/22` met `titel` → `title`, `beeld` → `image`, `datum` → `date`, `tekst` → `text`, `lees-meer` → `read-more` en `meer-nieuws` → `more-news`. Bewuste verschillen:
   - Het beeld is zichtbaar: de oude `background-image:url(…;` miste het sluithaakje, waardoor het beeld nooit verscheen (bekende fout, niet overgenomen). Om de datum op het beeld te zetten krijgt `.image` `position: relative`; in het oude thema ontbrak dat (onzichtbaar, omdat het beeld niet verscheen).
-  - Zonder uitgelichte afbeelding ontbreekt het `style`-attribuut, zoals bij de banner (A28).
+  - Zonder uitgelichte afbeelding ontbreekt het `style`-attribuut, zoals bij de banner (A28). Sinds fase 3.4.1 is het beeldvak dan grijs (`#ccc`), zodat de witte datum leesbaar blijft (bevinding B1 van de test van fase 3.4).
   - `a.title` heeft geen leeg `title=""` meer (zoals A36).
   - Zonder categorie ontbreken de kop en de knop "Meer …" (het oude blok gaf dan een lege link); zonder categorie en berichten toont het blok niets.
   - Alleen gepubliceerde berichten verschijnen; concepten, privéberichten en verwijderde berichten worden overgeslagen. Van een bericht met een wachtwoord staat geen tekst (het oude blok toonde de beveiligde inhoud). Shortcodes worden uit de tekst gehaald.
