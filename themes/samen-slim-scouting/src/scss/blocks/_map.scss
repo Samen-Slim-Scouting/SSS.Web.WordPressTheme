@@ -1,0 +1,9 @@
+// Map block (Leaflet). The tiles get a slightly softer look, closer to the
+// original Google map, with CSS filters instead of another tile server.
+.gb-map {
+	background-color: #eee;
+
+	.leaflet-tile-pane {
+		filter: saturate(0.75) brightness(1.04);
+	}
+}

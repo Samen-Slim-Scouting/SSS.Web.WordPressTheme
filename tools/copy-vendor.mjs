@@ -1,7 +1,8 @@
 /**
  * Copies self-hosted third-party files from node_modules into a theme's
  * assets/build/ folder: the Poppins and Roboto Slab fonts (OFL) and Font
- * Awesome Free 5 (CSS: MIT, fonts: OFL). Only the files the theme uses.
+ * Awesome Free 5 (CSS: MIT, fonts: OFL) and Leaflet (BSD-2-Clause). Only the
+ * files the theme uses.
  *
  * Usage: node tools/copy-vendor.mjs <theme-folder>
  */
@@ -51,5 +52,14 @@ for ( const name of [ 'fa-solid-900.woff2', 'fa-brands-400.woff2' ] ) {
 	copyFileSync( join( fa, 'webfonts', name ), join( build, 'fontawesome', 'webfonts', name ) );
 }
 copyFileSync( join( fa, 'LICENSE.txt' ), join( build, 'fontawesome', 'LICENSE.txt' ) );
+
+// Leaflet for the map block: script, styles and licence. The theme uses its
+// own marker image, so Leaflet's images are not copied.
+const leaflet = join( modules, 'leaflet' );
+mkdirSync( join( build, 'leaflet' ), { recursive: true } );
+for ( const name of [ 'leaflet.js', 'leaflet.css' ] ) {
+	copyFileSync( join( leaflet, 'dist', name ), join( build, 'leaflet', name ) );
+}
+copyFileSync( join( leaflet, 'LICENSE' ), join( build, 'leaflet', 'LICENSE.txt' ) );
 
 console.log( `Vendor files copied to ${ build }` );

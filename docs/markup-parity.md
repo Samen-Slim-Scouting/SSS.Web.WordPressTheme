@@ -27,6 +27,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 en A34 na |
 | Blok Twee kolommen | 20 | `src/blocks/two-columns/` | Gelijk, op A35 na |
 | Blok Featured items | 19 | `src/blocks/featured-items/`, `src/blocks/featured-item/` | Gelijk, op A36 na |
+| Blok Kaart | 23 | `src/blocks/map/`, `inc/map.php`, `src/js/map.js` | Gelijk, op A38 na |
 | Blok Nieuws items | 22 | `src/blocks/news-items/`, `sss_news_items()` in `inc/blocks.php` | Gelijk, op A37 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
@@ -93,3 +94,10 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Zonder categorie ontbreken de kop en de knop "Meer …" (het oude blok gaf dan een lege link); zonder categorie en berichten toont het blok niets.
   - Alleen gepubliceerde berichten verschijnen; concepten, privéberichten en verwijderde berichten worden overgeslagen. Van een bericht met een wachtwoord staat geen tekst (het oude blok toonde de beveiligde inhoud). Shortcodes worden uit de tekst gehaald.
   - "Meer %s" en "Lees meer" zijn vertaalbaar.
+- **A38 Kaart (fase 3.5):** blok `sss/map` (was `acf/gmap-block` met Google Maps), markup gelijk aan `expected-markup/23` met `gmap` → `map` en `gb-gmap` → `gb-map`. Bewuste verschillen:
+  - Leaflet met OpenStreetMap-tegels in plaats van Google Maps (besluit D2): geen API-sleutel, geen Google-aanroepen. Zelfde gedrag: geen zoomen met het muiswiel, geen zoomknoppen, één speld op het middelpunt, de opgegeven zoom, 400 px hoog. De speld is een eigen SVG in de rode kleur van de Google-speld (`#ea4335`) met een witte binnencirkel, met het ankerpunt op de punt. De tegels zijn met een CSS-filter iets zachter gemaakt. Rechtsonder staat de verplichte bronvermelding "© OpenStreetMap-bijdragers" en een link naar Leaflet.
+  - Elke kaart op een pagina werkt; het oude script maakte alleen de eerste kaart.
+  - Leaflet en de tegels laden alleen op pagina's met een kaartblok (`viewScript`, `viewStyle`) en pas als de kaart in beeld komt (`IntersectionObserver`); het vak heeft vooraf al zijn hoogte, zodat de pagina niet verspringt. Bij `prefers-reduced-motion` zijn de zoom- en vervaganimaties uit.
+  - Zonder geldige coördinaten toont het blok niets (het oude blok gaf een leeg vak van 400 px).
+  - In de editor staat een vlak met de coördinaten en een link naar OpenStreetMap in plaats van een werkende kaart (het oude ACF-veld toonde een Google-kaart). Reden: Leaflet in het editorframe is foutgevoelig en zou in het beheer al tegels laden.
+  - De zoom ligt tussen 1 en 19 (de grenzen van de OpenStreetMap-tegels).

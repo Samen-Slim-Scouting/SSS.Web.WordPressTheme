@@ -94,3 +94,8 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.4.1 (herstel Nieuws items)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: het grijze beeldvak zonder uitgelichte afbeelding en de titel met "(niet gepubliceerd)" in de zijbalk.
+
+## Fase 3.5 (blok Kaart)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok en het laden van Leaflet alleen op pagina's met een kaart (`viewScript`/`viewStyle`), het uitstellen tot de kaart in beeld komt, de kaart zelf (tegels, speld, bronvermelding, geen muiswielzoom, geen zoomknoppen), meerdere kaarten op één pagina, het zoeken via Nominatim vanuit de editor en de instelling Tegel-URL (opslaan, ongeldige waarde, terugzetten).
+- Niet te vergelijken zonder schermafbeelding: het uiterlijk naast de oude Google-kaart (de oude kaart staat op geen van de sites).

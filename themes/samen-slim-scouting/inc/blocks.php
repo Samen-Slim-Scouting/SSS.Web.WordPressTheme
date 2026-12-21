@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function sss_block_names(): array {
-	return array( 'callout', 'two-columns', 'featured-items', 'featured-item', 'news-items' );
+	return array( 'callout', 'two-columns', 'featured-items', 'featured-item', 'news-items', 'map' );
 }
 
 /**

@@ -1,25 +1,26 @@
 {
 	"name": "samen-slim-scouting",
-	"version": "2.0.17",
+	"version": "2.0.18",
 	"private": true,
 	"description": "WordPress theme for Scouting groups, offered by Samen Slim Scouting.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"vendor": "node ../../tools/copy-vendor.mjs .",
 		"build:css": "sass --no-source-map --style=compressed --load-path=../../node_modules src/scss/theme.scss:assets/build/css/theme.css src/scss/admin.scss:assets/build/css/admin.css src/scss/editor.scss:assets/build/css/editor.css",
-		"build:js": "wp-scripts build menu=./menu.js settings=./settings.js slider=./slider.js editor=./editor.js --webpack-src-dir=src/js --output-path=assets/build/js",
+		"build:js": "wp-scripts build menu=./menu.js settings=./settings.js slider=./slider.js editor=./editor.js map=./map.js --webpack-src-dir=src/js --output-path=assets/build/js",
 		"build": "npm run vendor && npm run build:css && npm run build:js && npm run build:blocks",
 		"lint:js": "wp-scripts lint-js src/js src/blocks",
 		"lint:css": "wp-scripts lint-style \"src/scss/**/*.scss\"",
 		"lint": "npm run lint:js && npm run lint:css",
 		"check": "node ../../tools/check-theme.mjs .",
-		"zip": "npm run build && node ../../tools/make-zip.mjs . samen-slim-scouting-fase-3.4.1.zip",
+		"zip": "npm run build && node ../../tools/make-zip.mjs . samen-slim-scouting-fase-3.5.zip",
 		"build:blocks": "wp-scripts build --webpack-src-dir=src/blocks --webpack-copy-php --output-path=assets/build/blocks"
 	},
 	"devDependencies": {
 		"@fontsource/poppins": "^5.3.1",
 		"@fontsource/roboto-slab": "^5.3.1",
 		"@fortawesome/fontawesome-free": "5.15.4",
-		"bootstrap": "4.2.1"
+		"bootstrap": "4.2.1",
+		"leaflet": "1.9.4"
 	}
 }

@@ -92,6 +92,7 @@ function sss_settings_defaults(): array {
 		'supportColor'       => 'blue-support',
 		// Tab "Diversen".
 		'notFoundPage'       => 0,
+		'mapTileUrl'         => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
 	);
 }
 
@@ -107,7 +108,7 @@ function sss_settings_tabs(): array {
 		'footer' => array( 'socialHeading', 'socialLinks', 'copyright', 'footerCredit' ),
 		'menu'   => array( 'menuType', 'showSearchIcon', 'searchPage', 'notificationText', 'notificationLink', 'showMailIcon', 'mailAddress', 'showPhoneIcon', 'phoneNumber' ),
 		'colors' => array( 'primaryColor', 'supportColor' ),
-		'misc'   => array( 'notFoundPage' ),
+		'misc'   => array( 'notFoundPage', 'mapTileUrl' ),
 	);
 }
 
@@ -201,6 +202,9 @@ function sss_sanitize_value( string $key, $value, $fallback ) {
 
 		case 'supportColor':
 			return sss_pick( $value, array_keys( sss_support_colors() ), $fallback );
+
+		case 'mapTileUrl':
+			return sss_sanitize_tile_url( $value, (string) $fallback );
 	}
 
 	return $fallback;
@@ -317,4 +321,27 @@ function sss_sanitize_settings_form( $input ): array {
 	}
 
 	return $current;
+}
+
+/**
+ * Validates the tile URL of the map block: an https address with the
+ * placeholders {z}, {x} and {y}. Anything else falls back to the default.
+ *
+ * @param mixed  $value    Raw value.
+ * @param string $fallback Default (the OpenStreetMap tiles).
+ */
+function sss_sanitize_tile_url( $value, string $fallback ): string {
+	$url = is_scalar( $value ) ? trim( (string) $value ) : '';
+
+	if ( 1 !== preg_match( '#^https://[^\s"\'<>`]+$#', $url ) ) {
+		return $fallback;
+	}
+
+	foreach ( array( '{z}', '{x}', '{y}' ) as $placeholder ) {
+		if ( ! str_contains( $url, $placeholder ) ) {
+			return $fallback;
+		}
+	}
+
+	return $url;
 }

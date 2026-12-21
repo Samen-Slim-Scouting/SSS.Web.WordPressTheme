@@ -1,8 +1,14 @@
 # Changelog
 
-## 2.0.17 (in ontwikkeling)
+## 2.0.18 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.5: blok Kaart
+
+- Nieuw blok **Kaart** (was Google Map): OpenStreetMap met Leaflet, lokaal meegeleverd, zonder API-sleutel en zonder Google. 400 px hoog, een rode speld, geen zoomen met het muiswiel en geen zoomknoppen, zoals de oude kaart. De kaart en de tegels laden alleen op pagina's met een kaartblok en pas als de kaart in beeld komt.
+- In de editor: adres, breedte- en lengtegraad en zoom; de knop *Zoek coördinaten* zoekt het adres op via Nominatim (alleen na een klik).
+- Nieuwe instelling *Diversen → Tegel-URL* voor een eigen tegelleverancier (standaard OpenStreetMap).
 
 ### Fase 3.4.1: herstel Nieuws items
 

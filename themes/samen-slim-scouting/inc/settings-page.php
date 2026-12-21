@@ -124,6 +124,7 @@ function sss_register_settings_fields(): void {
 		),
 		'misc'   => array(
 			'notFoundPage' => array( __( 'Pagina niet gevonden', 'samen-slim-scouting' ), 'sss_field_page', __( 'Deze pagina wordt getoond als een adres niet bestaat (404). Zonder keuze toont het thema een korte standaardtekst.', 'samen-slim-scouting' ) ),
+			'mapTileUrl'   => array( __( 'Tegel-URL', 'samen-slim-scouting' ), 'sss_field_text', __( 'Voor het kaartblok. Standaard de kaarttegels van OpenStreetMap. Vul alleen een andere URL in als je een eigen tegelleverancier gebruikt; de URL begint met https:// en bevat {z}, {x} en {y}. Een ongeldige of lege URL zet de standaard terug.', 'samen-slim-scouting' ) ),
 		),
 	);
 

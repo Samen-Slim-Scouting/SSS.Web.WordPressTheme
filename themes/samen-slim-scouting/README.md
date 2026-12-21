@@ -34,7 +34,7 @@ Onder *Weergave → Site-instellingen*, in vijf tabs:
 - **Footer:** kop en lijst van social media (naam, Font Awesome-icoon, adres), copyright, en de regel "Thema door Samen Slim Scouting" (standaard aan).
 - **Menu:** menutype (bovenaan of aan de zijkant), notificatie (tekst en link), bel-, mail- en zoekicoon.
 - **Themakleuren:** hoofdkleur en steunkleur, elk groen, blauw, geel, rood, oranje of paars.
-- **Diversen:** pagina voor "niet gevonden" (404).
+- **Diversen:** pagina voor "niet gevonden" (404) en de tegel-URL van het kaartblok (standaard OpenStreetMap).
 
 ### Banner, slider en kruimelpad
 
@@ -53,6 +53,8 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 - **Featured items:** een optionele kop met daaronder een rij items. Voeg items toe met de **+** in het blok; verplaats of verwijder ze met de werkbalk van het item. Elk item heeft een kop, een beeld (rechts onder *Beeld*), tekst en een knop. De knop krijgt altijd de steunkleur van de site; met een link wordt ook de kop van het item een link.
 
 - **Nieuws items:** kies rechts onder *Categorie* een categorie en onder *Berichten* de berichten (typ om te zoeken; zet ze met de pijltjes in de goede volgorde). Per bericht staan de uitgelichte afbeelding met de datum, de titel, de eerste 25 woorden en "Lees meer". Alleen gepubliceerde berichten verschijnen; van een bericht met een wachtwoord staat geen tekst.
+
+- **Kaart:** een kaart van OpenStreetMap, 400 px hoog, met een rode speld. Vul rechts onder *Locatie* een adres in en klik op *Zoek coördinaten*, of vul de breedte- en lengtegraad zelf in; kies de zoom (1 tot 19). In de editor staat een vlak met de coördinaten en een link naar OpenStreetMap; de kaart zelf verschijnt op de site. Zoomen kan met dubbelklikken, knijpen of het toetsenbord, niet met het muiswiel (zoals de oude Google-kaart).
 
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 
@@ -73,7 +75,12 @@ Wat **niet** automatisch meegaat:
 
 ## Privacy en externe aanroepen
 
-Het thema laadt geen bestanden van andere servers: lettertypen, iconen en scripts staan in het thema zelf. Er is geen tracking. Latere fasen voegen een kaart (OpenStreetMap-tegels, alleen op pagina's met een kaartblok) en een updatecontrole via GitHub toe; die staan dan hier beschreven.
+Het thema laadt geen bestanden van andere servers: lettertypen, iconen en scripts (ook Leaflet voor de kaart) staan in het thema zelf. Er is geen tracking. Twee externe aanroepen blijven over:
+
+- **Kaarttegels (kaartblok):** op een pagina met een kaartblok haalt de browser van de bezoeker de kaarttegels op bij de tegelserver (standaard `tile.openstreetmap.org`), pas als de kaart in beeld komt. Daarbij ziet de tegelserver het IP-adres van de bezoeker. Pagina's zonder kaartblok laden geen kaart en geen tegels. De OpenStreetMap-tegels zijn gratis voor gewoon gebruik, maar vallen onder het [gebruiksbeleid van OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/): geen zwaar verkeer, geen massaal downloaden. Voor een drukbezochte site kan een eigen of betaalde tegelleverancier nodig zijn; vul die in onder *Site-instellingen → Diversen → Tegel-URL*.
+- **Adres zoeken (alleen in de editor):** de knop *Zoek coördinaten* in het kaartblok vraagt het adres op bij Nominatim van OpenStreetMap, alleen na een klik, hoogstens één keer per seconde. Bezoekers van de site doen deze aanroep nooit. Wil je dat niet, vul dan de coördinaten zelf in.
+
+Een latere fase voegt een updatecontrole via GitHub toe; die staat dan hier beschreven.
 
 ## Ondersteuning
 

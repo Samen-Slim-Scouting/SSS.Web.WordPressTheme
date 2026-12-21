@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sss/map",
+	"title": "Kaart",
+	"category": "samen-slim-scouting",
+	"description": "Een kaart van OpenStreetMap met een rode speld op een adres of coördinaten.",
+	"keywords": [ "kaart", "map", "adres", "locatie", "openstreetmap" ],
+	"textdomain": "samen-slim-scouting",
+	"icon": "location",
+	"attributes": {
+		"address": {
+			"type": "string",
+			"default": ""
+		},
+		"lat": {
+			"type": "number"
+		},
+		"lng": {
+			"type": "number"
+		},
+		"zoom": {
+			"type": "integer",
+			"default": 14
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": true
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "sss-map",
+	"viewStyle": "sss-leaflet",
+	"render": "file:./render.php"
+}

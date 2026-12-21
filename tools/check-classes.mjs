@@ -30,6 +30,8 @@ const markupOnly = new Set( [
 	's', 'previous', 'next', 'page-number', 'widget', 'sidebar', 'footer',
 	'theme-credit', 'site-title', 'grid', 'main', 'copyright', 'frm-search-button',
 	'slide', 'breadcrumb_last', 'has-banner',
+	// Map block wrapper, as in the original theme (no CSS there either).
+	'container-gb-block', 'map',
 	// Font Awesome.
 	'fa', 'fas', 'fab', 'fa-bars', 'fa-search', 'fa-phone', 'fa-envelope',
 	'fa-exclamation-triangle',

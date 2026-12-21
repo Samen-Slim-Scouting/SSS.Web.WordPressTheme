@@ -15,8 +15,10 @@ Dit thema is een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" (
 | Roboto Slab | `assets/build/fonts/` | Christian Robertson (Google), via het npm-pakket `@fontsource/roboto-slab` | Apache License 2.0 |
 | Font Awesome Free 5.15.4 (CSS, solid en brands) | `assets/build/fontawesome/` | Fonticons, Inc. | CSS: MIT, lettertypen: SIL OFL 1.1, iconen: CC BY 4.0 |
 | Bootstrap 4.2.1 (Reboot en een klein deel van de CSS) | in `assets/build/css/theme.css` | The Bootstrap Authors, Twitter, Inc. | MIT |
+| Leaflet 1.9.4 (kaartblok) | `assets/build/leaflet/` | Vladimir Agafonkin en de Leaflet-bijdragers, via het npm-pakket `leaflet` | BSD 2-Clause |
+| Kaarttegels (geladen bij de bezoeker, niet in het thema) | `tile.openstreetmap.org` | © OpenStreetMap-bijdragers | Kaartgegevens: ODbL; bronvermelding staat op elke kaart |
 
-De licentieteksten van Poppins, Roboto Slab en Font Awesome staan naast de bestanden in `assets/build/`.
+De licentieteksten van Poppins, Roboto Slab, Font Awesome en Leaflet staan naast de bestanden in `assets/build/`.
 
 ## Logo
 
