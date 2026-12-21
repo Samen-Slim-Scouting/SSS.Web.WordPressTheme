@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sss/two-columns",
+	"title": "Twee kolommen",
+	"category": "samen-slim-scouting",
+	"description": "Twee kolommen. Links een beeld met kop, tekst en een knop. Rechts een kop, opgemaakte tekst en een knop.",
+	"keywords": [ "tekst", "blok", "kolommen", "WYSIWYG" ],
+	"textdomain": "samen-slim-scouting",
+	"icon": "columns",
+	"attributes": {
+		"imageId": {
+			"type": "integer",
+			"default": 0
+		},
+		"leftTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"leftText": {
+			"type": "string",
+			"default": ""
+		},
+		"leftButton": {
+			"type": "object",
+			"default": {
+				"text": "",
+				"url": "",
+				"color": "blue"
+			}
+		},
+		"rightTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"rightButton": {
+			"type": "object",
+			"default": {
+				"text": "",
+				"url": "",
+				"color": "blue"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": true
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

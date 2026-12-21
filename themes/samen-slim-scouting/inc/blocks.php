@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function sss_block_names(): array {
-	return array( 'callout' );
+	return array( 'callout', 'two-columns' );
 }
 
 /**
@@ -61,12 +61,13 @@ add_filter( 'block_categories_all', 'sss_block_category' );
 
 /**
  * Gives the block editor scripts the theme URL and the main colour, for
- * the icon picker and the colour of the block previews.
+ * the icon picker and the colours of the block previews.
  */
 function sss_block_editor_data(): void {
 	$data = array(
-		'url'       => get_template_directory_uri(),
-		'mainColor' => (string) sss_get_setting( 'primaryColor' ),
+		'url'          => get_template_directory_uri(),
+		'mainColor'    => (string) sss_get_setting( 'primaryColor' ),
+		'supportColor' => (string) sss_get_setting( 'supportColor' ),
 	);
 
 	wp_add_inline_script( 'wp-blocks', 'window.sssTheme = ' . wp_json_encode( $data ) . ';', 'before' );

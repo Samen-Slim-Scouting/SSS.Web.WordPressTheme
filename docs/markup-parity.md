@@ -25,6 +25,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Kruimelpad | 08 | `inc/breadcrumbs.php` | Gelijk aan de oude site, op A29 na |
 | Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
 | Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 en A34 na |
+| Blok Twee kolommen | 20 | `src/blocks/two-columns/` | Gelijk, op A35 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
 
@@ -70,3 +71,10 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - De knop verschijnt alleen met een link, zoals in het oude blok.
   - De CSS staat in `theme.css` (zoals in het oude thema) en in `editor.css`; in de editor is er geen bewegende skyline.
 - **A34 Links in de callout (fase 3.1.1):** links in de tekst van een callout zijn wit en onderstreept (`.gb-callout .callout .content a:not(.btn)`). In het oude thema kregen ze de linkkleur (`body.<kleur>-main a`), dezelfde kleur als de achtergrond van het blok, en waren ze onzichtbaar (gevonden bij de test van fase 3.1). De knop zelf blijft gelijk.
+- **A35 Twee kolommen (fase 3.2):** blok `sss/two-columns` (was `acf/two-columns-block`), markup gelijk aan `expected-markup/20` met `beeld` → `image`, `tekst` → `text`, `knop` → `button-wrapper` en `blauw` → `blue`. Bewuste verschillen:
+  - `id="gb-two-columns-N"` komt van `wp_unique_id()`. Geen CSS of script gebruikt het.
+  - Zonder beeld ontbreekt het `style`-attribuut (was `background-image:url()` met een lege URL), zoals bij de banner (A28).
+  - De knop (`<a class="btn …">`) verschijnt alleen met een link; het oude blok toonde altijd een knop, ook zonder URL. De `div.button-wrapper` staat er altijd, zodat de kolomindeling gelijk blijft.
+  - De tekst links blijft platte tekst (geëscaped, zonder `<p>`), zoals het oude tekstvak. De tekst rechts bestaat uit alinea's, tussenkoppen en lijsten (binnenblokken) in plaats van een wysiwyg-veld.
+  - De linkerknop krijgt de steunkleur zonder `!important`. In de editor is de kleurkeuze voor deze knop weggelaten, omdat de steunkleur hem altijd overschreef; de klasse blijft `btn blue`.
+  - Tussenkoppen (h1 tot h4) in de rechterkolom krijgen de hoofdkleur. In het oude thema kreeg alleen `h2` de hoofdkleur en bleven h1, h3 en h4 groen, ook bij een andere hoofdkleur.

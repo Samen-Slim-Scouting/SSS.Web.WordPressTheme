@@ -1,0 +1,130 @@
+// Two columns block, ported from components/_gutenberg.scss and the colour
+// loops in common/_colors.scss. In the editor the canvas body has no colour
+// class, so the preview carries .sss-preview-{colour} itself.
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/placeholders";
+
+.gb-two-columns {
+	display: grid;
+	gap: $space-double;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: auto;
+	margin: $space-double 0;
+
+	.col-headerimage,
+	.col-wysiwyg {
+		align-items: start;
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: auto auto 1fr;
+
+		ul {
+
+			li {
+				font-size: 1.125rem;
+				line-height: 190%; // stylelint-disable-line declaration-property-unit-allowed-list
+			}
+		}
+	}
+
+	.col-headerimage {
+		background-color: $green-light;
+
+		.image {
+			@extend %bg;
+			height: 350px;
+
+			h4 {
+				color: #fff;
+				font-size: $h2;
+				padding: $space-double;
+				text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+			}
+		}
+
+		.text {
+			align-self: stretch;
+			font-size: 1.125rem;
+			line-height: 190%; // stylelint-disable-line declaration-property-unit-allowed-list
+			padding: $space-double;
+		}
+	}
+
+	.col-wysiwyg {
+		border: 0.125rem solid $green;
+		grid-template-rows: 4rem auto 5rem;
+
+		h4 {
+			font-size: $h2;
+			overflow: hidden;
+			padding: $space-double;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.content {
+			padding: $space-double;
+
+			h1,
+			h2,
+			h3,
+			h4 {
+				color: $green;
+				font-size: $h2;
+			}
+		}
+	}
+
+	.button-wrapper {
+		align-self: end;
+		padding: 0 $space-double $space-double $space-double;
+
+		.btn {
+			@extend %btn;
+		}
+	}
+
+	@media #{$screen-mddown} {
+		grid-template-columns: 1fr;
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+
+	body.#{$name} .gb-two-columns,
+	.gb-two-columns.sss-preview-#{$name} {
+
+		.col-headerimage {
+			background-color: rgba($hex, $main-transparency);
+		}
+
+		.col-wysiwyg {
+			border-color: $hex;
+
+			.content {
+
+				h1,
+				h2,
+				h3,
+				h4 {
+					color: $hex;
+				}
+			}
+		}
+	}
+}
+
+// The button of the left column always has the support colour.
+@each $name, $hex in $support-colors {
+
+	body.#{$name} .gb-two-columns,
+	.gb-two-columns.sss-preview-#{$name} {
+
+		.col-headerimage .btn {
+			background-color: $hex;
+		}
+	}
+}

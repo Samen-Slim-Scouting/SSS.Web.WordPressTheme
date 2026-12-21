@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.0.10 (in ontwikkeling)
+## 2.0.11 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.2: blok Twee kolommen
+
+- Nieuw blok **Twee kolommen**: links een beeld met een kop erop, een tekst en een knop in de steunkleur; rechts een kop, opgemaakte tekst (alinea's, tussenkoppen, lijsten) en een knop (blauw, groen of zwart). Op tablet en telefoon staan de kolommen onder elkaar.
 
 ### Fase 3.1.1: herstel Callout
 

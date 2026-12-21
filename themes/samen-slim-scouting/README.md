@@ -48,6 +48,8 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 - **Callout:** een vlak in de hoofdkleur met links een afbeelding en rechts een titel, tekst en een knop. Kies rechts onder *Afbeelding* een van de 10 iconen of zet "Eigen beeld" aan voor een afbeelding uit de mediabibliotheek. Onder *Knop* staan de tekst, de link en de kleur; zonder link is er geen knop.
 
+- **Twee kolommen:** links een beeld met een kop erop, een korte tekst en een knop; rechts een kop, opgemaakte tekst en een knop. Kies het beeld rechts onder *Beeld*. De linkerknop krijgt altijd de steunkleur van de site; voor de rechterknop kies je blauw, groen of zwart. Zonder link is er geen knop.
+
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 
 ## Overstappen van scoutingnl 2020

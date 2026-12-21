@@ -174,6 +174,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 				<ButtonControls
 					id={ `sss-callout-button-${ clientId }` }
+					colorHelp={ __(
+						'Kies een andere kleur dan de hoofdkleur van de site, anders valt de knop weg tegen de achtergrond.',
+						'samen-slim-scouting'
+					) }
 					value={ button }
 					onChange={ ( value ) => setAttributes( { button: value } ) }
 				/>

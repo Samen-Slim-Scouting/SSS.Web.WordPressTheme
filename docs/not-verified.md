@@ -66,3 +66,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.1.1 (herstel Callout)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de witte, onderstreepte links in de callout (site en editor), de breedte van het linkveld in de zijbalk (inline stijl op `wp-block-editor`) en de hulptekst bij de knopkleur.
+
+## Fase 3.2 (blok Twee kolommen)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van het blok, het editorvoorbeeld (beeld, koppen, platte tekst links, binnenblokken rechts, twee knoppen), de uitvoer van `render.php`, de kleuren per hoofd- en steunkleur en de indeling op tablet en telefoon.
