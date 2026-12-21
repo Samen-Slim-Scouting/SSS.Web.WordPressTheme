@@ -73,9 +73,13 @@ Dit bestand geldt voor iedere wijziging in deze repository, groot of klein, door
 - **Geen database-dumps, geen persoonsgegevens, geen binaire bijlagen** buiten de afbeeldingen, het logo en de lettertypen waarvoor toestemming bestaat (zie `ATTRIBUTION.md`).
 - **Geen WordPress draaien of hosten** (sectie 2, punt 1), ook niet "alleen even om te testen".
 - **Geen ongevraagde acties met effect buiten de repo:** niets publiceren, releasen, taggen, pushen, mailen of op andere sites wijzigen zonder uitdrukkelijke opdracht van de gebruiker.
+- **Uitzondering testsite (21-12-2026):** op verzoek van de gebruiker mag een agent op **test.scouting-collect.nl** (en alleen daar) het testplan uitvoeren met het beheer- en FTP-account dat de gebruiker daarvoor gaf: thema-instellingen wijzigen en testinhoud maken. Leg de instellingen vooraf vast, zet ze na afloop terug, verwijder testinhoud en noem elke blijvende wijziging in het testrapport. De inloggegevens staan nooit in de repo, in commits of in rapporten. www.scouting-collect.nl alleen lezen (ter vergelijking met het oude thema).
 - **Geen ongevraagde extra functies, opruimacties of herstructureringen** buiten de opgedragen wijziging.
 - **Geen copy-paste uit het oude thema** van de bekende fouten (sectie 4, laatste punt) en niet van de bestanden uit de lijst hierboven.
 - **Geen code die de zip onbruikbaar maakt:** bestandsnamen met alleen letters, cijfers, spaties en `. _ -`.
+
+### 8.1 Wat expliciet wel mag
+- testen op de test-website https://test.scouting-collect.nl
  
 ## 9. Bij iedere wijziging
  
