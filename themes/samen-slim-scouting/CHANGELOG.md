@@ -1,6 +1,11 @@
 # Changelog
 
-## 2.0.20 (in ontwikkeling)
+## 2.0.21 (in ontwikkeling)
+
+### Fase 4.1.1: herstel datumpaneel
+
+- Het paneel heet nu *Datum activiteit*, zodat het niet te verwarren is met de publicatiedatum erboven.
+- Heeft een kalenderitem nog geen datum, dan klapt het paneel bij het openen van de editor vanzelf open.
 
 ### Fase 4.1: kalenderitems
 

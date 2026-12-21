@@ -11,6 +11,7 @@ import {
 	store as editorStore,
 } from '@wordpress/editor';
 import { useSelect, useDispatch } from '@wordpress/data';
+import { useEffect } from '@wordpress/element';
 import { store as coreStore } from '@wordpress/core-data';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import {
@@ -345,6 +346,9 @@ const toYmd = ( iso ) => ( iso || '' ).slice( 0, 10 ).replace( /-/g, '' );
 const toLabel = ( ymd ) =>
 	`${ ymd.slice( 6, 8 ) }.${ ymd.slice( 4, 6 ) }.${ ymd.slice( 0, 4 ) }`;
 
+// Panel id: the plugin name and the panel name.
+const EVENT_PANEL = 'sss-page-head/sss-event-date';
+
 function EventDatePanel() {
 	const value = useSelect(
 		( select ) =>
@@ -355,12 +359,24 @@ function EventDatePanel() {
 	const { editPost } = useDispatch( editorStore );
 	const update = ( ymd ) => editPost( { meta: { sss_event_date: ymd } } );
 	const iso = toIso( value );
+	const isOpen = useSelect(
+		( select ) => select( editorStore ).isEditorPanelOpened( EVENT_PANEL ),
+		[]
+	);
+	const { toggleEditorPanelOpened } = useDispatch( editorStore );
+
+	// Without a date the panel opens once, so it is not overlooked.
+	useEffect( () => {
+		if ( ! iso && ! isOpen ) {
+			toggleEditorPanelOpened( EVENT_PANEL );
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when the editor opens.
+	}, [] );
 
 	return (
 		<PluginDocumentSettingPanel
 			name="sss-event-date"
-			title={ __( 'Datum', 'samen-slim-scouting' ) }
-			initialOpen
+			title={ __( 'Datum activiteit', 'samen-slim-scouting' ) }
 		>
 			<p>
 				{ iso

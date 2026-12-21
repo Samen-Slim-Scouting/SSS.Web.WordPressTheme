@@ -58,7 +58,7 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 - **Activiteitenkalender:** de komende activiteiten uit de kalenderitems (vanaf vandaag, de eerstvolgende bovenaan en uitgelicht), met de datum en de titel als link. Kies rechts onder *Instellingen* de kop (leeg laten geeft "Komende activiteiten") en het aantal (1 tot 20, standaard 5). Zonder komende activiteiten staat er "Er zijn geen komende activiteiten.". Het posttype Kalenderitems komt in een volgende versie.
 
-- **Kalenderitems:** in het beheer onder *Kalenderitems* (onder Berichten). Kies bij elk item rechts in de zijbalk onder *Datum* de dag van de activiteit; zonder datum staat het item niet in de kalender. De pagina `/kalenderitems/` toont de komende activiteiten; `/kalenderitems/2026/12/` (of een jaar of een dag) de activiteiten van die periode. Werken de adressen niet (een "pagina niet gevonden"), sla dan eenmaal *Instellingen → Permalinks* op.
+- **Kalenderitems:** in het beheer onder *Kalenderitems* (onder Berichten). Kies bij elk item rechts in de zijbalk onder *Datum activiteit* de dag van de activiteit (niet de publicatiedatum erboven); zonder datum staat het item niet in de kalender. De pagina `/kalenderitems/` toont de komende activiteiten; `/kalenderitems/2026/12/` (of een jaar of een dag) de activiteiten van die periode. Werken de adressen niet (een "pagina niet gevonden"), sla dan eenmaal *Instellingen → Permalinks* op.
 
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 

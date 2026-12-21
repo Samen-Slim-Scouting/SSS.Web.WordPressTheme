@@ -109,3 +109,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 
 - Gelezen, gebouwd en statisch gecontroleerd; de datumlogica (perioden, schrikkeljaar, ongeldige datums, opschonen van de datum) is los getest met PHP 8.0 en nagebootste WordPress-functies. Nog niet in WordPress gezien: het posttype in het beheer, het datumpaneel, het opslaan van de datum via REST, de rewrite rules (archief, datumarchieven, feeds, paginering), het automatisch flushen na het bijwerken, het opruimen bij een ander thema, de titels en het kruimelpad, en het blok Activiteitenkalender met echte items.
 - Bekende beperking (ook in het oude thema): een kalenderitem waarvan het adres (slug) alleen uit vier cijfers bestaat (bijvoorbeeld "2027") is niet bereikbaar: `/kalenderitems/2027/` is het jaararchief.
+
+## Fase 4.1.1 (herstel datumpaneel)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de nieuwe paneelnaam en het vanzelf openklappen zonder datum (en dat het paneel dicht blijft als het item al een datum heeft en de redacteur het had dichtgeklapt).
