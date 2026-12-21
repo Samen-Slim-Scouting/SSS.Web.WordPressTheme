@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function sss_block_names(): array {
-	return array( 'callout', 'two-columns' );
+	return array( 'callout', 'two-columns', 'featured-items', 'featured-item' );
 }
 
 /**
@@ -102,9 +102,10 @@ function sss_callout_icons(): array {
  * Returns the button of a block as HTML, or '' without a URL.
  * Markup as in the original theme: <a class="btn {colour}" href="…">text</a>.
  *
- * @param mixed $button Block attribute {text, url, color}.
+ * @param mixed  $button Block attribute {text, url, color}.
+ * @param string $title  Optional title attribute.
  */
-function sss_block_button( $button ): string {
+function sss_block_button( $button, string $title = '' ): string {
 	$button = is_array( $button ) ? $button : array();
 	$url    = is_string( $button['url'] ?? null ) ? trim( $button['url'] ) : '';
 
@@ -115,5 +116,7 @@ function sss_block_button( $button ): string {
 	$color = in_array( $button['color'] ?? '', array( 'blue', 'green', 'black' ), true ) ? $button['color'] : 'blue';
 	$text  = is_string( $button['text'] ?? null ) ? $button['text'] : '';
 
-	return '<a class="btn ' . esc_attr( $color ) . '" href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>';
+	$title = '' === $title ? '' : ' title="' . esc_attr( $title ) . '"';
+
+	return '<a class="btn ' . esc_attr( $color ) . '" href="' . esc_url( $url ) . '"' . $title . '>' . esc_html( $text ) . '</a>';
 }

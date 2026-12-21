@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sss/featured-item",
+	"title": "Featured item",
+	"category": "samen-slim-scouting",
+	"parent": [ "sss/featured-items" ],
+	"description": "Een uitgelicht item met een kop, beeld, tekst en knop.",
+	"textdomain": "samen-slim-scouting",
+	"icon": "format-image",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "integer",
+			"default": 0
+		},
+		"button": {
+			"type": "object",
+			"default": {
+				"text": "",
+				"url": "",
+				"color": "blue"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

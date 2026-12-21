@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sss/featured-items",
+	"title": "Featured items",
+	"category": "samen-slim-scouting",
+	"description": "Een rij uitgelichte items, elk met een kop, beeld, tekst en knop.",
+	"keywords": [ "featured", "blok", "ankeiler", "nieuws", "uitgelicht" ],
+	"textdomain": "samen-slim-scouting",
+	"icon": "grid-view",
+	"allowedBlocks": [ "sss/featured-item" ],
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": true
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

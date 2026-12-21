@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.0.12 (in ontwikkeling)
+## 2.0.13 (in ontwikkeling)
 
 Nieuwe hoofdversie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). Het versienummer gaat per testronde omhoog, zodat browsers de nieuwe CSS laden.
+
+### Fase 3.3: blok Featured items
+
+- Nieuw blok **Featured items**: een optionele kop en een rij items (zoveel als je wilt, naast elkaar zolang ze minstens 300 px breed zijn). Elk item heeft een kop, een beeld, tekst (alinea's en lijsten met ronde pijltjes) en een knop in de steunkleur. Met een link wordt ook de kop van het item een link.
 
 ### Fase 3.2.1: herstel Twee kolommen
 

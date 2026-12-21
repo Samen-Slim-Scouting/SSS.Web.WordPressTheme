@@ -74,3 +74,7 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 ## Fase 3.2.1 (herstel Twee kolommen)
 
 - Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de `<br />` voor regelafbrekingen in de tekst links en het tekstvak zonder opmaak in de editor.
+
+## Fase 3.3 (blok Featured items)
+
+- Gelezen, gebouwd en statisch gecontroleerd; nog niet in WordPress gezien: de registratie van beide blokken (het item alleen binnen Featured items), toevoegen, verplaatsen en verwijderen van items, het editorvoorbeeld, de uitvoer van beide `render.php`-bestanden, de kleuren per hoofd- en steunkleur en de indeling op verschillende breedtes.

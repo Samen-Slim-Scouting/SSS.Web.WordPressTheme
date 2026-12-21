@@ -1,0 +1,116 @@
+// Featured items block, ported from components/_gutenberg.scss and the
+// colour loops in common/_colors.scss. In the editor the canvas body has no
+// colour class, so the preview carries .sss-preview-{colour} itself.
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/placeholders";
+
+.gb-featured-items {
+	display: grid;
+	gap: $space;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	grid-template-rows: auto;
+	margin: $space-double 0;
+
+	.featured-item {
+		display: grid;
+		grid-template-columns: 100%;
+		grid-template-rows: minmax(20px, 80px) 200px auto 60px;
+
+		a {
+			text-decoration: none;
+		}
+
+		h5 {
+			color: $green;
+			font-family: $font-heading;
+			font-size: 2.5rem;
+			font-weight: 700;
+			max-width: 100%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.image {
+			@extend %bg;
+			height: 200px;
+			margin-bottom: $space;
+			width: 100%;
+		}
+
+		.text {
+			font-size: 1.125rem;
+			line-height: 190%; // stylelint-disable-line declaration-property-unit-allowed-list
+			margin-top: $space;
+
+			ul {
+				padding: 0;
+
+				li {
+					list-style: none;
+					margin-bottom: $space;
+
+					&::before {
+						align-items: center;
+						border-radius: 50%;
+						box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+						content: ">";
+						display: inline-flex;
+						height: 2rem;
+						justify-content: center;
+						margin-right: $space-half;
+						width: 2rem;
+					}
+				}
+			}
+		}
+
+		.btn {
+			@extend %btn;
+			margin-top: $space;
+		}
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+
+	body.#{$name} .gb-featured-items,
+	.gb-featured-items.sss-preview-#{$name} {
+
+		h5 {
+			color: $hex;
+		}
+
+		.text ul li {
+
+			a,
+			&::before {
+				color: $hex;
+			}
+		}
+	}
+}
+
+// The button always has the support colour; list items and links take it
+// on hover.
+@each $name, $hex in $support-colors {
+
+	body.#{$name} .gb-featured-items,
+	.gb-featured-items.sss-preview-#{$name} {
+
+		.featured-item .btn {
+			background-color: $hex;
+		}
+
+		.text ul li {
+
+			&:hover::before,
+			a:hover {
+				color: $hex;
+			}
+		}
+	}
+}

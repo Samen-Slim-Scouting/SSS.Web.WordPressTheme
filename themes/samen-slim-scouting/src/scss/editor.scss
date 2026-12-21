@@ -8,6 +8,7 @@
 @use "base/typography";
 @use "blocks/callout";
 @use "blocks/two-columns";
+@use "blocks/featured-items";
 
 body {
 	@extend %font;

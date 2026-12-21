@@ -26,6 +26,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Footer | 17a, 17b | `footer.php` | Gelijk, op A15 en A16 na |
 | Blok Callout | 21 | `src/blocks/callout/` | Gelijk, op A33 en A34 na |
 | Blok Twee kolommen | 20 | `src/blocks/two-columns/` | Gelijk, op A35 na |
+| Blok Featured items | 19 | `src/blocks/featured-items/`, `src/blocks/featured-item/` | Gelijk, op A36 na |
 | Omwikkeling kernblokken | 18 | `inc/block-wrap.php` | Bewuste afwijking (A17) |
 | Editorstijl | - | `inc/editor.php`, `src/scss/editor.scss` | Bewuste afwijking (A31) |
 
@@ -78,3 +79,9 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - De tekst links blijft platte tekst (geëscaped, zonder `<p>`), zoals het oude tekstvak. Sinds fase 3.2.1 wordt een regelafbreking een `<br />` (`nl2br`); het oude tekstvak liet regelafbrekingen weg, waardoor de regels op de site doorliepen en in de editor niet (bevinding B1 van de test van fase 3.2). De tekst rechts bestaat uit alinea's, tussenkoppen en lijsten (binnenblokken) in plaats van een wysiwyg-veld.
   - De linkerknop krijgt de steunkleur zonder `!important`. In de editor is de kleurkeuze voor deze knop weggelaten, omdat de steunkleur hem altijd overschreef; de klasse blijft `btn blue`.
   - Tussenkoppen (h1 tot h4) in de rechterkolom krijgen de hoofdkleur. In het oude thema kreeg alleen `h2` de hoofdkleur en bleven h1, h3 en h4 groen, ook bij een andere hoofdkleur.
+- **A36 Featured items (fase 3.3):** blok `sss/featured-items` met kindblokken `sss/featured-item` (was `acf/featured-block` met een ACF-herhaler), markup gelijk aan `expected-markup/19` met `beeld` → `image`, `tekst` → `text` en `blauw` → `blue`. Bewuste verschillen:
+  - `id="gb-featured-items-N"` komt van `wp_unique_id()`. Geen CSS of script gebruikt het.
+  - De link om de kop van een item heeft geen leeg `title=""` meer (had geen functie). De knop houdt `title="Meer lezen"` (vertaalbaar).
+  - Zonder beeld ontbreekt het `style`-attribuut (was `background-image:url()` met een lege URL), zoals bij de banner (A28).
+  - De knop krijgt de steunkleur zonder `!important`. In de editor is de kleurkeuze weggelaten, omdat de steunkleur hem altijd overschreef; de klasse blijft `btn blue`.
+  - De tekst van een item bestaat uit alinea's en lijsten (binnenblokken) in plaats van een wysiwyg-veld; de uitvoer is dezelfde HTML.
