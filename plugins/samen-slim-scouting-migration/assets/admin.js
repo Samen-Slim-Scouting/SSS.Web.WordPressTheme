@@ -116,6 +116,20 @@
 	}
 
 	/**
+	 * Shows a busy text with a spinner.
+	 *
+	 * @param {Element} output Output element.
+	 * @param {string}  text   Text.
+	 */
+	function showBusy( output, text ) {
+		output.textContent = '';
+		const status = add( output, 'p' );
+		status.className = 'sss-migration-busy';
+		add( status, 'span' ).className = 'sss-migration-spinner';
+		status.append( text );
+	}
+
+	/**
 	 * Disables the buttons of a card while a request runs.
 	 *
 	 * @param {Element} card Card.
@@ -158,9 +172,12 @@
 			}
 			after = part.next || 0;
 			if ( after ) {
-				output.textContent = t.progress.replace(
-					'%d',
-					String( total.changed + total.skipped )
+				showBusy(
+					output,
+					t.progress.replace(
+						'%d',
+						String( total.changed + total.skipped )
+					)
 				);
 			}
 		} while ( after );
@@ -181,7 +198,7 @@
 		const output = card.querySelector( '.sss-migration-output' );
 		const overwrite = card.querySelector( '.sss-migration-overwrite' );
 		setBusy( card, true );
-		output.textContent = t.busy;
+		showBusy( output, t.busy );
 		try {
 			const result = await runParts( card, run, overwrite, output );
 			showResult( output, result );
@@ -210,7 +227,7 @@
 		const card = button.closest( '.sss-migration-card' );
 		const output = card.querySelector( '.sss-migration-output' );
 		setBusy( card, true );
-		output.textContent = t.busy;
+		showBusy( output, t.busy );
 		try {
 			const check = await post( 'sss_migration_restore_check', {
 				step: id,
@@ -261,6 +278,7 @@
 	 */
 	async function doRestore( card, output, id, overwrite ) {
 		setBusy( card, true );
+		showBusy( output, t.busy );
 		try {
 			const result = await post( 'sss_migration_restore', {
 				step: id,
@@ -304,6 +322,29 @@
 		// eslint-disable-next-line no-alert -- these forms delete or replace data.
 		if ( source && ! window.confirm( source.dataset.confirm ) ) {
 			event.preventDefault();
+			return;
 		}
+		// The page reloads after the post; until then show a spinner and
+		// block a second post. The button stays enabled, because a disabled
+		// submitter would drop its name and value from the post. A download
+		// does not reload the page, so it gets no spinner.
+		const form = event.target;
+		if (
+			form.querySelector(
+				'input[name="action"][value="sss_migration_download"]'
+			)
+		) {
+			return;
+		}
+		if ( form.classList.contains( 'is-busy' ) ) {
+			event.preventDefault();
+			return;
+		}
+		form.classList.add( 'is-busy' );
+		const spinner = document.createElement( 'span' );
+		spinner.className = 'sss-migration-spinner';
+		( event.submitter || form.querySelector( '[type="submit"]' ) ).after(
+			spinner
+		);
 	} );
 } )();

@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= 1.4.3 =
+* Wizard: tijdens Voorbeeld, Uitvoeren, Terugzetten en het versturen van een formulier (back-up inlezen of verwijderen, plugins opruimen) staat er een draaiend wieltje bij. Een tweede klik op een formulier wordt genegeerd zolang het bezig is. Met "Beweging beperken" in het systeem draait het wieltje niet.
 
 = 1.4.2 =
 * Stap 7: de omgezette widget van de kalenderwidget-plugin verdwijnt uit de instellingen van die plugin, zodat WordPress hem niet meer bij Inactieve widgets zet. Terugzetten zet hem terug.
