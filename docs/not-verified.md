@@ -185,6 +185,15 @@ Gelezen en statisch gecontroleerd; de omzetting van widgets en klassen is buiten
 - **Gravity Forms:** niet aanwezig op de testsite; het aanpassen van `cssClass` via `GFAPI::update_form()` en het terugzetten zijn niet uitgevoerd.
 - **Terugzetten van stap 7** zet de hele widgetindeling terug zoals vóór de stap; wijzigingen aan widgets die je daarna maakte, gaan dan verloren. De wizard waarschuwt daar niet voor (de conflictlijst kent alleen pagina's).
 
+## Fase 6.5 (overstap-plugin 1.4.0, stap 9)
+
+Gelezen en statisch gecontroleerd; de controles van stap 9 zijn buiten WordPress getest met vervangers voor de WordPress-functies.
+
+- **Afhankelijkheden:** `WP_Plugin_Dependencies::has_active_dependents()` kent alleen plugins met de kop *Requires Plugins*. Een plugin die ACF of Timber gebruikt zonder die kop, ziet de wizard niet.
+- **Eigen ACF-veldgroepen:** alleen veldgroepen in de database (`acf-field-group`) tellen; groepen die een andere plugin of een ander thema als JSON of PHP laadt, ziet de wizard niet.
+- **Definitief verwijderen** met `delete_plugins()`: alleen bij directe bestandstoegang (`get_filesystem_method()` is `direct`); anders verwijst de wizard naar *Plugins*. Het verwijderen draait het `uninstall.php` van de plugin; wat ACF of Timber daarbij opruimt, is niet bekeken.
+- **Terugzetten** activeert de plugins met `activate_plugin()`; activatiecode van de plugin draait dan opnieuw.
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

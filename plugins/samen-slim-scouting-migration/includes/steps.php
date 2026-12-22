@@ -75,7 +75,7 @@ function sss_migration_steps(): array {
 		'plugins'   => array(
 			'number'      => 9,
 			'title'       => __( 'Plugins opruimen', 'samen-slim-scouting-migration' ),
-			'description' => __( 'Volgt in een volgende versie van de plugin.', 'samen-slim-scouting-migration' ),
+			'description' => __( 'Plugins die alleen het oude thema nodig had. Vink aan wat weg mag; niets is vooraf aangevinkt. Eerst deactiveren: dat kan de wizard terugzetten. Definitief verwijderen is een aparte stap die niet terug te zetten is.', 'samen-slim-scouting-migration' ),
 			'callback'    => '',
 		),
 	);

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Samen Slim Scouting – Overstap 1.3.0\n"
+"Project-Id-Version: Samen Slim Scouting – Overstap 1.4.0\n"
 "Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T13:40:10+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:24:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: samen-slim-scouting-migration\n"
@@ -63,6 +63,8 @@ msgstr ""
 
 #: includes/admin.php:92
 #: includes/admin.php:262
+#: includes/step-plugins.php:203
+#: includes/step-plugins.php:241
 msgid "Je hebt geen toestemming voor deze actie."
 msgstr ""
 
@@ -79,17 +81,17 @@ msgid "Uitgevoerd."
 msgstr ""
 
 #: includes/admin.php:123
-#: includes/admin.php:385
+#: includes/admin.php:392
 msgid "Om te zetten of omgezet"
 msgstr ""
 
 #: includes/admin.php:124
-#: includes/admin.php:387
+#: includes/admin.php:394
 msgid "Overgeslagen"
 msgstr ""
 
 #: includes/admin.php:125
-#: includes/admin.php:398
+#: includes/admin.php:405
 msgid "Let op"
 msgstr ""
 
@@ -161,18 +163,46 @@ msgid "Het bestand kon niet worden geüpload."
 msgstr ""
 
 #: includes/admin.php:334
-#: includes/backup.php:387
+#: includes/backup.php:414
 msgid "Dit is geen back-upbestand van deze plugin."
 msgstr ""
 
 #: includes/admin.php:335
-#: includes/backup.php:390
+#: includes/backup.php:417
 msgid "Dit back-upbestand hoort bij een andere site."
 msgstr ""
 
 #: includes/admin.php:336
-#: includes/backup.php:397
+#: includes/backup.php:424
 msgid "Het back-upbestand is beschadigd."
+msgstr ""
+
+#: includes/admin.php:337
+msgid "Niet alle stappen 1 tot en met 7 zijn uitgevoerd. Vink aan dat je de open stappen bewust overslaat, of voer ze eerst uit."
+msgstr ""
+
+#: includes/admin.php:338
+msgid "Er is geen plugin aangevinkt die de wizard kan opruimen."
+msgstr ""
+
+#: includes/admin.php:339
+msgid "De back-up kon niet worden geschreven; er is niets gedeactiveerd."
+msgstr ""
+
+#: includes/admin.php:340
+msgid "De aangevinkte plugins zijn gedeactiveerd. Controleer de site; met Deze stap terugzetten worden ze weer actief."
+msgstr ""
+
+#: includes/admin.php:341
+msgid "De server vraagt FTP-gegevens om bestanden te verwijderen. De plugins blijven gedeactiveerd; verwijder ze via Plugins."
+msgstr ""
+
+#: includes/admin.php:342
+msgid "Verwijderen is mislukt. De plugins blijven gedeactiveerd; verwijder ze via Plugins."
+msgstr ""
+
+#: includes/admin.php:343
+msgid "De aangevinkte plugins zijn verwijderd."
 msgstr ""
 
 #. translators: %d: post ID.
@@ -427,6 +457,74 @@ msgstr ""
 #: includes/step-other.php:148
 #, php-format
 msgid "%1$s (ID %2$d) gebruikt klassen van het oude thema: %3$s. Die zijn niet vervangen; pas ze zo nodig aan in de editor."
+msgstr ""
+
+#: includes/step-plugins.php:45
+#: includes/step-plugins.php:49
+msgid "Verwijderen: het thema gebruikt ACF niet."
+msgstr ""
+
+#: includes/step-plugins.php:53
+msgid "Verwijderen: het thema gebruikt Timber niet."
+msgstr ""
+
+#: includes/step-plugins.php:57
+msgid "Verwijderen: het oude thema gebruikte deze plugin voor zijn updates."
+msgstr ""
+
+#: includes/step-plugins.php:61
+msgid "Verwijderen na stap 5 en 7: de widget Maandkalender van het thema vervangt deze plugin."
+msgstr ""
+
+#: includes/step-plugins.php:65
+msgid "Behouden: het thema heeft Yoast SEO niet meer nodig voor het kruimelpad, maar Yoast beheert de SEO-titels, beschrijvingen en de sitemap. Wil je hem toch weg, gebruik dan Plugins."
+msgstr ""
+
+#: includes/step-plugins.php:131
+msgid "De plugin is netwerkbreed actief; beheer hem in het netwerkbeheer."
+msgstr ""
+
+#: includes/step-plugins.php:134
+msgid "Een andere actieve plugin heeft deze plugin nodig."
+msgstr ""
+
+#. translators: %d: number of pages.
+#: includes/step-plugins.php:140
+#, php-format
+msgid "Er staat nog %d pagina met blokken van het oude thema in de inhoud (stap 6)."
+msgid_plural "Er staan nog %d pagina’s met blokken van het oude thema in de inhoud (stap 6)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of field groups.
+#: includes/step-plugins.php:145
+#, php-format
+msgid "De site heeft %d eigen ACF-veldgroep; die werkt zonder ACF niet meer."
+msgid_plural "De site heeft %d eigen ACF-veldgroepen; die werken zonder ACF niet meer."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/step-plugins.php:149
+msgid "De widget van deze plugin staat nog in een widgetgebied (stap 7)."
+msgstr ""
+
+#. translators: 1: step number, 2: step title.
+#: includes/step-plugins.php:177
+#: includes/view-page.php:119
+#, php-format
+msgid "Stap %1$d: %2$s"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/step-plugins.php:228
+#, php-format
+msgid "%s: gedeactiveerd"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/step-plugins.php:269
+#, php-format
+msgid "%s: verwijderd"
 msgstr ""
 
 #: includes/step-settings.php:25
@@ -690,7 +788,7 @@ msgid "Plugins opruimen"
 msgstr ""
 
 #: includes/steps.php:78
-msgid "Volgt in een volgende versie van de plugin."
+msgid "Plugins die alleen het oude thema nodig had. Vink aan wat weg mag; niets is vooraf aangevinkt. Eerst deactiveren: dat kan de wizard terugzetten. Definitief verwijderen is een aparte stap die niet terug te zetten is."
 msgstr ""
 
 #: includes/steps.php:190
@@ -702,6 +800,7 @@ msgid "Activeer eerst het thema Samen Slim Scouting."
 msgstr ""
 
 #: includes/steps.php:291
+#: includes/view-plugins.php:47
 msgid "niet actief"
 msgstr ""
 
@@ -837,12 +936,6 @@ msgstr ""
 msgid "Naar Thema’s"
 msgstr ""
 
-#. translators: 1: step number, 2: step title.
-#: includes/view-page.php:119
-#, php-format
-msgid "Stap %1$d: %2$s"
-msgstr ""
-
 #. translators: %s: date and time.
 #: includes/view-page.php:127
 #, php-format
@@ -855,18 +948,71 @@ msgstr ""
 msgid "teruggezet op %s"
 msgstr ""
 
-#: includes/view-page.php:138
+#: includes/view-page.php:140
 msgid "Ook overschrijven wat in het nieuwe thema al is ingesteld"
 msgstr ""
 
-#: includes/view-page.php:141
+#: includes/view-page.php:143
 msgid "Voorbeeld"
 msgstr ""
 
-#: includes/view-page.php:142
+#: includes/view-page.php:144
 msgid "Uitvoeren"
 msgstr ""
 
-#: includes/view-page.php:144
+#: includes/view-page.php:146
+#: includes/view-plugins.php:72
 msgid "Deze stap terugzetten"
+msgstr ""
+
+#: includes/view-plugins.php:23
+msgid "Er staat geen plugin van het oude thema op deze site."
+msgstr ""
+
+#: includes/view-plugins.php:30
+msgid "Opruimen"
+msgstr ""
+
+#: includes/view-plugins.php:31
+msgid "Plugin"
+msgstr ""
+
+#: includes/view-plugins.php:32
+msgid "Advies"
+msgstr ""
+
+#: includes/view-plugins.php:47
+msgid "actief"
+msgstr ""
+
+#: includes/view-plugins.php:52
+msgid "Kan nu niet weg:"
+msgstr ""
+
+#: includes/view-plugins.php:62
+msgid "Deze stappen zijn nog niet uitgevoerd:"
+msgstr ""
+
+#: includes/view-plugins.php:65
+msgid "Ik sla deze stappen bewust over."
+msgstr ""
+
+#: includes/view-plugins.php:69
+msgid "De aangevinkte actieve plugins deactiveren? De wizard bewaart welke plugins actief waren, zodat je ze met Deze stap terugzetten weer activeert."
+msgstr ""
+
+#: includes/view-plugins.php:69
+msgid "Deactiveren"
+msgstr ""
+
+#: includes/view-plugins.php:70
+msgid "De aangevinkte plugins die niet actief zijn, definitief verwijderen? Na verwijderen kan de wizard deze plugins niet terugzetten; je moet ze dan zelf opnieuw installeren (ACF Pro met je eigen licentie). Doe dit pas als je de site een tijdje hebt gecontroleerd."
+msgstr ""
+
+#: includes/view-plugins.php:70
+msgid "Definitief verwijderen"
+msgstr ""
+
+#: includes/view-plugins.php:75
+msgid "Definitief verwijderen werkt alleen voor plugins die niet actief zijn. De gegevens van de plugins in de database blijven staan."
 msgstr ""

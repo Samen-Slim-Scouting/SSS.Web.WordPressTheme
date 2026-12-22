@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,9 +13,19 @@ Zet de instellingen en inhoud van het thema scoutingnl 2020 over naar het thema 
 
 Deze plugin hoort bij het thema Samen Slim Scouting en is alleen nodig voor sites die van het thema scoutingnl 2020 overstappen. Het thema installeert en activeert de plugin zelf als scoutingnl 2020 op de site staat.
 
-De wizard staat onder *Weergave → Overstappen*. Per stap zie je eerst een voorbeeld; daarna voer je de stap uit. Vóór elke wijziging bewaart de wizard de oude waarden in een eigen back-up, zodat je elke stap, of alles, kunt terugzetten. De back-up is ook als bestand te downloaden.
+De wizard staat onder *Weergave → Overstappen*. Stap 0 laat zien wat er op de site staat. Daarna volgen negen stappen, elk met eerst een voorbeeld:
 
-Versie 1.3.0 bevat de stappen site-instellingen, menu's met achtergrond en Extra CSS, paginatemplates, banner en slider per pagina, kalenderitems, blokken in de inhoud, widgets en overige onderdelen. Stap 9 (plugins opruimen) volgt.
+1. Site-instellingen (logo, banner, social media, copyright, menu, notificatie, iconen, kleuren).
+2. Menu's op hun plek, de aangepaste achtergrond en de Extra CSS.
+3. Paginatemplates (Homepagina, Pagina met sidebar, Pagina met zoekformulier).
+4. Banner en slider per pagina.
+5. Kalenderitems met hun datum; de adressen blijven gelijk.
+6. Blokken in de inhoud: Featured items, Nieuws, Callout, Twee kolommen en Google Map worden de blokken van het thema. Dit gebeurt in delen van 20 pagina's.
+7. Widgets: Links, Galerij en Maandkalender, op dezelfde plek.
+8. Overige onderdelen: klassen in Gravity Forms; oude klassen in de tekst worden gemeld.
+9. Plugins opruimen: ACF, Timber, Plugin Update Checker en de kalenderwidget-plugin. Per plugin kies je zelf; eerst deactiveren (terug te zetten), daarna eventueel definitief verwijderen (niet terug te zetten). Yoast SEO wordt alleen genoemd: die beheert ook de SEO-titels en de sitemap.
+
+Vóór elke wijziging bewaart de wizard de oude waarden in een eigen back-up. Je kunt elke stap, of alles, terugzetten. De back-up is ook als bestand te downloaden en weer in te lezen. Het is geen volledige back-up van de site: maak die ook zelf, bijvoorbeeld via de hostingpartij.
 
 Na de overstap kan de plugin weg (*Plugins → Verwijderen*). Daarbij verwijdert hij zijn back-up en zijn eigen gegevens; de instellingen en inhoud van het thema blijven staan. Download de back-up eerst als je hem wilt bewaren.
 
@@ -24,6 +34,10 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= 1.4.0 =
+* Stap 9: plugins van het oude thema opruimen, met toestemming per plugin. Deactiveren is terug te zetten; definitief verwijderen is een aparte knop. De wizard controleert vooraf of een plugin weg kan (nog oude blokken, eigen ACF-veldgroepen, een plugin die hem nodig heeft, de kalenderwidget nog in gebruik).
+* De beschrijving van de plugin is herschreven.
 
 = 1.3.0 =
 * Stap 7: de widgets ACF Pagina's en berichten en ACF Gallery worden de widgets Links en Galerij van het thema; de widget van de kalenderwidget-plugin wordt de widget Maandkalender (zonder titel). Elke widget komt op dezelfde plek, ook als WordPress hem na het wisselen van thema uit het widgetgebied had gehaald.

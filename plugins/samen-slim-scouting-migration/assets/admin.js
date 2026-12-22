@@ -296,9 +296,13 @@
 	} );
 
 	document.addEventListener( 'submit', ( event ) => {
-		const form = event.target.closest( 'form[data-confirm]' );
+		// A form, or the button that sends it, can ask for a confirmation.
+		const source =
+			event.submitter && event.submitter.dataset.confirm
+				? event.submitter
+				: event.target.closest( 'form[data-confirm]' );
 		// eslint-disable-next-line no-alert -- these forms delete or replace data.
-		if ( form && ! window.confirm( form.dataset.confirm ) ) {
+		if ( source && ! window.confirm( source.dataset.confirm ) ) {
 			event.preventDefault();
 		}
 	} );

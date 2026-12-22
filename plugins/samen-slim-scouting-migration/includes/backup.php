@@ -25,7 +25,7 @@ const SSS_MIGRATION_DB_VERSION = '1';
 /**
  * Kinds of backup rows.
  */
-const SSS_MIGRATION_TYPES = array( 'option', 'post_meta', 'post_field', 'post_created', 'gf_form' );
+const SSS_MIGRATION_TYPES = array( 'option', 'post_meta', 'post_field', 'post_created', 'gf_form', 'plugin' );
 
 /**
  * Name of the backup table.
@@ -313,6 +313,10 @@ function sss_migration_restore_step( string $step, array $overwrite ): array {
 			case 'gf_form':
 				sss_migration_gf_restore( $id, $value );
 				break;
+
+			case 'plugin':
+				sss_migration_plugin_restore( $key );
+				break;
 		}
 
 		++$restored;
@@ -332,6 +336,29 @@ function sss_migration_restore_step( string $step, array $overwrite ): array {
 	return array(
 		'restored' => $restored,
 		'skipped'  => array_values( $skipped ),
+	);
+}
+
+/**
+ * Removes the backup rows of one value, for a change that cannot be
+ * restored any more.
+ *
+ * @param string $step Step ID.
+ * @param string $type Kind.
+ * @param string $key  Key.
+ */
+function sss_migration_forget( string $step, string $type, string $key ): void {
+	global $wpdb;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
+	$wpdb->delete(
+		sss_migration_table(),
+		array(
+			'step'        => $step,
+			'object_type' => $type,
+			'item_key'    => $key,
+		),
+		array( '%s', '%s', '%s' )
 	);
 }
 

@@ -328,12 +328,19 @@ function sss_migration_message(): string {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only selects a fixed message.
 	$key      = isset( $_GET['sss-message'] ) ? sanitize_key( wp_unslash( $_GET['sss-message'] ) ) : '';
 	$messages = array(
-		'imported'      => __( 'De back-up is ingelezen. Je kunt nu stappen terugzetten.', 'samen-slim-scouting-migration' ),
-		'deleted'       => __( 'De back-up is verwijderd. Terugzetten kan niet meer.', 'samen-slim-scouting-migration' ),
-		'import-failed' => __( 'Het bestand kon niet worden geüpload.', 'samen-slim-scouting-migration' ),
-		'import-format' => __( 'Dit is geen back-upbestand van deze plugin.', 'samen-slim-scouting-migration' ),
-		'import-site'   => __( 'Dit back-upbestand hoort bij een andere site.', 'samen-slim-scouting-migration' ),
-		'import-row'    => __( 'Het back-upbestand is beschadigd.', 'samen-slim-scouting-migration' ),
+		'imported'              => __( 'De back-up is ingelezen. Je kunt nu stappen terugzetten.', 'samen-slim-scouting-migration' ),
+		'deleted'               => __( 'De back-up is verwijderd. Terugzetten kan niet meer.', 'samen-slim-scouting-migration' ),
+		'import-failed'         => __( 'Het bestand kon niet worden geüpload.', 'samen-slim-scouting-migration' ),
+		'import-format'         => __( 'Dit is geen back-upbestand van deze plugin.', 'samen-slim-scouting-migration' ),
+		'import-site'           => __( 'Dit back-upbestand hoort bij een andere site.', 'samen-slim-scouting-migration' ),
+		'import-row'            => __( 'Het back-upbestand is beschadigd.', 'samen-slim-scouting-migration' ),
+		'plugins-open'          => __( 'Niet alle stappen 1 tot en met 7 zijn uitgevoerd. Vink aan dat je de open stappen bewust overslaat, of voer ze eerst uit.', 'samen-slim-scouting-migration' ),
+		'plugins-none'          => __( 'Er is geen plugin aangevinkt die de wizard kan opruimen.', 'samen-slim-scouting-migration' ),
+		'plugins-backup'        => __( 'De back-up kon niet worden geschreven; er is niets gedeactiveerd.', 'samen-slim-scouting-migration' ),
+		'plugins-deactivated'   => __( 'De aangevinkte plugins zijn gedeactiveerd. Controleer de site; met Deze stap terugzetten worden ze weer actief.', 'samen-slim-scouting-migration' ),
+		'plugins-fs'            => __( 'De server vraagt FTP-gegevens om bestanden te verwijderen. De plugins blijven gedeactiveerd; verwijder ze via Plugins.', 'samen-slim-scouting-migration' ),
+		'plugins-delete-failed' => __( 'Verwijderen is mislukt. De plugins blijven gedeactiveerd; verwijder ze via Plugins.', 'samen-slim-scouting-migration' ),
+		'plugins-deleted'       => __( 'De aangevinkte plugins zijn verwijderd.', 'samen-slim-scouting-migration' ),
 	);
 
 	return $messages[ $key ] ?? '';

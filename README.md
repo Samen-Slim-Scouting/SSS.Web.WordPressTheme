@@ -5,7 +5,7 @@ Deze repository bevat de WordPress-thema's en -plugins van [Samen Slim Scouting]
 | Map | Wat |
 |---|---|
 | `themes/samen-slim-scouting/` | Thema "Samen Slim Scouting", een uitbreiding op het Scouting Nederland-thema "scoutingnl 2020" ([README](themes/samen-slim-scouting/README.md)) |
-| `plugins/` | Nog leeg; voor latere plugins |
+| `plugins/samen-slim-scouting-migration/` | Plugin "Samen Slim Scouting – Overstap": wizard om van scoutingnl 2020 over te stappen. Facultatief; het thema bundelt de zip en installeert hem alleen als het oude thema op de site staat ([readme](plugins/samen-slim-scouting-migration/readme.txt)) |
 | `tools/` | Gedeelde scripts: vendorbestanden kopiëren, controles, zip, screenshot |
 | `docs/` | Opdracht, inventaris, klassenmapping, verwachte markup, testplannen en -rapporten, merk (`brand.md`), releases (`releasing.md`), risico's, externe aanroepen, contrast |
 
@@ -21,11 +21,12 @@ npm run build          # bouwt CSS, JS en vendorbestanden van alle thema's en pl
 npm run lint           # ESLint en Stylelint
 npm run check          # pakketcontrole en klassencontrole
 vendor/bin/phpcs       # PHP-codestandaarden en PHP 8.0-compatibiliteit
-composer pot           # maakt het vertaalsjabloon languages/samen-slim-scouting.pot opnieuw
+composer pot           # maakt het vertaalsjabloon van het thema opnieuw
+composer pot:migration # idem voor de overstap-plugin
 npm run zip            # bouwt de installeerbare zip(s) in dist/
 ```
 
-Per thema werken de scripts ook in de themamap zelf (`npm run build` in `themes/samen-slim-scouting/`). Een nieuwe `screenshot.png` maak je met `node tools/make-screenshot.mjs themes/samen-slim-scouting`.
+Per thema en plugin werken de scripts ook in de eigen map (`npm run build` in `themes/samen-slim-scouting/`). Het bouwen van het thema maakt ook de zip van de overstap-plugin en zet hem in `themes/samen-slim-scouting/bundled/` (niet in git). Een nieuwe `screenshot.png` maak je met `node tools/make-screenshot.mjs themes/samen-slim-scouting`.
 
 Gebouwde bestanden (`assets/build/`) en `dist/` staan niet in git; ze zitten wel in de zip, zodat de gebruiker geen Node nodig heeft.
 

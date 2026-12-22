@@ -69,20 +69,42 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 ## Overstappen van scoutingnl 2020
 
-Staat het oude thema scoutingnl 2020 op de site, dan installeert en activeert dit thema bij het activeren de plugin **Samen Slim Scouting – Overstap**. Die zet met een wizard (*Weergave → Overstappen*) de gegevens en instellingen om, met een eigen back-up en herstel. De wizard is nog in aanbouw (fase 6): versie 1.3.0 doet de site-instellingen, de menu's met achtergrond en Extra CSS, de paginatemplates, de banner en slider per pagina, de kalenderitems, de blokken in de inhoud, de widgets en de klassen van Gravity Forms. Lukt automatisch installeren niet, dan toont het thema een melding met wat je kunt doen. Staat het oude thema er niet, dan gebeurt er niets. Deze tekst wordt aan het einde van fase 6 herschreven.
+Bestaande inhoud van het oude thema werkt niet vanzelf in dit thema: de blokken, velden en instellingen hebben andere namen en een ander opslagformaat. De plugin **Samen Slim Scouting – Overstap** zet ze om.
 
-Wat gelijk blijft: het uiterlijk, de kleurcombinaties, de menutypen, de instellingen en dezelfde zes blokken.
+**Installeren.** Staat het oude thema scoutingnl 2020 op de site, dan installeert en activeert dit thema de plugin zelf bij het activeren. Lukt dat niet (bijvoorbeeld omdat de server FTP-gegevens vraagt, of op een multisite), dan toont het thema een melding met wat je kunt doen. De plugin staat ook los als `samen-slim-scouting-migration.zip`. Staat het oude thema er niet, dan installeert het thema niets.
 
-Wat **niet** automatisch meegaat:
+**Werkwijze.**
 
-- De blokken en velden hebben andere namen en een ander opslagformaat. Bestaande inhoud met `acf/*`-blokken, de ACF-instellingen ("Site Settings") en de velden per pagina (banner, slider) worden **niet** overgenomen. Stel ze in dit thema opnieuw in.
-- Het thema is dus geen drop-in-vervanging; de overstap-plugin hierboven helpt bij het omzetten.
-- **Extra CSS** (*Weergave → Customizer → Extra CSS*) bewaart WordPress per thema. Gebruikte je die in het oude thema (bijvoorbeeld voor eigen klassen als vinkjes in lijsten of schaduw op afbeeldingen), kopieer de CSS dan vóór het wisselen en plak hem daarna in de Customizer van dit thema. Anders verdwijnt die opmaak.
+1. Maak een volledige back-up van de site (bijvoorbeeld via de hostingpartij).
+2. Activeer Samen Slim Scouting. Open *Weergave → Overstappen*.
+3. Stap 0 laat zien wat er op de site staat. Doe daarna de stappen op volgorde; bekijk bij elke stap eerst het **Voorbeeld** en klik dan op **Uitvoeren**:
+   1. site-instellingen;
+   2. menu's, achtergrond en Extra CSS;
+   3. paginatemplates;
+   4. banner en slider per pagina;
+   5. kalenderitems (de adressen blijven gelijk);
+   6. blokken in de inhoud (Featured items, Nieuws, Callout, Twee kolommen, Google Map wordt Kaart);
+   7. widgets (Links, Galerij en Maandkalender, op dezelfde plek);
+   8. overige onderdelen (klassen in Gravity Forms; oude klassen in de tekst worden alleen gemeld);
+   9. plugins opruimen.
+4. Controleer de site. Klopt iets niet, zet dan de stap terug met **Deze stap terugzetten**, of alles met **Alles terugzetten**. Pagina's die je na de overstap hebt gewijzigd, zet de wizard alleen terug als je ze aanvinkt.
+5. Stap 9 ruimt de plugins op die alleen het oude thema nodig had: ACF (Pro), Timber, Plugin Update Checker en de kalenderwidget-plugin. Niets is vooraf aangevinkt. **Deactiveren** is terug te zetten; **Definitief verwijderen** niet (ACF Pro moet je dan met je eigen licentie opnieuw installeren). Doe dat pas als de site een tijdje goed werkt. Yoast SEO blijft staan: die beheert ook de SEO-titels, beschrijvingen en de sitemap.
+6. Is alles goed, dan kan de plugin weg (*Plugins → Verwijderen*). Download de back-up van de wizard eerst als je hem wilt bewaren.
+
+**Wat de wizard bewaart.** Vóór elke wijziging bewaart hij de oude waarden in een eigen back-up, ook als bestand te downloaden. Dat is geen volledige back-up van de site: media, bestanden en wijzigingen van andere plugins vallen erbuiten.
+
+**Wat anders is of zelf moet:**
+
+- Inhoud met blokken die de wizard niet kent of die beschadigd zijn, blijft staan en komt in het verslag van stap 6. Opmaak die niet in een alinea of lijst past (zoals een tabel), komt in een blok *Eigen HTML*.
+- Klassen van het oude thema die je zelf in de tekst hebt gezet (bijvoorbeeld `titel` of `knop`), vervangt de wizard niet; stap 8 noemt de pagina's. De Extra CSS neemt stap 2 over en noemt oude klassen daarin.
 - Geneste blokken (bijvoorbeeld kolommen in kolommen) springen op tablet en mobiel niet meer per niveau extra in, en knoppen in een kolom worden niet meer over de volle breedte getoond. Alleen bovenliggende blokken krijgen de omwikkeling `gb-standard container no-padding`.
 - Het kruimelpad kwam in het oude thema van Yoast SEO; dit thema heeft een eigen kruimelpad met dezelfde markup en Nederlandse teksten. Ook met Yoast SEO actief toont het thema alleen zijn eigen kruimelpad.
-- Gravity Forms-hulpklassen heten nu `sss-gf-name`, `sss-gf-email`, `sss-gf-address`, `sss-gf-city`, `sss-gf-country` en `sss-gf-html` (was `scoutingnl-gf-…`).
-- Social-media-iconen: Font Awesome 5 Free, stijlen `fas` (solid) en `fab` (brands).
+- Gravity Forms-hulpklassen heten nu `sss-gf-name`, `sss-gf-email`, `sss-gf-address`, `sss-gf-city`, `sss-gf-country` en `sss-gf-html` (was `scoutingnl-gf-…`); stap 8 past ze aan.
+- Social-media-iconen: Font Awesome 5 Free, stijlen `fas` (solid) en `fab` (brands); stap 1 zet de oude klassen om.
+- De instelling *Pagina niet gevonden* werkte in het oude thema niet en wordt niet overgenomen; de 404-pagina toont de standaardtekst.
 - De shortcode `[gallery]` doet niets, net als in het oude thema.
+
+Wat gelijk blijft: het uiterlijk, de kleurcombinaties, de menutypen, de instellingen en dezelfde zes blokken.
 
 ## Privacy en externe aanroepen
 

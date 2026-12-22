@@ -109,7 +109,7 @@ $sss_old    = sss_migration_old_theme();
 	<?php foreach ( sss_migration_steps() as $sss_id => $sss_step ) : ?>
 		<?php
 		$sss_done      = $state['steps'][ $sss_id ] ?? null;
-		$sss_available = '' !== $sss_step['callback'];
+		$sss_available = '' !== $sss_step['callback'] || 'plugins' === $sss_id;
 		$sss_has_rows  = ! empty( $backup['steps'][ $sss_id ] );
 		?>
 		<div class="sss-migration-card sss-migration-step<?php echo $sss_available ? '' : ' is-later'; ?>" data-step="<?php echo esc_attr( $sss_id ); ?>">
@@ -133,7 +133,9 @@ $sss_old    = sss_migration_old_theme();
 				<?php endif; ?>
 			</h2>
 			<p><?php echo esc_html( $sss_step['description'] ); ?></p>
-			<?php if ( $sss_available ) : ?>
+			<?php if ( 'plugins' === $sss_id ) : ?>
+				<?php require __DIR__ . '/view-plugins.php'; ?>
+			<?php elseif ( $sss_available ) : ?>
 				<?php if ( ! in_array( $sss_id, array( 'templates', 'blocks', 'widgets', 'other' ), true ) ) : ?>
 					<p><label><input type="checkbox" class="sss-migration-overwrite"> <?php esc_html_e( 'Ook overschrijven wat in het nieuwe thema al is ingesteld', 'samen-slim-scouting-migration' ); ?></label></p>
 				<?php endif; ?>

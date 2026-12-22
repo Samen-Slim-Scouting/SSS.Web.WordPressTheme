@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.35 (22-12-2026)
+
+### Fase 6.5: overstap-plugin 1.4.0, stap 9 en documentatie
+
+- Het thema bevat nu de overstap-plugin 1.4.0, met **stap 9, plugins opruimen**:
+  - De stap toont de plugins die alleen het oude thema nodig had (ACF of ACF Pro, Timber, Plugin Update Checker, de kalenderwidget-plugin) met advies, en Yoast SEO met het advies hem te houden.
+  - Niets is vooraf aangevinkt. Vooraf controleert de wizard per plugin of hij weg kan: staan er nog oude blokken in de inhoud, heeft de site eigen ACF-veldgroepen, heeft een andere actieve plugin hem nodig, staat de kalenderwidget nog in een widgetgebied?
+  - **Deactiveren** is terug te zetten: de wizard activeert de plugins dan weer. **Definitief verwijderen** is een aparte knop met een eigen bevestiging en werkt alleen voor plugins die niet actief zijn. Vraagt de server FTP-gegevens, dan verwijst de wizard naar *Plugins*.
+  - Zijn niet alle stappen 1 tot en met 7 uitgevoerd, dan moet je aanvinken dat je die bewust overslaat.
+- De README beschrijft het overstappen nu helemaal; `docs/releasing.md` beschrijft ook de release van de plugin.
+
 ## 2.0.34 (22-12-2026)
 
 ### Fase 6.4: overstap-plugin 1.3.0, stap 7 en 8
