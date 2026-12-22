@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.34 (22-12-2026)
+
+### Fase 6.4: overstap-plugin 1.3.0, stap 7 en 8
+
+- Het thema bevat nu de overstap-plugin 1.3.0, met twee nieuwe stappen:
+  - **Stap 7, widgets:** *ACF Pagina's en berichten* wordt de widget *Links* (titel, subtitel en de gekozen pagina's en berichten), *ACF Gallery* wordt *Galerij* (titel, subtitel, afbeeldingen), en de widget van de plugin *Scouting groepen Events calendar Widget* wordt *Maandkalender*, zonder titel, want de plugin toonde die ook niet. Elke widget komt op dezelfde plek in hetzelfde widgetgebied. Had WordPress een oude widget na het wisselen van thema uit het widgetgebied gehaald, dan zoekt de stap de plek op in de widgetindeling die WordPress van het oude thema bewaarde. Een widget zonder plek komt bij *Inactieve widgets* en in het verslag.
+  - **Stap 8, overige onderdelen:** in formulieren van Gravity Forms worden de klassen `scoutingnl-gf-*` de klassen `sss-gf-*`. Pagina's met klassen van het oude thema in de tekst worden alleen gemeld (V7).
+- Beide stappen zijn terug te zetten met de back-up van de wizard.
+
 ## 2.0.33 (22-12-2026)
 
 ### Fase 6.3: overstap-plugin 1.2.0, stap 6

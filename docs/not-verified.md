@@ -176,6 +176,15 @@ Gelezen en statisch gecontroleerd; de omzetting van blokgegevens naar nieuwe blo
 - **Opslaan met `wp_update_post()`:** maakt een revisie en zet de wijzigingsdatum; filters van andere plugins (bijvoorbeeld Yoast bij opslaan) draaien mee. Een gebruiker zonder `unfiltered_html` (multisite) krijgt de inhoud door de HTML-filter van WordPress.
 - **Grote sites:** in delen van 20 pagina's; meer dan enkele tientallen pagina's is niet geprobeerd.
 
+## Fase 6.4 (overstap-plugin 1.3.0, stap 7 en 8)
+
+Gelezen en statisch gecontroleerd; de omzetting van widgets en klassen is buiten WordPress getest met vervangers voor de WordPress-functies.
+
+- **Opslag van de ACF-widgets:** de opties `widget_acf_posts_widget-N_subtitel`, `_posts` en `widget_acf_gallery_widget-N_gallery` zijn afgeleid uit de code van het oude thema (ACF slaat velden van een widget op als optie `widget_<widget-ID>_<veld>`).
+- **Plek van een widget:** WordPress haalt widgets van een onbekend type uit de widgetgebieden zodra het widgetscherm wordt geopend. De stap gebruikt dan de indeling in `theme_mods_<oud thema>`; is het oude thema daarna nog eens geactiveerd, dan kan die indeling anders zijn.
+- **Gravity Forms:** niet aanwezig op de testsite; het aanpassen van `cssClass` via `GFAPI::update_form()` en het terugzetten zijn niet uitgevoerd.
+- **Terugzetten van stap 7** zet de hele widgetindeling terug zoals vóór de stap; wijzigingen aan widgets die je daarna maakte, gaan dan verloren. De wizard waarschuwt daar niet voor (de conflictlijst kent alleen pagina's).
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

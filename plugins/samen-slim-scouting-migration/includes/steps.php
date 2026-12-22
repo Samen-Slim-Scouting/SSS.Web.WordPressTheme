@@ -63,14 +63,14 @@ function sss_migration_steps(): array {
 		'widgets'   => array(
 			'number'      => 7,
 			'title'       => __( 'Widgets', 'samen-slim-scouting-migration' ),
-			'description' => __( 'Volgt in een volgende versie van de plugin.', 'samen-slim-scouting-migration' ),
-			'callback'    => '',
+			'description' => __( 'De widgets ACF Pagina’s en berichten en ACF Gallery van het oude thema worden de widgets Links en Galerij van dit thema; de widget van de kalenderwidget-plugin wordt de widget Maandkalender. Elke widget komt op dezelfde plek.', 'samen-slim-scouting-migration' ),
+			'callback'    => 'sss_migration_step_widgets',
 		),
 		'other'     => array(
 			'number'      => 8,
 			'title'       => __( 'Overige onderdelen', 'samen-slim-scouting-migration' ),
-			'description' => __( 'Volgt in een volgende versie van de plugin.', 'samen-slim-scouting-migration' ),
-			'callback'    => '',
+			'description' => __( 'In formulieren van Gravity Forms worden de klassen scoutingnl-gf-* de klassen sss-gf-*. Pagina’s met klassen van het oude thema in de tekst worden alleen gemeld; die vervangt de wizard niet.', 'samen-slim-scouting-migration' ),
+			'callback'    => 'sss_migration_step_other',
 		),
 		'plugins'   => array(
 			'number'      => 9,

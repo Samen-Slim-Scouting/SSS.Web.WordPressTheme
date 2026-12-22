@@ -22,5 +22,6 @@ $wpdb->query( "DROP TABLE IF EXISTS {$sss_migration_table}" );
 
 delete_option( 'sss_migration_state' );
 delete_option( 'sss_migration_partial' );
+delete_option( 'sss_migration_widgets' );
 delete_option( 'sss_migration_db_version' );
 delete_metadata( 'user', 0, 'sss_migration_notice_dismissed', '', true );

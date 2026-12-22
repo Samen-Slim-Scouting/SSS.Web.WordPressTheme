@@ -25,7 +25,7 @@ const SSS_MIGRATION_DB_VERSION = '1';
 /**
  * Kinds of backup rows.
  */
-const SSS_MIGRATION_TYPES = array( 'option', 'post_meta', 'post_field', 'post_created' );
+const SSS_MIGRATION_TYPES = array( 'option', 'post_meta', 'post_field', 'post_created', 'gf_form' );
 
 /**
  * Name of the backup table.
@@ -308,6 +308,10 @@ function sss_migration_restore_step( string $step, array $overwrite ): array {
 
 			case 'post_created':
 				wp_delete_post( $id, true );
+				break;
+
+			case 'gf_form':
+				sss_migration_gf_restore( $id, $value );
 				break;
 		}
 
