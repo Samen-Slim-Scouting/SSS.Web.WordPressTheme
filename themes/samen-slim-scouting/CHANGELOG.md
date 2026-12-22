@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1 (22-12-2026)
+
+- Het thema bevat nu de overstap-plugin 1.4.3. De wizard toont een draaiend wieltje terwijl een stap, een terugzetactie of een formulier bezig is, en negeert een tweede klik op een formulier zolang het bezig is. Met *Beweging beperken* in het systeem staat het wieltje stil.
+- Geen wijzigingen in het uiterlijk of de werking van de site.
+
 ## 2.1.0 (22-12-2026)
 
 Eerste publieke release, op GitHub: https://github.com/Samen-Slim-Scouting/SSS.Web.WordPressTheme.
