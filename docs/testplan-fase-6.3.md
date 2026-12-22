@@ -74,7 +74,7 @@ Maak de inhoud met het nieuwe thema actief, in de blokeditor met *Opties (⋮) �
 2. Open "Test blokken 1" op de site.
    **Je ziet:** de inleiding; Featured items met de kop "Onze speltakken" en twee items: "Bevers" met het beeld, de tekst, de lijst en een groene knop "Meer over bevers"; "Welpen" zonder beeld, met de tabel. Daarna de callout "Word lid" met het zakmes-icoon, de gecentreerde tekst en een zwarte knop "Aanmelden"; Nieuws met de categorienaam en de twee berichten; een kaart van de Dam (400 px hoog, rode speld). Geen kalenderblok. Het slot.
 3. Open "Test blokken 1" in de blokeditor.
-   **Je ziet:** de nieuwe blokken met dezelfde waarden in de instellingen (knoppen, icoon, categorie, berichten, adres). **Geen** melding "Dit blok bevat onverwachte of ongeldige inhoud" bij de alinea's, lijsten of andere blokken. Onder *Revisies* staat een revisie met de oude inhoud.
+   **Je ziet:** de nieuwe blokken met dezelfde waarden in de instellingen (knoppen, icoon, categorie, berichten, adres). **Geen** melding "Dit blok bevat onverwachte of ongeldige inhoud" bij de alinea's, lijsten of andere blokken. Onder *Revisies* staat een nieuwe revisie. Een revisie met de oude inhoud staat er alleen als de pagina vóór de stap al een revisie had; via de REST API gemaakte testpagina's hebben die niet. De back-up van de wizard heeft de oude inhoud altijd.
 4. Open "Test blokken 2" op de site en in de editor.
    **Je ziet:** Twee kolommen met links het beeld, "Links", de twee regels en een blauwe knop; rechts "Rechts", het kopje, de alinea en de genummerde lijst, en een groene knop. In de code-editor staan het onbekende en het kapotte blok nog ongewijzigd.
 5. Open het patroon "Test blokken 3".
