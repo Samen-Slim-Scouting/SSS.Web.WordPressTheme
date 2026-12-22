@@ -63,7 +63,7 @@ function sss_migration_steps(): array {
 		'widgets'   => array(
 			'number'      => 7,
 			'title'       => __( 'Widgets', 'samen-slim-scouting-migration' ),
-			'description' => __( 'De widgets ACF Pagina’s en berichten en ACF Gallery van het oude thema worden de widgets Links en Galerij van dit thema; de widget van de kalenderwidget-plugin wordt de widget Maandkalender. Elke widget komt op dezelfde plek.', 'samen-slim-scouting-migration' ),
+			'description' => __( 'De widgets ACF Pagina’s en berichten en ACF Gallery van het oude thema worden de widgets Links en Galerij van dit thema; de widget van de kalenderwidget-plugin wordt de widget Maandkalender en verdwijnt bij die plugin. Elke widget komt op dezelfde plek.', 'samen-slim-scouting-migration' ),
 			'callback'    => 'sss_migration_step_widgets',
 		),
 		'other'     => array(

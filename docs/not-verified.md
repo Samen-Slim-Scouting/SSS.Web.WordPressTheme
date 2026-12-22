@@ -194,6 +194,10 @@ Gelezen en statisch gecontroleerd; de controles van stap 9 zijn buiten WordPress
 - **Definitief verwijderen** met `delete_plugins()`: alleen bij directe bestandstoegang (`get_filesystem_method()` is `direct`); anders verwijst de wizard naar *Plugins*. Het verwijderen draait het `uninstall.php` van de plugin; wat ACF of Timber daarbij opruimt, is niet bekeken.
 - **Terugzetten** activeert de plugins met `activate_plugin()`; activatiecode van de plugin draait dan opnieuw.
 
+## Fase 6.5.2 (overstap-plugin 1.4.2)
+
+Gelezen en statisch gecontroleerd. Dat stap 7 de oude kalenderwidget uit de instellingen van de plugin haalt, en dat terugzetten hem teruggeeft, is nog niet op een site gezien; het testplan `testplan-fase-6.5.2.md` doet dat. Een kalenderwidget die een eerdere versie van de wizard al omzette, ruimt 1.4.2 niet alsnog op: zet stap 7 dan terug en voer hem opnieuw uit.
+
 ## Fase 6.5.1 (overstap-plugin 1.4.1)
 
 Gelezen en statisch gecontroleerd. Het verslag van stap 9 na twee keer deactiveren, en de nieuwe controle op open stappen bij verwijderen, zijn nog niet op een site gezien; het testplan `testplan-fase-6.5.1.md` doet dat.

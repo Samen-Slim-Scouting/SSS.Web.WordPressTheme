@@ -7,8 +7,11 @@
  * WordPress drops widgets of an unknown type from the widget areas once the
  * widget screen is opened, so the place comes from the current widget areas
  * or else from the widget areas that WordPress kept in the theme mods of the
- * old theme. The old widget settings stay in place. ACF kept the fields of a
- * widget in options named "widget_<widget ID>_<field>".
+ * old theme. ACF kept the fields of a widget in options named
+ * "widget_<widget ID>_<field>"; those settings stay in place, because WordPress
+ * does not show a widget of an unknown type. A converted widget of the calendar
+ * widget plugin is removed from the settings of that plugin: while the plugin
+ * is active, WordPress would otherwise put it under Inactive widgets.
  *
  * @package   Samen_Slim_Scouting_Migration
  * @author    Samen Slim Scouting
@@ -165,6 +168,7 @@ function sss_migration_step_widgets( bool $dry, bool $overwrite ) {
 	$map     = is_array( $map ) ? $map : array();
 	$options = array();
 	$changed = array();
+	$cleaned = array();
 
 	foreach ( sss_migration_widget_types() as $base => $type ) {
 		$instances = get_option( 'widget_' . $base, array() );
@@ -213,6 +217,10 @@ function sss_migration_step_widgets( bool $dry, bool $overwrite ) {
 			$changed[]          = $id;
 
 			$options[ $type['new'] ] = $new_option;
+			if ( 'scoutingnl_calendar_widget' === $base ) {
+				unset( $instances[ $number ] );
+				$cleaned[ 'widget_' . $base ] = $instances;
+			}
 			/* translators: 1: widget title, 2: new widget type, 3: widget area. */
 			$result['items'][] = sprintf( __( 'Widget "%1$s" wordt de widget %2$s in %3$s.', 'samen-slim-scouting-migration' ), $title, $type['label'], sss_migration_area_name( $place[0] ) );
 			++$result['changed'];
@@ -224,7 +232,7 @@ function sss_migration_step_widgets( bool $dry, bool $overwrite ) {
 	}
 
 	$failed = new WP_Error( 'backup', __( 'De back-up kon niet worden geschreven; deze stap is gestopt.', 'samen-slim-scouting-migration' ) );
-	foreach ( array_merge( array( 'sidebars_widgets', SSS_MIGRATION_WIDGET_MAP ), array_map( static fn( $type ) => 'widget_' . $type, array_keys( $options ) ) ) as $name ) {
+	foreach ( array_merge( array( 'sidebars_widgets', SSS_MIGRATION_WIDGET_MAP ), array_map( static fn( $type ) => 'widget_' . $type, array_keys( $options ) ), array_keys( $cleaned ) ) as $name ) {
 		$existed = null !== get_option( $name, null );
 		if ( ! sss_migration_record( 'widgets', 'option', 0, $name, $existed, $existed ? get_option( $name ) : null ) ) {
 			return $failed;
@@ -234,6 +242,9 @@ function sss_migration_step_widgets( bool $dry, bool $overwrite ) {
 	foreach ( $options as $new => $value ) {
 		$value['_multiwidget'] = 1;
 		update_option( 'widget_' . $new, $value );
+	}
+	foreach ( $cleaned as $name => $value ) {
+		update_option( $name, $value );
 	}
 	update_option( SSS_MIGRATION_WIDGET_MAP, $map, false );
 	update_option( 'sidebars_widgets', $areas );

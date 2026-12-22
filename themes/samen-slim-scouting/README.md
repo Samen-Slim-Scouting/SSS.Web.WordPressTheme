@@ -84,7 +84,7 @@ Bestaande inhoud van het oude thema werkt niet vanzelf in dit thema: de blokken,
    4. banner en slider per pagina;
    5. kalenderitems (de adressen blijven gelijk);
    6. blokken in de inhoud (Featured items, Nieuws, Callout, Twee kolommen, Google Map wordt Kaart);
-   7. widgets (Links, Galerij en Maandkalender, op dezelfde plek);
+   7. widgets (Links, Galerij en Maandkalender, op dezelfde plek; de oude widget van de kalenderwidget-plugin verdwijnt daarbij);
    8. overige onderdelen (klassen in Gravity Forms; oude klassen in de tekst worden alleen gemeld);
    9. plugins opruimen.
 4. Controleer de site. Klopt iets niet, zet dan de stap terug met **Deze stap terugzetten**, of alles met **Alles terugzetten**. Pagina's die je na de overstap hebt gewijzigd, zet de wizard alleen terug als je ze aanvinkt.

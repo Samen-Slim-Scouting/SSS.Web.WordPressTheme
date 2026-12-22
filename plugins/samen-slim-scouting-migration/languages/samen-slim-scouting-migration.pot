@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Samen Slim Scouting – Overstap 1.4.1\n"
+"Project-Id-Version: Samen Slim Scouting – Overstap 1.4.2\n"
 "Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T15:08:45+00:00\n"
+"POT-Creation-Date: 2026-12-22T15:20:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: samen-slim-scouting-migration\n"
@@ -228,7 +228,7 @@ msgstr ""
 #: includes/step-events.php:58
 #: includes/step-other.php:55
 #: includes/step-templates.php:76
-#: includes/step-widgets.php:226
+#: includes/step-widgets.php:234
 msgid "De back-up kon niet worden geschreven; deze stap is gestopt."
 msgstr ""
 
@@ -673,48 +673,48 @@ msgstr ""
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/step-widgets.php:37
+#: includes/step-widgets.php:40
 msgid "Links"
 msgstr ""
 
-#: includes/step-widgets.php:41
+#: includes/step-widgets.php:44
 msgid "Galerij"
 msgstr ""
 
-#: includes/step-widgets.php:45
+#: includes/step-widgets.php:48
 msgid "Maandkalender"
 msgstr ""
 
 #. translators: %s: widget title.
-#: includes/step-widgets.php:92
+#: includes/step-widgets.php:95
 #, php-format
 msgid "Widget \"%s\": alleen de eerste 20 links zijn overgenomen."
 msgstr ""
 
 #. translators: %s: widget title.
-#: includes/step-widgets.php:102
+#: includes/step-widgets.php:105
 #, php-format
 msgid "Widget \"%s\": een of meer afbeeldingen bestaan niet meer en zijn weggelaten."
 msgstr ""
 
 #. translators: %s: widget title.
-#: includes/step-widgets.php:106
+#: includes/step-widgets.php:109
 #, php-format
 msgid "Widget \"%s\": alleen de eerste 40 afbeeldingen zijn overgenomen."
 msgstr ""
 
-#: includes/step-widgets.php:145
+#: includes/step-widgets.php:148
 msgid "Inactieve widgets"
 msgstr ""
 
 #. translators: %s: widget title.
-#: includes/step-widgets.php:198
+#: includes/step-widgets.php:202
 #, php-format
 msgid "Widget \"%s\" stond niet in een widgetgebied van dit thema; de nieuwe widget staat bij Inactieve widgets."
 msgstr ""
 
 #. translators: 1: widget title, 2: new widget type, 3: widget area.
-#: includes/step-widgets.php:217
+#: includes/step-widgets.php:225
 #, php-format
 msgid "Widget \"%1$s\" wordt de widget %2$s in %3$s."
 msgstr ""
@@ -772,7 +772,7 @@ msgid "Widgets"
 msgstr ""
 
 #: includes/steps.php:66
-msgid "De widgets ACF Pagina’s en berichten en ACF Gallery van het oude thema worden de widgets Links en Galerij van dit thema; de widget van de kalenderwidget-plugin wordt de widget Maandkalender. Elke widget komt op dezelfde plek."
+msgid "De widgets ACF Pagina’s en berichten en ACF Gallery van het oude thema worden de widgets Links en Galerij van dit thema; de widget van de kalenderwidget-plugin wordt de widget Maandkalender en verdwijnt bij die plugin. Elke widget komt op dezelfde plek."
 msgstr ""
 
 #: includes/steps.php:71

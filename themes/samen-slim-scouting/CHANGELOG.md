@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.37 (22-12-2026)
+
+### Fase 6.5.2: overstap-plugin 1.4.2, oude kalenderwidget opruimen
+
+- Het thema bevat nu de overstap-plugin 1.4.2. Stap 7 haalt de omgezette widget van de kalenderwidget-plugin uit de instellingen van die plugin. Zolang de plugin actief was, zette WordPress de oude widget anders zelf bij *Inactieve widgets* (opmerking 1 uit `testrapport-fase-6.4-claude.md`). De back-up bewaart de instellingen; terugzetten geeft de oude widget weer terug op zijn plek.
+
 ## 2.0.36 (22-12-2026)
 
 ### Fase 6.5.1: overstap-plugin 1.4.1, herstel stap 9

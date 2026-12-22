@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ De wizard staat onder *Weergave → Overstappen*. Stap 0 laat zien wat er op de 
 4. Banner en slider per pagina.
 5. Kalenderitems met hun datum; de adressen blijven gelijk.
 6. Blokken in de inhoud: Featured items, Nieuws, Callout, Twee kolommen en Google Map worden de blokken van het thema. Dit gebeurt in delen van 20 pagina's.
-7. Widgets: Links, Galerij en Maandkalender, op dezelfde plek.
+7. Widgets: Links, Galerij en Maandkalender, op dezelfde plek. De omgezette widget van de kalenderwidget-plugin verdwijnt bij die plugin.
 8. Overige onderdelen: klassen in Gravity Forms; oude klassen in de tekst worden gemeld.
 9. Plugins opruimen: ACF, Timber, Plugin Update Checker en de kalenderwidget-plugin. Per plugin kies je zelf; eerst deactiveren (terug te zetten), daarna eventueel definitief verwijderen (niet terug te zetten). Yoast SEO wordt alleen genoemd: die beheert ook de SEO-titels en de sitemap.
 
@@ -34,6 +34,9 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= 1.4.2 =
+* Stap 7: de omgezette widget van de kalenderwidget-plugin verdwijnt uit de instellingen van die plugin, zodat WordPress hem niet meer bij Inactieve widgets zet. Terugzetten zet hem terug.
 
 = 1.4.1 =
 * Stap 9: het verslag noemt alle plugins die de stap heeft gedeactiveerd of verwijderd, ook na een tweede keer; na terugzetten begint het opnieuw. Het getal klopt nu met de regels eronder.
