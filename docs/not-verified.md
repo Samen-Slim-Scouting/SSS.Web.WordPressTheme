@@ -139,6 +139,14 @@ Gelezen en statisch gecontroleerd, niet uitgevoerd in WordPress:
 
 Alleen documentatie; geen wijziging in de code. De 6 × 6-tabel in `contrast.md` is berekend uit dezelfde kleurwaarden als de tabel per kleur, niet in een browser gemeten.
 
+## Fase 5.4 (maandkalender)
+
+- De rekenlogica (lege cellen, vandaag, eerstvolgende, verleden en toekomst, einde van de week, grens van twee jaar, februari en maanden van vier tot zes weken) is buiten WordPress getest met vervangers voor de WordPress-functies, niet op een site.
+- De opmaak is uit de CSS van de plugin overgenomen; er was geen live voorbeeld om mee te vergelijken.
+- De widget in de Customizer en in een blokwidget (*Verouderde widget*) is niet gezien.
+- Paginacaching: "vandaag" en de eerstvolgende activiteit volgen de cache, niet de klok.
+- `noindex` op bladerpagina's: met Yoast SEO actief niet gecontroleerd (Yoast bepaalt de robots-tag ook).
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

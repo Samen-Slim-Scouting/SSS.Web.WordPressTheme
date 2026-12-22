@@ -68,7 +68,8 @@
 			font-size: $h3;
 		}
 
-		ul {
+		// The month calendar widget keeps its own list and link styles.
+		ul:not(.day-labels, .dates) {
 			margin: 0;
 			padding: 0 0 0 $space;
 

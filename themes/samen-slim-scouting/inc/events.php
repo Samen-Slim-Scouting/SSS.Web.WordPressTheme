@@ -264,3 +264,70 @@ function sss_protect_event_date( $is_protected, $meta_key ) {
 	return SSS_EVENT_DATE_KEY === $meta_key ? true : $is_protected;
 }
 add_filter( 'is_protected_meta', 'sss_protect_event_date', 10, 2 );
+
+/**
+ * URL of a date archive: /kalenderitems/2026/12/23/, or the query string
+ * version when the site has no pretty permalinks.
+ *
+ * @param int $year  Year.
+ * @param int $month Month, 1 to 12.
+ * @param int $day   Day of the month.
+ */
+function sss_event_day_url( int $year, int $month, int $day ): string {
+	$period = sprintf( '%04d/%02d/%02d', $year, $month, $day );
+
+	if ( '' === (string) get_option( 'permalink_structure' ) ) {
+		return add_query_arg(
+			array(
+				'post_type'  => SSS_EVENT_TYPE,
+				'sss_period' => $period,
+			),
+			home_url( '/' )
+		);
+	}
+
+	return home_url( user_trailingslashit( SSS_EVENT_SLUG . '/' . $period ) );
+}
+
+/**
+ * Days of a month with at least one published calendar item, in one query.
+ *
+ * @param int $year  Year.
+ * @param int $month Month, 1 to 12.
+ * @return array<int, int> Day of the month => number of items.
+ */
+function sss_event_days( int $year, int $month ): array {
+	$start = new DateTimeImmutable( sprintf( '%04d-%02d-01', $year, $month ) );
+	$first = $start->format( 'Ymd' );
+	$last  = $start->format( 'Ymt' );
+	$ids   = get_posts(
+		array(
+			'post_type'        => SSS_EVENT_TYPE,
+			'post_status'      => 'publish',
+			'posts_per_page'   => 100,
+			'fields'           => 'ids',
+			'no_found_rows'    => true,
+			'suppress_filters' => false,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the event date lives in post meta; one month at a time.
+			'meta_query'       => array(
+				array(
+					'key'     => SSS_EVENT_DATE_KEY,
+					'value'   => array( $first, $last ),
+					'compare' => 'BETWEEN',
+					'type'    => 'NUMERIC',
+				),
+			),
+		)
+	);
+
+	$days = array();
+	foreach ( $ids as $id ) {
+		$date = sss_sanitize_event_date( get_post_meta( (int) $id, SSS_EVENT_DATE_KEY, true ) );
+		if ( '' !== $date ) {
+			$day          = (int) substr( $date, 6, 2 );
+			$days[ $day ] = ( $days[ $day ] ?? 0 ) + 1;
+		}
+	}
+
+	return $days;
+}

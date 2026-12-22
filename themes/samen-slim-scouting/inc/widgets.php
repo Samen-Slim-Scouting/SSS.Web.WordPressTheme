@@ -1,6 +1,6 @@
 <?php
 /**
- * The two widgets of the theme and the script for the gallery form.
+ * The widgets of the theme and the script for the gallery form.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting
@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/class-sss-links-widget.php';
 require_once __DIR__ . '/class-sss-gallery-widget.php';
+require_once __DIR__ . '/class-sss-month-calendar-widget.php';
 
 /**
  * Registers the widgets.
@@ -21,6 +22,7 @@ require_once __DIR__ . '/class-sss-gallery-widget.php';
 function sss_register_widgets(): void {
 	register_widget( 'SSS_Links_Widget' );
 	register_widget( 'SSS_Gallery_Widget' );
+	register_widget( 'SSS_Month_Calendar_Widget' );
 }
 add_action( 'widgets_init', 'sss_register_widgets' );
 
@@ -59,3 +61,21 @@ function sss_enqueue_widgets_screen( $hook_suffix ): void {
 }
 add_action( 'admin_enqueue_scripts', 'sss_enqueue_widgets_screen' );
 add_action( 'customize_controls_enqueue_scripts', 'sss_enqueue_widget_admin' );
+
+/**
+ * Keeps the browsed months of the calendar widget out of search engines:
+ * every page with the widget would otherwise exist once per month.
+ *
+ * @param array $robots Robots directives.
+ * @return array
+ */
+function sss_month_calendar_robots( array $robots ): array {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only checks whether the argument is present.
+	if ( isset( $_GET['vm'] ) || isset( $_GET['vj'] ) ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+
+	return $robots;
+}
+add_filter( 'wp_robots', 'sss_month_calendar_robots' );

@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.26
+Stable tag: 2.0.27
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Samen Slim Scouting (https://samenslimscouting.nl) is het overkoepelende initiat
 
 Herkomst: uitbreiding op het Scouting Nederland-thema "scoutingnl 2020", oorspronkelijk gemaakt door RWW voor Scouting Nederland. Geen child theme; het oude thema is niet nodig.
 
-Met instellingenpagina, twee menutypen, zes kleuren, banner en slider per pagina, kruimelpad, zes eigen blokken (Callout, Twee kolommen, Featured items, Nieuws items, Kaart, Activiteitenkalender), kalenderitems met datumarchieven en twee widgets.
+Met instellingenpagina, twee menutypen, zes kleuren, banner en slider per pagina, kruimelpad, zes eigen blokken (Callout, Twee kolommen, Featured items, Nieuws items, Kaart, Activiteitenkalender), kalenderitems met datumarchieven en drie widgets (Pagina's en berichten, Galerij, Maandkalender).
 
 == Installation ==
 

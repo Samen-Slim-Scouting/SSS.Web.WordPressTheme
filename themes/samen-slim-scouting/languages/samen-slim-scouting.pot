@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Samen Slim Scouting 2.0.26\n"
+"Project-Id-Version: Samen Slim Scouting 2.0.27\n"
 "Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T18:26:13+00:00\n"
+"POT-Creation-Date: 2026-12-22T10:01:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: samen-slim-scouting\n"
@@ -162,6 +162,73 @@ msgstr ""
 
 #: inc/class-sss-links-widget.php:198
 msgid "Sla op voor meer lege regels. Kies \"— Geen —\" om een link te verwijderen. Alleen gepubliceerde pagina’s en berichten verschijnen op de site."
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:35
+msgid "Maandkalender"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:37
+msgid "Een maandkalender met de kalenderitems; dagen met een activiteit zijn een link."
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:153
+msgid "Vorige maand"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:155
+msgid "Volgende maand"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:159
+msgctxt "abbreviation of Monday"
+msgid "Ma"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:160
+msgctxt "abbreviation of Tuesday"
+msgid "Di"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:161
+msgctxt "abbreviation of Wednesday"
+msgid "Wo"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:162
+msgctxt "abbreviation of Thursday"
+msgid "Do"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:163
+msgctxt "abbreviation of Friday"
+msgid "Vr"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:164
+msgctxt "abbreviation of Saturday"
+msgid "Za"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:165
+msgctxt "abbreviation of Sunday"
+msgid "Zo"
+msgstr ""
+
+#. translators: 1: a date, for example 23 december 2026; 2: number of activities.
+#: inc/class-sss-month-calendar-widget.php:203
+#, php-format
+msgid "%1$s: %2$d activiteit"
+msgid_plural "%1$s: %2$d activiteiten"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/class-sss-month-calendar-widget.php:250
+msgid "Titel (optioneel):"
+msgstr ""
+
+#: inc/class-sss-month-calendar-widget.php:253
+msgid "De kalender toont de kalenderitems van de maand. Bezoekers bladeren met de pijlen tot twee jaar terug en vooruit."
 msgstr ""
 
 #: inc/events.php:33
@@ -545,11 +612,11 @@ msgstr ""
 msgid "De themamap van de update kon niet worden hernoemd."
 msgstr ""
 
-#: inc/widgets.php:44
+#: inc/widgets.php:46
 msgid "Kies de afbeeldingen"
 msgstr ""
 
-#: inc/widgets.php:45
+#: inc/widgets.php:47
 msgid "Afbeeldingen gebruiken"
 msgstr ""
 

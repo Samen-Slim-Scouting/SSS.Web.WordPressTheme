@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.27 (22-12-2026)
+
+### Fase 5.4: maandkalender
+
+- Nieuwe widget *Maandkalender*: een maandkalender met de kalenderitems, met het uiterlijk van de kalenderwidget-plugin die bij scoutingnl 2020 hoorde. Een dag met een activiteit is een link naar het dagarchief; bladeren per maand met de pijlen (tot twee jaar terug en vooruit). De kleuren volgen de hoofd- en steunkleur.
+- De plugin *Scouting groepen Events calendar Widget* is daarmee niet meer nodig.
+
 ## 2.0.26 (21-12-2026)
 
 Eerste volledige versie: een zelfstandig thema van Samen Slim Scouting, zonder verplichte plugins, met het uiterlijk en de functies van scoutingnl 2020. Niet automatisch uitwisselbaar met de inhoud van scoutingnl 2020 (zie README, "Overstappen"). De versies 2.0.0 tot en met 2.0.25 waren testrondes; het versienummer ging per ronde omhoog, zodat browsers de nieuwe CSS laden. Hieronder per fase wat erbij kwam.

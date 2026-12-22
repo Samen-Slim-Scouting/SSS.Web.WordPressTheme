@@ -1,0 +1,182 @@
+// Month calendar widget (inc/class-sss-month-calendar-widget.php), after the
+// calendar widget plugin used with the original theme: navigation bar and
+// today in the support colour, days with an item in a light tint of the main
+// colour, past days grey.
+@use "sass:color";
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+
+.month-calendar {
+	margin: 2rem 0;
+	overflow: hidden;
+
+	.container-calendar {
+		display: grid;
+		grid-template-areas:
+			"nav"
+			"grid";
+		grid-template-columns: 1fr;
+		grid-template-rows: 3rem auto;
+		margin: 0 auto;
+		padding: 0;
+		width: 100%;
+	}
+
+	.calendar-nav {
+		align-items: center;
+		background-color: $blue;
+		color: #fff;
+		display: grid;
+		grid-area: nav;
+		grid-template-areas: "prev period next";
+		grid-template-columns: 1fr 4fr 1fr;
+		justify-items: center;
+		line-height: 3;
+		width: 100%;
+
+		.period {
+			grid-area: period;
+		}
+
+		a,
+		span {
+			color: #fff;
+			font-size: 2em;
+			font-weight: 200;
+			// 3rem, the height of the bar, at the larger font size.
+			line-height: 1.5;
+
+			i {
+				font-size: 2rem;
+			}
+		}
+
+		span {
+			opacity: 0.4;
+		}
+
+		.previous {
+			grid-area: prev;
+		}
+
+		.next {
+			grid-area: next;
+		}
+	}
+
+	.calendar {
+		background-color: #fff;
+		border: 1px solid $grey-light;
+		border-top: none;
+		grid-area: grid;
+	}
+
+	.day-labels,
+	.dates {
+		align-items: center;
+		display: grid;
+		gap: 0.125rem;
+		grid-template-columns: repeat(7, 1fr);
+		justify-items: center;
+		list-style: none;
+		margin: 0;
+		padding: 0.25rem;
+		width: 100%;
+	}
+
+	.day-labels li {
+		color: #000;
+		font-size: 1rem;
+		height: 3rem;
+		line-height: 3;
+		text-align: center;
+	}
+
+	.dates {
+
+		li {
+			background-color: #fff;
+			color: $grey-dark;
+			height: 3rem;
+			line-height: 3;
+			margin: 0;
+			padding: 0;
+			text-align: center;
+			width: 100%;
+		}
+
+		a.event {
+			display: block;
+			font-weight: 700;
+			height: 100%;
+			text-decoration: none;
+			width: 100%;
+		}
+
+		.today,
+		.future {
+
+			a.event {
+				background-color: $green-light;
+				color: $green;
+			}
+		}
+
+		.today span {
+			background-color: $blue;
+			border-radius: 100%;
+			color: #fff;
+			display: block;
+			height: 2em;
+			line-height: 2;
+			margin: 0.5em auto;
+			width: 2em;
+		}
+
+		.past {
+			color: $grey-lightest;
+
+			a.event {
+				background-color: $grey-light;
+				color: $grey;
+			}
+
+			span {
+				background-color: $grey-lightest;
+				color: $grey-light;
+				display: block;
+				height: 100%;
+				width: 100%;
+			}
+		}
+	}
+}
+
+@each $name, $hex in $support-colors {
+
+	body.#{$name} .month-calendar {
+
+		.calendar-nav,
+		.dates .today span {
+			background-color: $hex;
+		}
+	}
+}
+
+@each $name, $values in $main-colors {
+	$hex: list.nth($values, 1);
+	$tint: color.adjust($hex, $lightness: list.nth($values, 2));
+
+	body.#{$name} .month-calendar .dates {
+
+		.today,
+		.future {
+
+			a.event {
+				background-color: $tint;
+				color: $hex;
+			}
+		}
+	}
+}

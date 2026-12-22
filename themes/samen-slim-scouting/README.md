@@ -2,7 +2,7 @@
 
 Een WordPress-thema voor scoutingverenigingen, aangeboden door [Samen Slim Scouting](https://samenslimscouting.nl). Het thema ziet eruit en werkt zoals het Scouting Nederland-thema "scoutingnl 2020", maar vereist geen enkele plugin.
 
-Het thema bevat de instellingen, beide menutypen, de zes kleuren voor hoofd- en steunkleur, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems, de twee widgets, een vertaalsjabloon en de updatecontrole via GitHub.
+Het thema bevat de instellingen, beide menutypen, de zes kleuren voor hoofd- en steunkleur, alle templates, banner, slider, kruimelpad, de zes blokken, de kalenderitems, drie widgets, een vertaalsjabloon en de updatecontrole via GitHub.
 
 ## Over Samen Slim Scouting
 
@@ -63,6 +63,7 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 - **Widgets** (*Weergave → Widgets*, gebied *Footer-widgets* of *Sidebar-widgets*):
   - *Pagina's en berichten*: een titel, een subtitel en links naar gekozen pagina's en berichten. Kies ze op volgorde in de keuzelijsten; na het opslaan verschijnen er nieuwe lege regels (tot 20 links). In de lijst staan alle pagina's en de 100 nieuwste berichten.
   - *Galerij*: een titel, een subtitel en kleine afbeeldingen (tot 40), elk met een link naar de grote afbeelding in een nieuw tabblad. Kies ze met *Afbeeldingen kiezen*. Vul in de mediabibliotheek bij elke afbeelding een alternatieve tekst in; anders gebruikt het thema de titel van de afbeelding.
+  - *Maandkalender*: een maandkalender met de kalenderitems, zoals de kalenderwidget-plugin bij het oude thema. Een dag met een activiteit is een link naar de activiteiten van die dag; met de pijlen bladeren bezoekers tot twee jaar terug en vooruit. De titel is optioneel. De week begint op maandag. Gebruik je een plugin voor paginacaching, dan kan "vandaag" tot het legen van de cache op een eerdere dag blijven staan.
 
 - **Kruimelpad:** staat op elke pagina behalve de voorpagina, zonder plugin. Bijvoorbeeld "Home » Ouder » Pagina" of "Home » Titel" bij een bericht.
 

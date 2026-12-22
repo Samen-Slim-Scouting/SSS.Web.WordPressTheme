@@ -39,7 +39,7 @@ Uitgangspunt: alleen Nederlandse namen worden hernoemd. Engelse of conventionele
 | `gmap` | `map` | T C | `.container-gb-block.gmap` |
 | `gb-gmap` | `gb-map` | T C J | Kaart is nu Leaflet/OSM |
 | `scoutingnl-gf-name`, `-email`, `-address`, `-city`, `-country`, `-html` | `sss-gf-name`, `-email`, `-address`, `-city`, `-country`, `-html` | C | Hulpklassen die redacteuren zelf in Gravity Forms invullen; in de README "Overstappen" vermelden |
-| `widget_calendar` (plugin) | `gb-calendar` | K | `widget_calendar` is ook de klasse van de kalenderwidget van WordPress zelf |
+| `widget_calendar` (plugin) | `month-calendar` | K | Widget *Maandkalender* (fase 5.4). `widget_calendar` is ook de klasse van de kalenderwidget van WordPress zelf. Het blok *Activiteitenkalender* gebruikt `gb-calendar` (andere opmaak: een lijst). De ID `calendar_wrap` van de plugin wordt de klasse `calendar-wrap`; `calendar_wrap` blijft een klasse van de kalenderwidget van WordPress |
 
 ## 2. ID's
 
@@ -51,7 +51,8 @@ Uitgangspunt: alleen Nederlandse namen worden hernoemd. Engelse of conventionele
 | `frm-zoek-btn` | `frm-search-button` | T C | |
 | `container-kop` | `container-heading` | T C | Videoslider |
 | `gb-gmap-{id}` | `gb-map-{id}` | T J | |
-| `container-calendar` | `container-calendar` | K | Al Engels |
+| `container-calendar` | `container-calendar` (klasse) | K | Al Engels; in blok en widget een klasse in plaats van een ID, want er kunnen er twee op een pagina staan |
+| `li-{Y-m-d}` (plugin, per dag) | - | K | Vervalt: dubbele ID's bij twee kalenders, en de lege cellen hadden allemaal `li-` |
 
 `btn-zoek` en de ID's in de uitgecommentarieerde zoekformuliervariant komen niet terug.
 

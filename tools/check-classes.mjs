@@ -32,6 +32,8 @@ const markupOnly = new Set( [
 	'slide', 'breadcrumb_last', 'has-banner',
 	// Map and calendar block hooks without CSS, as in the original theme.
 	'container-gb-block', 'map', 'container-calendar', 'future', 'period',
+	// Month calendar widget wrapper (calendar_wrap in the plugin).
+	'calendar-wrap',
 	// Font Awesome.
 	'fa', 'fas', 'fab', 'fa-bars', 'fa-search', 'fa-phone', 'fa-envelope',
 	'fa-exclamation-triangle',
