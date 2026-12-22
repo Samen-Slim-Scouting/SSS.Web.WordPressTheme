@@ -133,6 +133,8 @@ function sss_migration_enqueue( $hook_suffix ): void {
 				'restored'    => __( 'Teruggezet:', 'samen-slim-scouting-migration' ),
 				'keptEdited'  => __( 'Niet teruggezet (later gewijzigd):', 'samen-slim-scouting-migration' ),
 				'reload'      => __( 'De pagina wordt ververst…', 'samen-slim-scouting-migration' ),
+				/* translators: %d: number of items handled so far. */
+				'progress'    => __( 'Bezig… %d verwerkt', 'samen-slim-scouting-migration' ),
 			),
 		)
 	);
@@ -168,9 +170,10 @@ function sss_migration_ajax_run(): void {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in sss_migration_ajax_guard().
 	$dry       = empty( $_POST['run'] );
 	$overwrite = ! empty( $_POST['overwrite'] );
+	$after     = isset( $_POST['after'] ) ? absint( wp_unslash( $_POST['after'] ) ) : 0;
 	// phpcs:enable
 
-	$result = sss_migration_run_step( $step, $dry, $overwrite );
+	$result = sss_migration_run_step( $step, $dry, $overwrite, $after );
 	if ( is_wp_error( $result ) ) {
 		wp_send_json_error( array( 'message' => $result->get_error_message() ) );
 	}

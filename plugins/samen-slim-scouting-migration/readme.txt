@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Deze plugin hoort bij het thema Samen Slim Scouting en is alleen nodig voor site
 
 De wizard staat onder *Weergave → Overstappen*. Per stap zie je eerst een voorbeeld; daarna voer je de stap uit. Vóór elke wijziging bewaart de wizard de oude waarden in een eigen back-up, zodat je elke stap, of alles, kunt terugzetten. De back-up is ook als bestand te downloaden.
 
-Versie 1.1.0 bevat de stappen site-instellingen, menu's met achtergrond en Extra CSS, paginatemplates, banner en slider per pagina, en kalenderitems. De andere stappen volgen.
+Versie 1.2.0 bevat de stappen site-instellingen, menu's met achtergrond en Extra CSS, paginatemplates, banner en slider per pagina, kalenderitems, en blokken in de inhoud. De andere stappen volgen.
 
 Na de overstap kan de plugin weg (*Plugins → Verwijderen*). Daarbij verwijdert hij zijn back-up en zijn eigen gegevens; de instellingen en inhoud van het thema blijven staan. Download de back-up eerst als je hem wilt bewaren.
 
@@ -24,6 +24,10 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= 1.2.0 =
+* Stap 6: de blokken Featured items, Nieuws, Callout, Twee kolommen en Google Map van het oude thema worden de blokken van dit thema, in pagina's, berichten, kalenderitems en herbruikbare blokken. Het lege blok Activiteitenkalender wordt verwijderd. De stap werkt in delen van 20 pagina's.
+* Stap 0 telt bij de blokken ook kalenderitems die stap 5 al omzette, en geen pagina's in de prullenbak.
 
 = 1.1.0 =
 * Stap 4: banner van pagina's en berichten, en slider of video van de homepagina.

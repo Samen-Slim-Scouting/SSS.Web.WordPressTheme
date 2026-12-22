@@ -167,6 +167,15 @@ Gelezen en statisch gecontroleerd; de omzetting is buiten WordPress getest met v
 - **Kalenderitems:** het wisselen van het posttype met `$wpdb->update`, het opnieuw opbouwen van de permalinks en het terugzetten. Een kalenderitem dat in de prullenbak of als concept staat, gaat ook mee.
 - **Grote sites:** hoogstens 2000 pagina's, berichten of kalenderitems per keer.
 
+## Fase 6.3 (overstap-plugin 1.2.0, stap 6)
+
+Gelezen en statisch gecontroleerd; de omzetting van blokgegevens naar nieuwe blokken is buiten WordPress getest met vervangers voor de WordPress-functies (niet met de echte `wpautop()` en `serialize_block_attributes()`).
+
+- **Opslag van ACF-blokken:** de site heeft geen `acf/*`-blokken (stap 0 telt 0), dus de vorm van de gegevens komt uit de velddefinities en de templates van het oude thema. Beide vormen worden gelezen: vanaf ACF 5.9 plat op veldnaam (`featured_items_0_knop_tekst`, met `_naam` = veldsleutel), daarvoor genest op veldsleutel. De namen van de knop in *Callout* (gekloonde groep met voorvoegsel, verwacht `callout_knop_knop_tekst`) zijn niet aan echte gegevens gecontroleerd; de stap zoekt eerst op veldsleutel.
+- **Geldigheid in de editor:** de nieuwe alinea's, lijsten en kopjes zijn geschreven zoals de blokeditor van WordPress 7 ze opslaat (`wp-block-list`, `wp-block-heading`, `has-text-align-*`). Of de editor ze zonder melding "onverwachte inhoud" opent, moet de test laten zien.
+- **Opslaan met `wp_update_post()`:** maakt een revisie en zet de wijzigingsdatum; filters van andere plugins (bijvoorbeeld Yoast bij opslaan) draaien mee. Een gebruiker zonder `unfiltered_html` (multisite) krijgt de inhoud door de HTML-filter van WordPress.
+- **Grote sites:** in delen van 20 pagina's; meer dan enkele tientallen pagina's is niet geprobeerd.
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

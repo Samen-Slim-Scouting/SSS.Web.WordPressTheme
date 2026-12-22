@@ -129,6 +129,45 @@
 	}
 
 	/**
+	 * Runs a step; a step in parts (with "next" in its result) is called
+	 * again until it is done, and the results are added up.
+	 *
+	 * @param {Element}      card      Step card.
+	 * @param {boolean}      run       Run instead of preview.
+	 * @param {Element|null} overwrite Overwrite checkbox.
+	 * @param {Element}      output    Output element.
+	 * @return {Promise<Object>} The total result.
+	 */
+	async function runParts( card, run, overwrite, output ) {
+		let total = null;
+		let after = 0;
+		do {
+			const part = await post( 'sss_migration_run', {
+				step: card.dataset.step,
+				run: run ? 1 : '',
+				overwrite: overwrite && overwrite.checked ? 1 : '',
+				after,
+			} );
+			if ( total ) {
+				total.changed += part.changed;
+				total.skipped += part.skipped;
+				total.items = total.items.concat( part.items );
+				total.warnings = total.warnings.concat( part.warnings );
+			} else {
+				total = part;
+			}
+			after = part.next || 0;
+			if ( after ) {
+				output.textContent = t.progress.replace(
+					'%d',
+					String( total.changed + total.skipped )
+				);
+			}
+		} while ( after );
+		return total;
+	}
+
+	/**
 	 * Preview or run of a step.
 	 *
 	 * @param {Element} card Step card.
@@ -144,11 +183,7 @@
 		setBusy( card, true );
 		output.textContent = t.busy;
 		try {
-			const result = await post( 'sss_migration_run', {
-				step: card.dataset.step,
-				run: run ? 1 : '',
-				overwrite: overwrite && overwrite.checked ? 1 : '',
-			} );
+			const result = await runParts( card, run, overwrite, output );
 			showResult( output, result );
 			if ( run ) {
 				add( output, 'p', t.reload );

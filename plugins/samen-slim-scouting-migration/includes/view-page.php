@@ -134,7 +134,7 @@ $sss_old    = sss_migration_old_theme();
 			</h2>
 			<p><?php echo esc_html( $sss_step['description'] ); ?></p>
 			<?php if ( $sss_available ) : ?>
-				<?php if ( 'templates' !== $sss_id ) : ?>
+				<?php if ( ! in_array( $sss_id, array( 'templates', 'blocks' ), true ) ) : ?>
 					<p><label><input type="checkbox" class="sss-migration-overwrite"> <?php esc_html_e( 'Ook overschrijven wat in het nieuwe thema al is ingesteld', 'samen-slim-scouting-migration' ); ?></label></p>
 				<?php endif; ?>
 				<div class="sss-migration-actions">

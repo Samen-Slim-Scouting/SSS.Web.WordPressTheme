@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.33 (22-12-2026)
+
+### Fase 6.3: overstap-plugin 1.2.0, stap 6
+
+- Het thema bevat nu de overstap-plugin 1.2.0, met **stap 6, blokken in de inhoud**. De ACF-blokken van het oude thema in pagina's, berichten, kalenderitems en herbruikbare blokken worden de blokken van dit thema:
+  - *Featured items* wordt *Featured items* met per rij een *Featured item*; *Nieuws* wordt *Nieuws*; *Callout* wordt *Callout* (eigen beeld of een van de tien iconen); *Twee kolommen* wordt *Twee kolommen*; *Google Map* wordt *Kaart* (OpenStreetMap) met hetzelfde adres, dezelfde plaats en zoom.
+  - Knoppen houden tekst, link en kleur. De tekst uit een tekstveld met opmaak wordt alinea's en lijsten (bij *Twee kolommen* rechts ook kopjes). Opmaak die daar niet in past, zoals een tabel, komt in een blok *Eigen HTML* en in het verslag; er gaat geen tekst verloren.
+  - Het blok *Activiteitenkalender* toonde in het oude thema niets en wordt verwijderd; het verslag noemt de pagina.
+  - Een blok dat niet om te zetten is (onbekend blok of kapotte gegevens) blijft staan en komt in het verslag.
+  - Alleen de oude blokken veranderen; de rest van de inhoud blijft teken voor teken gelijk. De oude inhoud staat in de back-up van de wizard; pagina's en berichten krijgen ook een gewone revisie.
+  - De stap werkt in delen van 20 pagina's, zodat een grote site niet vastloopt; de wizard toont de voortgang.
+- Stap 0 telt bij de blokken ook kalenderitems die stap 5 al omzette, en geen pagina's in de prullenbak.
+
 ## 2.0.32 (22-12-2026)
 
 ### Fase 6.2: overstap-plugin 1.1.0, stap 4 en 5
