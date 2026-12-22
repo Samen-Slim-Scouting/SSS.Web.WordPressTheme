@@ -15,6 +15,7 @@
 	},
 	"scripts": {
 		"lint": "phpcs",
-		"pot": "@php -d memory_limit=1G vendor/wp-cli/wp-cli/php/boot-fs.php i18n make-pot themes/samen-slim-scouting themes/samen-slim-scouting/languages/samen-slim-scouting.pot --slug=samen-slim-scouting --domain=samen-slim-scouting --exclude=node_modules,assets/build,src/screenshot,languages --headers=\"{\\\"Language-Team\\\":\\\"Samen Slim Scouting, info@samenslimscouting.nl\\\",\\\"Report-Msgid-Bugs-To\\\":\\\"https://samenslimscouting.nl\\\"}\""
+		"pot": "@php -d memory_limit=1G vendor/wp-cli/wp-cli/php/boot-fs.php i18n make-pot themes/samen-slim-scouting themes/samen-slim-scouting/languages/samen-slim-scouting.pot --slug=samen-slim-scouting --domain=samen-slim-scouting --exclude=node_modules,assets/build,src/screenshot,languages --headers=\"{\\\"Language-Team\\\":\\\"Samen Slim Scouting, info@samenslimscouting.nl\\\",\\\"Report-Msgid-Bugs-To\\\":\\\"https://samenslimscouting.nl\\\"}\"",
+		"pot:migration": "@php -d memory_limit=1G vendor/wp-cli/wp-cli/php/boot-fs.php i18n make-pot plugins/samen-slim-scouting-migration plugins/samen-slim-scouting-migration/languages/samen-slim-scouting-migration.pot --slug=samen-slim-scouting-migration --domain=samen-slim-scouting-migration --exclude=node_modules,languages --headers=\"{\\\"Language-Team\\\":\\\"Samen Slim Scouting, info@samenslimscouting.nl\\\",\\\"Report-Msgid-Bugs-To\\\":\\\"https://samenslimscouting.nl\\\"}\""
 	}
 }

@@ -147,6 +147,17 @@ Alleen documentatie; geen wijziging in de code. De 6 × 6-tabel in `contrast.md`
 - Paginacaching: "vandaag" en de eerstvolgende activiteit volgen de cache, niet de klok.
 - `noindex` op bladerpagina's: met Yoast SEO actief niet gecontroleerd (Yoast bepaalt de robots-tag ook).
 
+## Fase 6.1 (overstap-plugin, eerste deel)
+
+Gelezen en statisch gecontroleerd (php -l, PHPCS, ESLint, Stylelint, pakketcontrole), niet uitgevoerd in WordPress. De omzetting van de instellingen, de iconen en de oude klassen in CSS is buiten WordPress getest met vervangers voor de WordPress-functies.
+
+- **Opslag van het oude thema:** de namen van de ACF-opties (`options_*`), de vorm van het social-media-icoon (bijvoorbeeld `fa fa-facebook`) en een logo als bijlage-ID zijn afgeleid uit de velddefinities van het oude thema, niet uit een echte database. Een logo of link die als URL of array is opgeslagen, wordt als "bestaat niet" gemeld en niet overgenomen.
+- **Automatisch installeren:** `Plugin_Upgrader` met een kopie van de gebundelde zip, de controle op het oude thema via de themanaam, het eenmalig uitvoeren na `after_switch_theme`. Een thema-update zonder wisselen van thema start de controle niet.
+- **Installeren met FTP-gegevens** (`Plugin_Installer_Skin` op de verborgen pagina) en de handmatige melding bij multisite of `DISALLOW_FILE_MODS`: niet te testen op de testsite, die direct kan schrijven.
+- **Menulocaties:** WordPress zet bij het wisselen van thema zelf al menulocaties om als de namen lijken; hoe dat samenvalt met stap 2 is niet gezien.
+- **Back-uptabel:** `dbDelta`, `INSERT IGNORE` en `TRUNCATE` op de MySQL- of MariaDB-versie van een host; het opruimen door `uninstall.php`.
+- **Grote sites:** stap 3 behandelt hoogstens 2000 pagina's per keer; groter is niet geprobeerd.
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

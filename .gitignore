@@ -16,4 +16,5 @@ Thumbs.db
 # Built theme and plugin files (they go into the release zip)
 /themes/*/assets/build/
 /plugins/*/assets/build/
+/themes/*/bundled/
 /composer.lock

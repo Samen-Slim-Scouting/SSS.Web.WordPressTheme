@@ -1,0 +1,78 @@
+/* Wizard page of the migration plugin. */
+
+.sss-migration-lead {
+	font-size: 14px;
+	max-width: 60em;
+}
+
+.sss-migration-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	margin: 16px 0;
+	max-width: 60em;
+	padding: 4px 20px 16px;
+}
+
+.sss-migration-card.is-later {
+	opacity: 0.6;
+}
+
+.sss-migration-card.is-busy {
+	cursor: progress;
+}
+
+.sss-migration-scan th {
+	width: 60%;
+}
+
+.sss-migration-actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.sss-migration-inline {
+	align-items: center;
+	display: inline-flex;
+	gap: 8px;
+	margin: 0;
+}
+
+.sss-migration-badge {
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 400;
+	margin-left: 8px;
+	padding: 2px 8px;
+}
+
+.sss-migration-badge.is-done {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.sss-migration-badge.is-restored {
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.sss-migration-output:not(:empty) {
+	border-top: 1px solid #f0f0f1;
+	margin-top: 12px;
+}
+
+.sss-migration-items,
+.sss-migration-warnings {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.sss-migration-warnings li,
+.sss-migration-error {
+	color: #8a2424;
+}
+
+.sss-migration-status {
+	font-weight: 600;
+}

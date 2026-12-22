@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.29 (22-12-2026)
+
+### Fase 6.1: overstap-plugin, eerste deel
+
+- Nieuwe, losse plugin **Samen Slim Scouting – Overstap** 1.0.0 (`samen-slim-scouting-migration.zip`). Wizard onder *Weergave → Overstappen*: controle vooraf, eigen back-up met herstel per stap of alles, back-up downloaden en inlezen, en de stappen site-instellingen, menu's met achtergrond en Extra CSS, en paginatemplates. De andere stappen volgen in fase 6.2 tot en met 6.5.
+- Het thema bevat de plugin als zip en installeert en activeert hem bij het activeren van het thema, maar alleen als het oude thema scoutingnl 2020 op de site staat. Kan dat niet automatisch (geen directe schrijfrechten, multisite, bestandswijzigingen uitgezet), dan toont het thema een melding met een knop voor de installatie met FTP-gegevens of met uitleg voor handmatig installeren. Een bestaande pluginmap wordt niet overschreven.
+
 ## 2.0.28 (22-12-2026)
 
 ### Fase 5.4.1: herstel maandkalender in de sidebar

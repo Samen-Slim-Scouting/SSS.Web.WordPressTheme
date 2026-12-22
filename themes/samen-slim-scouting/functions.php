@@ -57,6 +57,7 @@ require_once __DIR__ . '/inc/updater.php';
 require_once __DIR__ . '/inc/page-head.php';
 require_once __DIR__ . '/inc/breadcrumbs.php';
 require_once __DIR__ . '/inc/template-tags.php';
+require_once __DIR__ . '/inc/migration-installer.php';
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/inc/settings-page.php';

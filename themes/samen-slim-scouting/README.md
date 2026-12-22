@@ -69,12 +69,14 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 ## Overstappen van scoutingnl 2020
 
+Staat het oude thema scoutingnl 2020 op de site, dan installeert en activeert dit thema bij het activeren de plugin **Samen Slim Scouting – Overstap**. Die zet met een wizard (*Weergave → Overstappen*) de gegevens en instellingen om, met een eigen back-up en herstel. De wizard is nog in aanbouw (fase 6): versie 1.0.0 doet de site-instellingen, de menu's met achtergrond en Extra CSS, en de paginatemplates. Lukt automatisch installeren niet, dan toont het thema een melding met wat je kunt doen. Staat het oude thema er niet, dan gebeurt er niets. Deze tekst wordt aan het einde van fase 6 herschreven.
+
 Wat gelijk blijft: het uiterlijk, de kleurcombinaties, de menutypen, de instellingen en dezelfde zes blokken.
 
 Wat **niet** automatisch meegaat:
 
 - De blokken en velden hebben andere namen en een ander opslagformaat. Bestaande inhoud met `acf/*`-blokken, de ACF-instellingen ("Site Settings") en de velden per pagina (banner, slider) worden **niet** overgenomen. Stel ze in dit thema opnieuw in.
-- Het thema is dus geen drop-in-vervanging. Een migratiescript valt buiten dit thema.
+- Het thema is dus geen drop-in-vervanging; de overstap-plugin hierboven helpt bij het omzetten.
 - **Extra CSS** (*Weergave → Customizer → Extra CSS*) bewaart WordPress per thema. Gebruikte je die in het oude thema (bijvoorbeeld voor eigen klassen als vinkjes in lijsten of schaduw op afbeeldingen), kopieer de CSS dan vóór het wisselen en plak hem daarna in de Customizer van dit thema. Anders verdwijnt die opmaak.
 - Geneste blokken (bijvoorbeeld kolommen in kolommen) springen op tablet en mobiel niet meer per niveau extra in, en knoppen in een kolom worden niet meer over de volle breedte getoond. Alleen bovenliggende blokken krijgen de omwikkeling `gb-standard container no-padding`.
 - Het kruimelpad kwam in het oude thema van Yoast SEO; dit thema heeft een eigen kruimelpad met dezelfde markup en Nederlandse teksten. Ook met Yoast SEO actief toont het thema alleen zijn eigen kruimelpad.

@@ -22,6 +22,7 @@
 		<properties>
 			<property name="text_domain" type="array">
 				<element value="samen-slim-scouting"/>
+				<element value="samen-slim-scouting-migration"/>
 			</property>
 		</properties>
 	</rule>

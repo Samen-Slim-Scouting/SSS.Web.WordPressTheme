@@ -1,0 +1,29 @@
+=== Samen Slim Scouting – Overstap ===
+Contributors: samenslimscouting
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.0
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Zet de instellingen en inhoud van het thema scoutingnl 2020 over naar het thema Samen Slim Scouting.
+
+== Description ==
+
+Deze plugin hoort bij het thema Samen Slim Scouting en is alleen nodig voor sites die van het thema scoutingnl 2020 overstappen. Het thema installeert en activeert de plugin zelf als scoutingnl 2020 op de site staat.
+
+De wizard staat onder *Weergave → Overstappen*. Per stap zie je eerst een voorbeeld; daarna voer je de stap uit. Vóór elke wijziging bewaart de wizard de oude waarden in een eigen back-up, zodat je elke stap, of alles, kunt terugzetten. De back-up is ook als bestand te downloaden.
+
+Versie 1.0.0 bevat de stappen site-instellingen, menu's met achtergrond en Extra CSS, en paginatemplates. De andere stappen volgen.
+
+Na de overstap kan de plugin weg (*Plugins → Verwijderen*). Daarbij verwijdert hij zijn back-up en zijn eigen gegevens; de instellingen en inhoud van het thema blijven staan. Download de back-up eerst als je hem wilt bewaren.
+
+De plugin doet geen aanroepen naar andere servers.
+
+Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
+
+== Changelog ==
+
+= 1.0.0 =
+* Eerste versie: controle vooraf, back-up en herstel, stap 1 tot en met 3.

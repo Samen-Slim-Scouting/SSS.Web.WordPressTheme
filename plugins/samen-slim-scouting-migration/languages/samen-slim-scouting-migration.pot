@@ -1,0 +1,615 @@
+# Copyright (C) 2026 Samen Slim Scouting
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Samen Slim Scouting – Overstap 1.0.0\n"
+"Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T10:42:39+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: samen-slim-scouting-migration\n"
+
+#. Plugin Name of the plugin
+#: samen-slim-scouting-migration.php:3
+msgid "Samen Slim Scouting – Overstap"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: samen-slim-scouting-migration.php:4
+#: samen-slim-scouting-migration.php:10
+msgid "https://samenslimscouting.nl"
+msgstr ""
+
+#. Description of the plugin
+#: samen-slim-scouting-migration.php:5
+msgid "Zet de instellingen en inhoud van het thema scoutingnl 2020 over naar het thema Samen Slim Scouting, met een back-up en herstel. Na de overstap kan de plugin weer weg."
+msgstr ""
+
+#. Author of the plugin
+#: samen-slim-scouting-migration.php:9
+msgid "Samen Slim Scouting"
+msgstr ""
+
+#: includes/admin.php:41
+#: includes/view-page.php:25
+msgid "Overstappen van scoutingnl 2020"
+msgstr ""
+
+#: includes/admin.php:42
+msgid "Overstappen"
+msgstr ""
+
+#: includes/admin.php:65
+msgid "De plugin Samen Slim Scouting – Overstap werkt alleen als het thema Samen Slim Scouting actief is. Activeer dat thema, of deactiveer de plugin."
+msgstr ""
+
+#: includes/admin.php:77
+msgid "Deze site gebruikte het thema scoutingnl 2020. Zet de instellingen en inhoud over naar Samen Slim Scouting."
+msgstr ""
+
+#: includes/admin.php:79
+msgid "Overstappen starten"
+msgstr ""
+
+#: includes/admin.php:81
+msgid "Melding verbergen"
+msgstr ""
+
+#: includes/admin.php:92
+#: includes/admin.php:259
+msgid "Je hebt geen toestemming voor deze actie."
+msgstr ""
+
+#: includes/admin.php:120
+msgid "Bezig…"
+msgstr ""
+
+#: includes/admin.php:121
+msgid "Voorbeeld: er is nog niets gewijzigd."
+msgstr ""
+
+#: includes/admin.php:122
+msgid "Uitgevoerd."
+msgstr ""
+
+#: includes/admin.php:123
+#: includes/admin.php:376
+msgid "Om te zetten of omgezet"
+msgstr ""
+
+#: includes/admin.php:124
+#: includes/admin.php:378
+msgid "Overgeslagen"
+msgstr ""
+
+#: includes/admin.php:125
+#: includes/admin.php:389
+msgid "Let op"
+msgstr ""
+
+#: includes/admin.php:126
+msgid "Er is niets om te zetten."
+msgstr ""
+
+#: includes/admin.php:127
+msgid "Er ging iets mis:"
+msgstr ""
+
+#: includes/admin.php:128
+msgid "Deze stap uitvoeren? De wizard bewaart eerst de oude waarden in zijn back-up."
+msgstr ""
+
+#: includes/admin.php:129
+msgid "Deze stap terugzetten naar de toestand van vóór de stap?"
+msgstr ""
+
+#: includes/admin.php:130
+msgid "Alle stappen terugzetten naar de toestand van vóór de overstap?"
+msgstr ""
+
+#: includes/admin.php:131
+msgid "Deze pagina’s zijn na de overstap gewijzigd. Terugzetten overschrijft die wijzigingen. Vink aan welke toch terug moeten:"
+msgstr ""
+
+#: includes/admin.php:132
+msgid "Terugzetten"
+msgstr ""
+
+#: includes/admin.php:133
+msgid "Teruggezet:"
+msgstr ""
+
+#: includes/admin.php:134
+msgid "Niet teruggezet (later gewijzigd):"
+msgstr ""
+
+#: includes/admin.php:135
+msgid "De pagina wordt ververst…"
+msgstr ""
+
+#: includes/admin.php:147
+msgid "Je hebt geen toestemming voor deze actie, of de pagina is verlopen. Ververs de pagina."
+msgstr ""
+
+#: includes/admin.php:200
+#: includes/admin.php:215
+msgid "Onbekende stap."
+msgstr ""
+
+#: includes/admin.php:322
+msgid "De back-up is ingelezen. Je kunt nu stappen terugzetten."
+msgstr ""
+
+#: includes/admin.php:323
+msgid "De back-up is verwijderd. Terugzetten kan niet meer."
+msgstr ""
+
+#: includes/admin.php:324
+msgid "Het bestand kon niet worden geüpload."
+msgstr ""
+
+#: includes/admin.php:325
+#: includes/backup.php:378
+msgid "Dit is geen back-upbestand van deze plugin."
+msgstr ""
+
+#: includes/admin.php:326
+#: includes/backup.php:381
+msgid "Dit back-upbestand hoort bij een andere site."
+msgstr ""
+
+#: includes/admin.php:327
+#: includes/backup.php:388
+msgid "Het back-upbestand is beschadigd."
+msgstr ""
+
+#: includes/step-menus.php:22
+msgid "Overgenomen van scoutingnl 2020"
+msgstr ""
+
+#: includes/step-menus.php:58
+msgid "Het oude thema en zijn instellingen zijn niet gevonden; er is niets om over te nemen."
+msgstr ""
+
+#: includes/step-menus.php:66
+msgid "Hoofdnavigatie"
+msgstr ""
+
+#: includes/step-menus.php:67
+msgid "Footernavigatie"
+msgstr ""
+
+#. translators: %s: name of a menu location.
+#: includes/step-menus.php:76
+#, php-format
+msgid "%s: er staat al een menu, niet overschreven."
+msgstr ""
+
+#. translators: 1: name of a menu location, 2: name of a menu.
+#: includes/step-menus.php:82
+#, php-format
+msgid "%1$s: menu \"%2$s\""
+msgstr ""
+
+#. translators: %d: number of background settings.
+#: includes/step-menus.php:105
+#, php-format
+msgid "Aangepaste achtergrond: %d instelling"
+msgid_plural "Aangepaste achtergrond: %d instellingen"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of lines.
+#: includes/step-menus.php:117
+#, php-format
+msgid "Extra CSS: %d regel toegevoegd"
+msgid_plural "Extra CSS: %d regels toegevoegd"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: old class name, 2: new class name.
+#: includes/step-menus.php:120
+#, php-format
+msgid "Extra CSS gebruikt de oude klasse .%1$s; in dit thema heet die .%2$s. Pas de CSS zo nodig aan."
+msgstr ""
+
+#: includes/step-menus.php:123
+msgid "Extra CSS: al eerder overgenomen."
+msgstr ""
+
+#: includes/step-menus.php:134
+#: includes/step-menus.php:138
+#: includes/step-settings.php:234
+msgid "De back-up kon niet worden geschreven; er is niets gewijzigd."
+msgstr ""
+
+#: includes/step-settings.php:25
+msgid "Logo"
+msgstr ""
+
+#: includes/step-settings.php:26
+msgid "Achtergrond achter het logo"
+msgstr ""
+
+#: includes/step-settings.php:27
+msgid "Standaard bannerbeeld"
+msgstr ""
+
+#: includes/step-settings.php:28
+msgid "Kop social media"
+msgstr ""
+
+#: includes/step-settings.php:29
+msgid "Social media"
+msgstr ""
+
+#: includes/step-settings.php:30
+msgid "Copyright"
+msgstr ""
+
+#: includes/step-settings.php:31
+msgid "Menutype"
+msgstr ""
+
+#: includes/step-settings.php:32
+msgid "Zoekicoon"
+msgstr ""
+
+#: includes/step-settings.php:33
+msgid "Zoekpagina"
+msgstr ""
+
+#: includes/step-settings.php:34
+msgid "Notificatie"
+msgstr ""
+
+#: includes/step-settings.php:35
+msgid "Link van de notificatie"
+msgstr ""
+
+#: includes/step-settings.php:36
+msgid "Mailicoon"
+msgstr ""
+
+#: includes/step-settings.php:37
+msgid "Mailadres"
+msgstr ""
+
+#: includes/step-settings.php:38
+msgid "Belicoon"
+msgstr ""
+
+#: includes/step-settings.php:39
+msgid "Telefoonnummer"
+msgstr ""
+
+#: includes/step-settings.php:40
+msgid "Hoofdkleur"
+msgstr ""
+
+#: includes/step-settings.php:41
+msgid "Steunkleur"
+msgstr ""
+
+#. translators: %s: name of a setting, for example Logo.
+#: includes/step-settings.php:67
+#, php-format
+msgid "%s: de afbeelding bestaat niet meer in de mediabibliotheek; niet overgenomen."
+msgstr ""
+
+#. translators: %s: name of a setting, for example Zoekpagina.
+#: includes/step-settings.php:110
+#, php-format
+msgid "%s: de gekozen pagina bestaat niet of is niet gepubliceerd; niet overgenomen."
+msgstr ""
+
+#. translators: 1: old icon classes, 2: new icon classes.
+#: includes/step-settings.php:127
+#, php-format
+msgid "Social media-icoon \"%1$s\" is nu \"%2$s\" (Font Awesome 5)."
+msgstr ""
+
+#: includes/step-settings.php:137
+msgid "Menutype: het oude thema had geen geldig menutype (standaard \"normaal\"); dat toonde het menu aan de zijkant, dus dat wordt het."
+msgstr ""
+
+#. translators: 1: name of a setting, 2: stored value.
+#: includes/step-settings.php:154
+#, php-format
+msgid "%1$s: onbekende waarde \"%2$s\"; de standaard van het thema blijft."
+msgstr ""
+
+#: includes/step-settings.php:159
+msgid "Pagina niet gevonden: niet overgenomen. Deze instelling werkte in het oude thema niet; de 404-pagina toont de standaardtekst. Kies zo nodig een pagina onder Site-instellingen → Diversen."
+msgstr ""
+
+#: includes/step-settings.php:176
+msgid "aan"
+msgstr ""
+
+#: includes/step-settings.php:176
+msgid "uit"
+msgstr ""
+
+#. translators: %d: number of rows.
+#: includes/step-settings.php:180
+#, php-format
+msgid "%d regel"
+msgid_plural "%d regels"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: name of a setting.
+#: includes/step-settings.php:218
+#, php-format
+msgid "%s: al ingesteld in het nieuwe thema, niet overschreven."
+msgstr ""
+
+#. translators: 1: name of a setting, 2: old value in the new theme, 3: new value.
+#: includes/step-settings.php:224
+#, php-format
+msgid "%1$s: %2$s → %3$s"
+msgstr ""
+
+#: includes/step-templates.php:65
+msgid "Homepagina"
+msgstr ""
+
+#: includes/step-templates.php:66
+msgid "Pagina met sidebar"
+msgstr ""
+
+#: includes/step-templates.php:67
+msgid "Pagina met zoekformulier"
+msgstr ""
+
+#: includes/step-templates.php:76
+msgid "De back-up kon niet worden geschreven; deze stap is gestopt."
+msgstr ""
+
+#. translators: 1: page title, 2: name of a page template.
+#: includes/step-templates.php:84
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/steps.php:25
+msgid "Site-instellingen"
+msgstr ""
+
+#: includes/steps.php:26
+msgid "Logo, banner, social media, copyright, menu, notificatie, iconen en themakleuren uit \"Site Settings\" van het oude thema."
+msgstr ""
+
+#: includes/steps.php:31
+msgid "Menu’s, achtergrond en Extra CSS"
+msgstr ""
+
+#: includes/steps.php:32
+msgid "De menu’s op hun plek (hoofdmenu en footermenu), de aangepaste achtergrond en de Extra CSS van het oude thema."
+msgstr ""
+
+#: includes/steps.php:37
+msgid "Paginatemplates"
+msgstr ""
+
+#: includes/steps.php:38
+msgid "Pagina’s met de templates Homepagina, Pagina met sidebar en Pagina met zoekformulier krijgen dezelfde template van het nieuwe thema."
+msgstr ""
+
+#: includes/steps.php:43
+msgid "Banner en slider per pagina"
+msgstr ""
+
+#: includes/steps.php:44
+#: includes/steps.php:50
+#: includes/steps.php:56
+#: includes/steps.php:62
+#: includes/steps.php:68
+#: includes/steps.php:74
+msgid "Volgt in een volgende versie van de plugin."
+msgstr ""
+
+#: includes/steps.php:49
+msgid "Kalenderitems"
+msgstr ""
+
+#: includes/steps.php:55
+msgid "Blokken in de inhoud"
+msgstr ""
+
+#: includes/steps.php:61
+msgid "Widgets"
+msgstr ""
+
+#: includes/steps.php:67
+msgid "Overige onderdelen"
+msgstr ""
+
+#: includes/steps.php:73
+msgid "Plugins opruimen"
+msgstr ""
+
+#: includes/steps.php:185
+msgid "Deze stap bestaat niet of volgt in een volgende versie."
+msgstr ""
+
+#: includes/steps.php:188
+msgid "Activeer eerst het thema Samen Slim Scouting."
+msgstr ""
+
+#: includes/steps.php:249
+msgid "niet actief"
+msgstr ""
+
+#: includes/view-page.php:21
+msgid "ja"
+msgstr ""
+
+#: includes/view-page.php:21
+msgid "nee"
+msgstr ""
+
+#: includes/view-page.php:26
+msgid "Deze wizard zet de instellingen en inhoud van het thema scoutingnl 2020 over naar Samen Slim Scouting. Bekijk per stap eerst het voorbeeld; daarna voer je de stap uit. Vóór elke wijziging bewaart de wizard de oude waarden, zodat je elke stap kunt terugzetten."
+msgstr ""
+
+#: includes/view-page.php:33
+msgid "Activeer eerst het thema Samen Slim Scouting. Zolang een ander thema actief is, voert de wizard geen stappen uit."
+msgstr ""
+
+#: includes/view-page.php:36
+msgid "Dit is een multisite: de wizard zet alleen deze site om."
+msgstr ""
+
+#: includes/view-page.php:40
+msgid "Stap 0: wat er op deze site staat"
+msgstr ""
+
+#: includes/view-page.php:43
+msgid "Oude thema"
+msgstr ""
+
+#: includes/view-page.php:43
+msgid "niet meer geïnstalleerd"
+msgstr ""
+
+#: includes/view-page.php:43
+msgid "niet gevonden"
+msgstr ""
+
+#: includes/view-page.php:44
+msgid "Samen Slim Scouting actief"
+msgstr ""
+
+#: includes/view-page.php:45
+msgid "Instellingen van \"Site Settings\" (ACF-opties)"
+msgstr ""
+
+#: includes/view-page.php:46
+msgid "Menulocaties met een menu"
+msgstr ""
+
+#: includes/view-page.php:47
+msgid "Extra CSS in het oude thema"
+msgstr ""
+
+#: includes/view-page.php:48
+msgid "Pagina’s met een template van het oude thema"
+msgstr ""
+
+#: includes/view-page.php:49
+msgid "Pagina’s en berichten met een banner"
+msgstr ""
+
+#: includes/view-page.php:50
+msgid "Pagina’s met een slider"
+msgstr ""
+
+#: includes/view-page.php:51
+msgid "Kalenderitems van het oude thema"
+msgstr ""
+
+#: includes/view-page.php:52
+msgid "Pagina’s, berichten en herbruikbare blokken met oude blokken"
+msgstr ""
+
+#: includes/view-page.php:53
+msgid "Widgets van het oude thema of de kalenderwidget"
+msgstr ""
+
+#: includes/view-page.php:54
+msgid "Plugins van het oude thema"
+msgstr ""
+
+#: includes/view-page.php:58
+msgid "Ik heb ook een eigen, volledige back-up van de site gemaakt (aangeraden, bijvoorbeeld via de hostingpartij). De back-up van de wizard bevat alleen wat de wizard wijzigt."
+msgstr ""
+
+#: includes/view-page.php:63
+msgid "Back-up van de wizard"
+msgstr ""
+
+#. translators: 1: number of stored values, 2: size, for example 12 KB.
+#: includes/view-page.php:70
+#, php-format
+msgid "De back-up bevat %1$d bewaarde waarde (%2$s)."
+msgid_plural "De back-up bevat %1$d bewaarde waarden (%2$s)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/view-page.php:76
+msgid "De back-up is leeg. Hij vult zich vanzelf zodra je een stap uitvoert."
+msgstr ""
+
+#: includes/view-page.php:83
+msgid "Back-up downloaden"
+msgstr ""
+
+#: includes/view-page.php:87
+msgid "Back-up terugzetten uit bestand"
+msgstr ""
+
+#: includes/view-page.php:89
+msgid "De huidige back-up van de wizard wordt vervangen door het bestand. Doorgaan?"
+msgstr ""
+
+#: includes/view-page.php:94
+msgid "Alles terugzetten"
+msgstr ""
+
+#: includes/view-page.php:96
+msgid "Back-up verwijderen"
+msgstr ""
+
+#: includes/view-page.php:96
+msgid "Na verwijderen kan de wizard niets meer terugzetten. Download de back-up eerst als je hem wilt bewaren. Doorgaan?"
+msgstr ""
+
+#: includes/view-page.php:103
+msgid "Alles is teruggezet. Wil je terug naar het oude thema, activeer het dan; ACF Pro en Timber moeten daarvoor actief zijn."
+msgstr ""
+
+#: includes/view-page.php:104
+msgid "Naar Thema’s"
+msgstr ""
+
+#. translators: 1: step number, 2: step title.
+#: includes/view-page.php:119
+#, php-format
+msgid "Stap %1$d: %2$s"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/view-page.php:127
+#, php-format
+msgid "uitgevoerd op %s"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/view-page.php:129
+#, php-format
+msgid "teruggezet op %s"
+msgstr ""
+
+#: includes/view-page.php:138
+msgid "Ook overschrijven wat in het nieuwe thema al is ingesteld"
+msgstr ""
+
+#: includes/view-page.php:141
+msgid "Voorbeeld"
+msgstr ""
+
+#: includes/view-page.php:142
+msgid "Uitvoeren"
+msgstr ""
+
+#: includes/view-page.php:144
+msgid "Deze stap terugzetten"
+msgstr ""

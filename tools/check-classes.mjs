@@ -45,6 +45,8 @@ const markupOnly = new Set( [
 	// Widget forms in the admin: WordPress admin classes and the gallery form hooks.
 	'widefat', 'description', 'button', 'button-link', 'button-link-delete',
 	'sss-gallery-field', 'sss-gallery-ids', 'sss-gallery-preview', 'sss-gallery-choose', 'sss-gallery-clear',
+	// Admin notice and page of the migration plugin installer.
+	'wrap', 'notice', 'notice-info', 'button-primary',
 ] );
 
 // Classes and IDs set by PHP or JS at run time, so not visible as a static
