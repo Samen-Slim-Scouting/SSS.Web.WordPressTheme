@@ -54,7 +54,7 @@ De wizard zoekt naar:
 
 Je ziet een overzicht met aantallen, bijvoorbeeld "34 pagina's met een banner, 12 kalenderitems, 9 blokken in 6 pagina's, 2 widgets", en per stap of er iets te doen is.
 
-Een verplicht vinkje: "Ik heb een back-up van de database en de bestanden gemaakt." Zonder dat vinkje zijn de knoppen *Uitvoeren* uit.
+De wizard maakt zelf een back-up van alles wat hij gaat wijzigen (zie sectie 4). Daarnaast raadt hij een volledige back-up van de site aan, met een vinkje "Ik heb ook een eigen back-up van de site gemaakt". Dat vinkje is aangeraden, niet verplicht.
 
 De wizard waarschuwt bij multisite: alleen de huidige site wordt omgezet, en netwerkbreed geactiveerde plugins blijven buiten stap 9. Hij waarschuwt ook als het nieuwe thema niet actief is.
 
@@ -131,7 +131,7 @@ Een knop (`tekst`, link-`url`, `kleur` `blauw`/`groen`/`zwart`) wordt `{ text, u
 - De stap leest de blokdata met `parse_blocks()`, en de velden op veldsleutel uit de bekende ACF-groepen (die zijn vast). Ontbreekt de sleutel, dan op veldnaam.
 - Het nieuwe blok wordt geschreven met `serialize_block()`.
 - HTML uit een wysiwyg-veld wordt met `DOMDocument` gesplitst in `core/paragraph`, `core/list` met `core/list-item` en (alleen bij twee kolommen) `core/heading`. Andere elementen, zoals een tabel of een losse afbeelding, worden een alinea met dezelfde HTML. Het verslag meldt dat voor controle in de editor.
-- Opslaan gaat met `wp_update_post()`. Pagina's en berichten krijgen daardoor een revisie, zodat je in de editor kunt terugzetten. Kalenderitems en herbruikbare blokken hebben geen revisies; daar is de back-up de enige weg terug.
+- Vóór het opslaan gaat de oude inhoud in de back-up van de wizard (sectie 4). Opslaan gaat met `wp_update_post()`, zodat pagina's en berichten ook een gewone revisie krijgen. Kalenderitems en herbruikbare blokken hebben geen revisies; daar is de back-up van de wizard de weg terug.
 
 Een blok dat niet om te zetten is (onbekende data of een kapotte JSON) blijft ongewijzigd staan en komt in het verslag met een link naar de pagina.
 
@@ -172,11 +172,12 @@ Dit is de laatste stap. Hij is pas beschikbaar als stap 1 tot en met 7 klaar zij
 - De gebruiker moet `activate_plugins` en `delete_plugins` hebben.
 
 **Uitvoeren:**
-1. Eerst `deactivate_plugins()`.
-2. Daarna `delete_plugins()` via het bestandssysteem van WordPress.
-3. Vraagt de server FTP-gegevens om bestanden te verwijderen, dan wordt de plugin alleen gedeactiveerd. De wizard verwijst dan naar *Plugins* om hem daar te verwijderen.
+Het verwijderen gaat in twee stappen, zodat de herstelfunctie zo lang mogelijk werkt:
 
-De gegevens van de plugins in de database blijven staan.
+1. **Deactiveren** met `deactivate_plugins()`. Dit is terug te draaien: bij herstel worden de plugins weer geactiveerd.
+2. **Definitief verwijderen** met `delete_plugins()`, via het bestandssysteem van WordPress. Daarvoor is een aparte bevestiging nodig: "Na verwijderen kan de wizard deze plugins niet terugzetten; je moet ze dan zelf opnieuw installeren (ACF Pro met je eigen licentie)." De wizard raadt aan dit pas te doen als je de site een tijdje hebt gecontroleerd. Vraagt de server FTP-gegevens om bestanden te verwijderen, dan blijft het bij deactiveren. De wizard verwijst dan naar *Plugins* om ze daar te verwijderen.
+
+De wizard bewaart geen kopie van de pluginbestanden. Een zip van ACF Pro op de server zou buiten het beheer bereikbaar kunnen zijn, en de licentie staat verspreiden niet toe. De gegevens van de plugins in de database blijven staan.
 
 ### Afronden
 
@@ -186,6 +187,45 @@ Het verslag toont per stap het aantal omgezette items, de overgeslagen items met
 
 - **Bevoegdheid:** `manage_options` voor de wizard; stap 9 ook `activate_plugins` en `delete_plugins`. Elke AJAX-aanroep heeft een nonce.
 - **Herhaalbaar:** elke stap kan opnieuw. Wat al is omgezet, wordt overgeslagen.
+- **Back-up en herstel:** zie hieronder.
+
+### Back-up door de wizard
+
+**Wat:** vóór elke wijziging bewaart de wizard de oude waarde van precies wat hij gaat veranderen. Dat zijn:
+
+- de opties `sss_settings`, `sidebars_widgets` en `widget_*`;
+- de theme mods van Samen Slim Scouting (menulocaties, achtergrond);
+- de Extra CSS van het nieuwe thema;
+- per bericht `post_content`, `post_type` en de postmeta `_wp_page_template`, `sss_banner`, `sss_slider` en `sss_event_date`;
+- de formulieren van Gravity Forms;
+- de lijst van actieve plugins.
+
+Bestond iets nog niet, dan noteert de back-up dat ook, zodat herstel het weer verwijdert.
+
+**Waar:** in een eigen databasetabel `{prefix}sss_migration_backup`. Die wordt aangemaakt bij de eerste uitvoering, met de kolommen run, stap, soort, object-ID, sleutel, oude waarde (JSON) en tijdstip. Alle queries gaan via `$wpdb->prepare`. De back-up staat niet als bestand op de server, omdat een bestand in `uploads` voor iedereen bereikbaar kan zijn. Daarin staat ook inhoud van concepten en privépagina's.
+
+**Downloaden:** de knop *Back-up downloaden* geeft hetzelfde als een JSON-bestand. Dat bestand wordt direct naar de browser gestuurd, met een nonce en alleen voor beheerders, en niet op de server opgeslagen. Met *Back-up terugzetten uit bestand* lees je het weer in, bijvoorbeeld als de tabel weg is. Het bestand wordt dan eerst gecontroleerd: het formaat, de site-URL en de versie van de wizard moeten kloppen, anders weigert de wizard.
+
+**Herstellen:**
+
+- **Per stap:** *Deze stap terugzetten*.
+- **Alles:** *Alles terugzetten*, in omgekeerde volgorde (stap 9 tot en met 1).
+
+Herstel schrijft de bewaarde waarden exact terug:
+
+- inhoud en posttype met `$wpdb->update`, gevolgd door `clean_post_cache()`, zodat filters de inhoud niet wijzigen;
+- opties en meta met de gewone WordPress-functies;
+- daarna worden de permalinks opnieuw opgebouwd.
+
+Plugins die de wizard heeft gedeactiveerd, worden weer geactiveerd. Definitief verwijderde plugins kan herstel niet terugzetten; het verslag noemt ze.
+
+**Na de overstap gewijzigd:** is een bericht na de overstap bewerkt (`post_modified` is later dan de back-up), dan toont herstel eerst een lijst: "Deze pagina's zijn na de overstap gewijzigd. Terugzetten overschrijft die wijzigingen." Per pagina kies je overslaan of overschrijven; standaard is overslaan. Nieuwe pagina's die na de overstap zijn gemaakt, blijven altijd staan.
+
+**Na herstel:** de wizard toont een link *Activeer scoutingnl 2020*, als dat thema nog is geïnstalleerd en ACF Pro en Timber nog actief zijn. Zo ben je terug bij de situatie van vóór de overstap.
+
+**Bewaren en opruimen:** de back-up blijft staan tot je op *Back-up verwijderen* klikt. Bij *Afronden* stelt de wizard dat voor, met een waarschuwing dat herstel daarna niet meer kan. Een thema heeft geen deïnstallatie-hook. Verwijder je het thema zonder op die knop te klikken, dan blijft de tabel bestaan. De README legt uit hoe je hem dan verwijdert.
+
+**Grenzen:** dit is geen volledige back-up van de site. Wijzigingen door andere plugins, bestanden, media en de database buiten wat de wizard aanraakt, vallen erbuiten. Daarom blijft een eigen volledige back-up aangeraden (zie V8).
 - **Standaardwaarden en terugval:** onbekende of kapotte waarden vallen terug op de standaard van het thema (`green-main`, `blue-support`, `menu-top`) en komen in het verslag. Er is nooit een fatale fout.
 - **Laden:** de code van de wizard (`inc/migration/`) wordt alleen in het beheer geladen, en alleen als er oude gegevens zijn of de overstap bezig is. De voorkant van de site laadt er niets van.
 - **Teksten:** in het Nederlands en vertaalbaar; de code in het Engels.
@@ -194,14 +234,16 @@ Het verslag toont per stap het aantal omgezette items, de overgeslagen items met
 ## 5. Wat niet in deze fase zit
 
 - **Oude gegevens wissen** (`options_*`, `banner_*`, `slider_*`, `datum`, widgetopties van ACF). Die blijven staan. Daardoor kun je terug naar het oude thema, al werken omgezette blokken en kalenderitems daar dan niet meer. Een opruimstap kan later, als je dat wilt.
-- **Automatisch terugdraaien.** De terugweg is de back-up, plus de revisies voor pagina's en berichten.
+- **Een volledige databasedump** door de wizard (zie V8).
 - Een WP-CLI-commando, multisite in één keer, en het omzetten van plugins of instellingen van Yoast, Contact Form 7 of MetaSlider.
 
 ## 6. Risico's en wat niet te verifiëren is
 
 - **Echte opslag van ACF.** De sleutels hierboven (`banner_banner_tonen`, `slider_slides_0_kop`, `widget_acf_posts_widget-2_subtitel`, de velden van een gekloonde knop) volgen uit de veldgroepen en de manier waarop ACF gewoonlijk opslaat. Ze zijn niet gecontroleerd op een echte database. Daarom leest de omzetting waar mogelijk op veldsleutel. Bevestiging is nodig op een echte site met het oude thema (zie V2).
 - **HTML uit wysiwyg-velden** kan afwijken van wat de nieuwe blokken toelaten. Zie stap 6: dat komt in het verslag, en de inhoud gaat niet verloren.
-- **Verwijderen van plugins** hangt af van de bestandsrechten op de server.
+- **Verwijderen van plugins** hangt af van de bestandsrechten op de server, en is niet terug te draaien door de wizard.
+- **Grootte van de back-up:** de inhoud van elke omgezette pagina staat er één keer in. Bij duizenden pagina's wordt de tabel tientallen MB. Bij een grote back-up toont de wizard de omvang.
+- **Herstel na latere wijzigingen:** de controle op `post_modified` vangt bewerkingen in de editor. Een plugin die meta wijzigt zonder `post_modified` bij te werken, valt daarbuiten.
 - **Een groot aantal pagina's:** de pakketjes beperken de looptijd per aanroep, maar de totale duur is niet getest.
 
 ## 7. Bouwen in deelfasen
@@ -210,7 +252,7 @@ Elke deelfase levert een zip, een testplan en een testronde op.
 
 | Fase | Inhoud |
 |---|---|
-| 6.1 | Wizard-skelet, melding, menu-item, stap 0, stap 1 tot en met 3, verslag |
+| 6.1 | Wizard-skelet, melding, menu-item, stap 0, **back-up en herstel** (tabel, download, terugzetten per stap en alles), stap 1 tot en met 3, verslag |
 | 6.2 | Stap 4 en 5 (banner, slider, kalenderitems) |
 | 6.3 | Stap 6 (blokken) |
 | 6.4 | Stap 7 en 8 (widgets, Gravity Forms, oude klassen) |
@@ -247,3 +289,11 @@ Elke deelfase levert een zip, een testplan en een testronde op.
   - **A:** alleen melden.
   - **B:** na een voorbeeld en een bevestiging de bekende klassen uit `docs/class-mapping.md` vervangen.
   - **Voorstel:** A in fase 6; B later als blijkt dat het vaak voorkomt.
+- **V8: Soort back-up.**
+  - **A:** de wizard bewaart alleen wat hij zelf wijzigt (sectie 4) en kan dat precies terugzetten. Wat je na de overstap toevoegt, blijft staan.
+  - **B:** daarnaast een volledige SQL-export van de database als download. Dat kost veel geheugen en tijd op grote sites, en terugzetten moet dan met een databasetool zoals phpMyAdmin, omdat terugzetten via PHP zelf te riskant is.
+  - **Voorstel:** A, met de aanraad om zelf ook een volledige back-up te maken (via de hostingpartij of een back-up-plugin).
+- **V9: Plugins verwijderen.**
+  - **A:** in twee stappen: eerst deactiveren (terug te draaien) en later, na een aparte bevestiging, definitief verwijderen.
+  - **B:** in één keer verwijderen.
+  - **Voorstel:** A.
