@@ -56,6 +56,15 @@ for ( const file of code ) {
 	}
 }
 
+// The migration plugin owns the prefix sss_migration_; the theme may not
+// declare functions or constants with it, as both load at the same time.
+for ( const file of files.filter( ( f ) => f.endsWith( '.php' ) ) ) {
+	const text = readFileSync( file, 'utf8' );
+	if ( /\bfunction\s+sss_migration_|\bconst\s+SSS_MIGRATION_|define\(\s*'SSS_MIGRATION_/i.test( text ) ) {
+		errors.push( `Name with the plugin prefix sss_migration_ declared in ${ rel( file ) }` );
+	}
+}
+
 // Includes.
 for ( const file of files.filter( ( f ) => f.endsWith( '.php' ) ) ) {
 	const text = readFileSync( file, 'utf8' );

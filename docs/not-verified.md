@@ -153,7 +153,7 @@ Gelezen en statisch gecontroleerd (php -l, PHPCS, ESLint, Stylelint, pakketcontr
 
 - **Opslag van het oude thema:** de namen van de ACF-opties (`options_*`), de vorm van het social-media-icoon (bijvoorbeeld `fa fa-facebook`) en een logo als bijlage-ID zijn afgeleid uit de velddefinities van het oude thema, niet uit een echte database. Een logo of link die als URL of array is opgeslagen, wordt als "bestaat niet" gemeld en niet overgenomen.
 - **Automatisch installeren:** `Plugin_Upgrader` met een kopie van de gebundelde zip, de controle op het oude thema via de themanaam, het eenmalig uitvoeren na `after_switch_theme`. Een thema-update zonder wisselen van thema start de controle niet.
-- **Installeren met FTP-gegevens** (`Plugin_Installer_Skin` op de verborgen pagina) en de handmatige melding bij multisite of `DISALLOW_FILE_MODS`: niet te testen op de testsite, die direct kan schrijven.
+- **Installeren met FTP-gegevens** (`Plugin_Installer_Skin` op de verborgen pagina `admin.php?page=sss-install-migration`, sinds 2.0.30 onder `options.php` geregistreerd) en de handmatige melding bij multisite of `DISALLOW_FILE_MODS`: niet te testen op de testsite, die direct kan schrijven.
 - **Menulocaties:** WordPress zet bij het wisselen van thema zelf al menulocaties om als de namen lijken; hoe dat samenvalt met stap 2 is niet gezien.
 - **Back-uptabel:** `dbDelta`, `INSERT IGNORE` en `TRUNCATE` op de MySQL- of MariaDB-versie van een host; het opruimen door `uninstall.php`.
 - **Grote sites:** stap 3 behandelt hoogstens 2000 pagina's per keer; groter is niet geprobeerd.

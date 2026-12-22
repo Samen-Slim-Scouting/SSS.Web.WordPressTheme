@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.30 (22-12-2026)
+
+### Fase 6.1.1: herstel installatie van de overstap-plugin
+
+- Op *Weergave → Overstappen* stond onder de wizard "De link die je volgde is verlopen." en ontbrak de voettekst van het beheer. Oorzaak: het thema en de plugin gebruikten dezelfde naam voor een constante, waardoor de verborgen installatiepagina van het thema ook op de wizardpagina draaide. De namen in het thema hebben nu een eigen voorvoegsel; de pakketcontrole bewaakt dat.
+- De verborgen pagina voor installeren met FTP-gegevens was niet te openen (404). Hersteld.
+- *Melding verbergen* bij de installatiemelding van het thema werkte niet. Hersteld.
+
 ## 2.0.29 (22-12-2026)
 
 ### Fase 6.1: overstap-plugin, eerste deel

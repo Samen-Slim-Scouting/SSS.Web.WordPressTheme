@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Samen Slim Scouting 2.0.29\n"
+"Project-Id-Version: Samen Slim Scouting 2.0.30\n"
 "Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T10:42:38+00:00\n"
+"POT-Creation-Date: 2026-12-22T10:53:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: samen-slim-scouting\n"
@@ -298,37 +298,37 @@ msgstr ""
 msgid "OpenStreetMap-bijdragers"
 msgstr ""
 
-#: inc/migration-installer.php:158
-#: inc/migration-installer.php:176
+#: inc/migration-installer.php:162
+#: inc/migration-installer.php:180
 msgid "Overstap-plugin installeren"
 msgstr ""
 
-#: inc/migration-installer.php:172
-#: inc/migration-installer.php:253
+#: inc/migration-installer.php:176
+#: inc/migration-installer.php:257
 msgid "Je hebt geen rechten om plugins te installeren."
 msgstr ""
 
-#: inc/migration-installer.php:197
+#: inc/migration-installer.php:201
 msgid "Naar Overstappen"
 msgstr ""
 
-#: inc/migration-installer.php:216
+#: inc/migration-installer.php:220
 msgid "Het oude thema scoutingnl 2020 staat op deze site. Met de plugin Samen Slim Scouting – Overstap zet je de gegevens en instellingen om naar dit thema."
 msgstr ""
 
-#: inc/migration-installer.php:221
+#: inc/migration-installer.php:225
 msgid "Plugin installeren"
 msgstr ""
 
-#: inc/migration-installer.php:224
+#: inc/migration-installer.php:228
 msgid "Installeer de plugin met de hand: Plugins → Nieuwe plugin → Plugin uploaden, met het bestand samen-slim-scouting-migration.zip."
 msgstr ""
 
-#: inc/migration-installer.php:229
+#: inc/migration-installer.php:233
 msgid "Zip downloaden"
 msgstr ""
 
-#: inc/migration-installer.php:243
+#: inc/migration-installer.php:247
 msgid "Melding verbergen"
 msgstr ""
 
