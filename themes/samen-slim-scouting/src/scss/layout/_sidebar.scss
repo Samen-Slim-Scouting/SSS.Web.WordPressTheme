@@ -19,7 +19,8 @@
 			display: none;
 		}
 
-		ul {
+		// The month calendar widget keeps its own list and link styles.
+		ul:not(.day-labels, .dates) {
 			list-style: none;
 			margin: 0;
 			padding: 0;

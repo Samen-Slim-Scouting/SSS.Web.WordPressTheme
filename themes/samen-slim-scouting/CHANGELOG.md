@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.28 (22-12-2026)
+
+### Fase 5.4.1: herstel maandkalender in de sidebar
+
+- In de sidebar krijgen de dagen van de maandkalender weer de kleuren van de kalender: een dag met een activiteit in de hoofdkleur, een voorbije dag grijs. Ze waren blauw. Ook de binnenruimte van het rooster is terug.
+
 ## 2.0.27 (22-12-2026)
 
 ### Fase 5.4: maandkalender
