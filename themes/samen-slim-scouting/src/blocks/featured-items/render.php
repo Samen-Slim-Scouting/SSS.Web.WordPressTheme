@@ -1,6 +1,6 @@
 <?php
 /**
- * Featured items block. Markup: docs/expected-markup/19-block-featured-items.html.
+ * Featured items block. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

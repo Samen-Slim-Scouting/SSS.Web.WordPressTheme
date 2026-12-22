@@ -2,7 +2,7 @@
 /**
  * Breadcrumbs. The original theme showed the breadcrumbs of Yoast SEO;
  * this function gives the same visible output without a plugin.
- * Markup: docs/expected-markup/08-breadcrumbs.html.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

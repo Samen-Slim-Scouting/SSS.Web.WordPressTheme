@@ -2,7 +2,7 @@
 /**
  * Search form of the page template "Pagina met zoekformulier".
  *
- * Markup: docs/expected-markup/11-page-search.html.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

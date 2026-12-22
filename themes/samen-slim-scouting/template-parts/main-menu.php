@@ -2,7 +2,7 @@
 /**
  * Main menu: notification item, menu items and the extra icons.
  *
- * Markup: docs/expected-markup/04-menu-all-levels.html.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

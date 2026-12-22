@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (22-12-2026)
+
+Eerste publieke release, op GitHub: https://github.com/Samen-Slim-Scouting/SSS.Web.WordPressTheme.
+
+- **Updates via GitHub staan aan.** Het thema zoekt nu in de repository `Samen-Slim-Scouting/SSS.Web.WordPressTheme` naar nieuwe versies; ze verschijnen onder *Dashboard → Updates*. Sites met een eerdere versie (2.0.x) vinden geen update en installeren 2.1.0 eenmaal met de hand. Uitzetten kan onder *Site-instellingen → Diversen* of met `SSS_DISABLE_GITHUB_UPDATES` in `wp-config.php`.
+- Releases worden automatisch gemaakt door een GitHub-workflow bij een nieuwe versie op de hoofdtak, met beide zips als bijlage.
+- De documentatie is herschreven: een uitgebreide handleiding (`docs/handleiding.md`) en een verslag van hoe het thema tot stand kwam (`docs/ontstaan.md`). De werkdocumenten van de ontwikkeling (testplannen, testrapporten, voorstellen) staan nu alleen nog in de git-geschiedenis.
+- Geen wijzigingen in het uiterlijk of de werking van de site. De overstap-plugin blijft 1.4.2.
+
 ## 2.0.37 (22-12-2026)
 
 ### Fase 6.5.2: overstap-plugin 1.4.2, oude kalenderwidget opruimen

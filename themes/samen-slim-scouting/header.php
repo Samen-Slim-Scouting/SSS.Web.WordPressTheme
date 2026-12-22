@@ -2,7 +2,7 @@
 /**
  * Start of every page: head, header with logo and menu, opening of #main.
  *
- * Markup: docs/expected-markup/01, 02 and 03.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

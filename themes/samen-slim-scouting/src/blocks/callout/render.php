@@ -1,6 +1,6 @@
 <?php
 /**
- * Callout block. Markup: docs/expected-markup/21-block-callout.html.
+ * Callout block. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

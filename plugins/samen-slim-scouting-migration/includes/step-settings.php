@@ -1,9 +1,9 @@
 <?php
 /**
  * Step 1: the "Site Settings" of the old theme (ACF options options_*) to
- * the option sss_settings of the new theme. Mapping: docs/voorstel-fase-6.md,
- * step 1, with the decisions V5 (menu type "normaal" becomes menu-side) and
- * V6 (the page for "not found" is not taken over).
+ * the option sss_settings of the new theme. The menu type "normaal" becomes
+ * menu-side, and the page for "not found" is not taken over (it did not work
+ * in the old theme).
  *
  * @package   Samen_Slim_Scouting_Migration
  * @author    Samen Slim Scouting

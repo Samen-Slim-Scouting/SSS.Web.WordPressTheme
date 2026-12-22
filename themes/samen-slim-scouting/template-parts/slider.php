@@ -1,6 +1,6 @@
 <?php
 /**
- * Slider or video on the front page. Markup: docs/expected-markup/05 and 06.
+ * Slider or video on the front page. Markup: as in the original theme.
  * The pause button is new (see docs/markup-parity.md, A26).
  *
  * @package   Samen_Slim_Scouting

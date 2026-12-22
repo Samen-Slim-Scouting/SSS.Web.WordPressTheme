@@ -2,7 +2,7 @@
 /**
  * One search result.
  *
- * Markup: docs/expected-markup/15-search.html. The thumbnail size is shown at 100 by 100 pixels, like the original theme.
+ * Markup: as in the original theme. The thumbnail size is shown at 100 by 100 pixels, like the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

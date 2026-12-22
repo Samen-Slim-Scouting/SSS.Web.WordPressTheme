@@ -1,5 +1,5 @@
 /**
- * Class check for a theme (brief 7.1, point 5).
+ * Class check for a theme.
  *
  * a. Collects the classes and IDs in the PHP templates and front-end JS and
  *    reports the ones without a CSS rule in the built theme.css, unless they

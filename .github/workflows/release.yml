@@ -1,0 +1,89 @@
+# Builds, checks and releases the theme on every push to main.
+#
+# A release is made only for a new version: when the version in
+# themes/samen-slim-scouting/style.css has no tag v<version> yet. The
+# release gets the tag, the changelog section of that version as text, and
+# two assets: samen-slim-scouting.zip (used by the updater of the theme) and
+# samen-slim-scouting-migration.zip (the migration plugin, for manual
+# updates). A push without a new version only builds and checks.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: Install
+        run: |
+          npm ci
+          composer install --no-interaction --no-progress
+
+      - name: Versions and release notes
+        id: info
+        run: node tools/release-info.mjs --notes=dist/release-notes.md
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build zips
+        run: |
+          npm run zip --workspace plugins/samen-slim-scouting-migration
+          npm run zip:release --workspace themes/samen-slim-scouting
+
+      - name: Package and class checks
+        run: npm run check
+
+      - name: PHP coding standards
+        run: vendor/bin/phpcs -q
+
+      - name: Is this version new?
+        id: tag
+        run: |
+          if git rev-parse -q --verify "refs/tags/v${{ steps.info.outputs.version }}" > /dev/null; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "Version ${{ steps.info.outputs.version }} is already released; no new release."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Release
+        if: steps.tag.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.info.outputs.version }}
+        run: |
+          gh release create "v$VERSION" \
+            dist/samen-slim-scouting.zip \
+            dist/samen-slim-scouting-migration.zip \
+            --title "$VERSION" \
+            --notes-file dist/release-notes.md \
+            --target "$GITHUB_SHA" \
+            --latest

@@ -1,6 +1,6 @@
 <?php
 /**
- * Map block. Markup: docs/expected-markup/23-block-map.html; the map itself
+ * Map block. Markup: as in the original theme; the map itself
  * is made by assets/build/js/map.js (Leaflet).
  *
  * @package   Samen_Slim_Scouting

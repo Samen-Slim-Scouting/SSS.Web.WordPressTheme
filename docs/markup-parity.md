@@ -1,6 +1,8 @@
 # Markup-pariteit
 
-Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expected-markup/`. "Gelijk" betekent: dezelfde elementen, volgorde en attributen, met de klassen uit `class-mapping.md`. Een bewuste afwijking staat erbij met de reden. Vergeleken door de templates te lezen, niet door ze uit te voeren (zie `not-verified.md`).
+Per onderdeel: de uitvoer van dit thema naast de markup van het oude thema scoutingnl 2020. "Gelijk" betekent: dezelfde elementen, volgorde en attributen, met de klassen uit `class-mapping.md`. Een bewuste afwijking staat erbij met de reden.
+
+De kolom "Verwacht" noemt het referentiebestand met de verwachte markup. Die bestanden (`docs/expected-markup/`), de opdracht (`docs/opdracht.md`, aangehaald als "opdracht 5.4"), de inventaris (`docs/inventory.md`) en de beslispunten D1 tot en met D9 (`docs/fase-0-vragen.md`) zijn uit de map gehaald, maar staan nog in de git-geschiedenis, bijvoorbeeld in commit `1fafbcc`. Zie `ontstaan.md`. De markup is vergeleken door de templates te lezen, en daarna op de testsite in de browser.
 
 ## Fase 1
 
@@ -28,7 +30,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
 | Blok Twee kolommen | 20 | `src/blocks/two-columns/` | Gelijk, op A35 na |
 | Blok Featured items | 19 | `src/blocks/featured-items/`, `src/blocks/featured-item/` | Gelijk, op A36 na |
 | Blok Kaart | 23 | `src/blocks/map/`, `inc/map.php`, `src/js/map.js` | Gelijk, op A38 na |
-| Blok Activiteitenkalender | - (ontwerp D3 in `fase-0-vragen.md`) | `src/blocks/calendar/`, `sss_upcoming_events()` in `inc/blocks.php` | Nieuw (A39) |
+| Blok Activiteitenkalender | - (ontwerp D3) | `src/blocks/calendar/`, `sss_upcoming_events()` in `inc/blocks.php` | Nieuw (A39) |
 | Kalenderitems: archief en datumarchieven | 14 | `inc/events.php`, `template-parts/archive-item.php` | Gelijk, op A40 na |
 | Widgets Pagina's en berichten, Galerij | 25 | `inc/class-sss-links-widget.php`, `inc/class-sss-gallery-widget.php`, `inc/widgets.php` | Gelijk, op A41 na |
 | Blok Nieuws items | 22 | `src/blocks/news-items/`, `sss_news_items()` in `inc/blocks.php` | Gelijk, op A37 na |
@@ -104,7 +106,7 @@ Per onderdeel: de uitvoer van het nieuwe thema naast het bestand in `docs/expect
   - Zonder geldige coördinaten toont het blok niets (het oude blok gaf een leeg vak van 400 px).
   - In de editor staat een vlak met de coördinaten en een link naar OpenStreetMap in plaats van een werkende kaart (het oude ACF-veld toonde een Google-kaart). Reden: Leaflet in het editorframe is foutgevoelig en zou in het beheer al tegels laden.
   - De zoom ligt tussen 1 en 19 (de grenzen van de OpenStreetMap-tegels).
-- **A39 Activiteitenkalender (fase 3.6):** blok `sss/calendar`. Het oude blok had geen template en gaf niets weer; het nieuwe blok volgt ontwerp D3 (A) uit `docs/fase-0-vragen.md`, met de markup van het concept daar. Keuzes en verschillen:
+- **A39 Activiteitenkalender (fase 3.6):** blok `sss/calendar`. Het oude blok had geen template en gaf niets weer; het nieuwe blok volgt ontwerp D3 (A): een lijst van komende kalenderitems in de stijl van de oude kalenderwidget. Keuzes en verschillen:
   - Selectie: gepubliceerde items van het posttype `sss_event` (fase 4) met een eventdatum (`sss_event_date`, `Ymd`) vanaf vandaag in de tijdzone van de site, oplopend op datum en bij gelijke datum op titel. Zolang het posttype niet bestaat, is de lijst leeg.
   - Lege toestand: `p.no-events` met "Er zijn geen komende activiteiten." onder de balk, in plaats van `ul.dates`.
   - Een lege kop in de editor geeft de vertaalbare standaardkop "Komende activiteiten" (een standaardwaarde in `block.json` is niet vertaalbaar).

@@ -1,6 +1,6 @@
 <?php
 /**
- * Banner. Markup: docs/expected-markup/07a and 07b.
+ * Banner. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

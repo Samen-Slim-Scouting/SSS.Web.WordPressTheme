@@ -1,7 +1,7 @@
 <?php
 /**
  * Widget "Pagina's en berichten": a title, a subtitle and links to chosen
- * pages and posts, in order. Markup: docs/expected-markup/25-widgets.html.
+ * pages and posts, in order. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

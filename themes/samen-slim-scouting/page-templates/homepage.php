@@ -2,7 +2,7 @@
 /**
  * Template Name: Homepagina
  *
- * Page without a title, for the front page. The slider follows in phase 2. Markup: docs/expected-markup/26-home-and-404-templates.html.
+ * Page without a title, for the front page, with the slider or video. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

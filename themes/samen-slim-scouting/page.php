@@ -2,7 +2,7 @@
 /**
  * Single page.
  *
- * Markup: docs/expected-markup/09-page.html.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

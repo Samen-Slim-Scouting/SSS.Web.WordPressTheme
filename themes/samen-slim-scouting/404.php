@@ -2,7 +2,7 @@
 /**
  * Page not found. Shows the page chosen in the settings, or a short default text.
  *
- * Markup: docs/expected-markup/16-404.html and 26-home-and-404-templates.html.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

@@ -1,8 +1,9 @@
 <?php
 /**
  * Widget "Galerij": a title, a subtitle and thumbnails that link to the
- * full image. Markup: docs/expected-markup/25-widgets.html (new). The
- * images are chosen with the media library (src/js/widgets.js).
+ * full image. Markup: as in the original theme, with the differences in
+ * docs/markup-parity.md (A41). The images are chosen with the media library
+ * (src/js/widgets.js).
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

@@ -1,10 +1,10 @@
 <?php
 /**
- * Updates from the public GitHub repository of the theme (brief 5.7): the
+ * Updates from the public GitHub repository of the theme: the
  * latest release, its attached asset samen-slim-scouting.zip, through the
- * normal WordPress update check. Anonymous, no token. Off while the repo
- * is the placeholder below, with the setting "Updates via GitHub" off, or
- * with the constant SSS_DISABLE_GITHUB_UPDATES set to true.
+ * normal WordPress update check. Anonymous, no token. Off with the setting
+ * "Updates via GitHub" off, with the constant SSS_DISABLE_GITHUB_UPDATES set
+ * to true, or when the filter sss_updater_repo returns the placeholder.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting
@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Owner/name of the GitHub repository. Placeholder until the repository is
-// known; can also be set with the filter sss_updater_repo.
-const SSS_UPDATER_REPO        = 'OWNER/REPO';
+// Owner/name of the GitHub repository; a copy of the theme can set its own
+// with the filter sss_updater_repo.
+const SSS_UPDATER_REPO        = 'Samen-Slim-Scouting/SSS.Web.WordPressTheme';
 const SSS_UPDATER_PLACEHOLDER = 'OWNER/REPO';
 const SSS_UPDATER_ASSET       = 'samen-slim-scouting.zip';
 const SSS_UPDATER_TRANSIENT   = 'sss_updater_release';

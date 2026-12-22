@@ -3,7 +3,7 @@
  * Step 9: plugins of the old theme, removed with consent per plugin.
  * Deactivating can be restored (the plugins are activated again); deleting
  * is a second, separate action that cannot be restored. Nothing is ticked
- * beforehand. Design: docs/voorstel-fase-6.md, step 9.
+ * beforehand.
  *
  * @package   Samen_Slim_Scouting_Migration
  * @author    Samen Slim Scouting

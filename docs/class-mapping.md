@@ -1,6 +1,6 @@
 # Klassenmapping oud → nieuw
 
-Dit is de enige bron voor hernoemingen. CSS, templates, `render.php` en JS gebruiken alleen de namen in de kolom "Nieuw". De klassencontrole (`tools/check-classes.mjs`, fase 1) leest deze tabel. Ze controleert dan dat geen enkele oude naam nog voorkomt en dat elke nieuwe naam een CSS-regel heeft.
+Dit is de enige bron voor hernoemingen. CSS, templates, `render.php` en JS gebruiken alleen de namen in de kolom "Nieuw". De klassencontrole (`tools/check-classes.mjs`) leest deze tabel; verander de opbouw van sectie 1 en 2 dus niet. Ze controleert dan dat geen enkele oude naam nog voorkomt en dat elke nieuwe naam een CSS-regel heeft.
 
 Kolom "Waar": **T** = template/markup, **C** = CSS, **J** = JavaScript, **K** = kalenderblok (de oude kalenderwidget-plugin dient als stijlvoorbeeld).
 
@@ -115,14 +115,14 @@ ID's: `grid`, `header`, `container-logo`, `container-nav`, `mobile-menu`, `main-
 
 WordPress- en pluginklassen (niet van ons, alleen gestyled): `alignleft`, `alignright`, `aligncenter`, `alignnone`, `wp-caption`, `wp-caption-text`, `gallery*`, `current-menu-item`, `current_page_item`, `current-page-ancestor`, `current-post-ancestor`, `current-post-parent`, `current-menu-parent`, `menu-item-has-children`, `page-numbers`, `current`, `dots`, `breadcrumb_last`, `custom-background`, `screen-reader-text`, `wpcf7`, `gform_*`, `gfield*`, `ginput_*`, `validation_*`, `calendar_wrap`, `searchform`, `wp-video`, `wp-block-*`, `is-layout-*`.
 
-Open punt (fase 3): de omwikkeling van kernblokken krijgt een Engelse klasse. Voorstel: `gb-standard` blijft (Engels genoeg en zonder eigen CSS), plus `container no-padding`. Het alternatief `core-block` geeft geen voordeel.
+De omwikkeling van kernblokken houdt de klasse `gb-standard` (Engels genoeg en zonder eigen CSS), plus `container no-padding`.
 
 ## 6b. Nieuw (bestonden niet in het oude thema)
 
 | Naam | Waar | Waarom |
 |---|---|---|
-| `site-title` | `#container-logo` | Sitetitel als tekst als er geen logo is (opdracht 5.8 punt 11) |
-| `#theme-credit` | footer | Regel "Thema door Samen Slim Scouting" (opdracht 5.8 punt 4) |
+| `site-title` | `#container-logo` | Sitetitel als tekst als er geen logo is (zonder logo) |
+| `#theme-credit` | footer | Regel "Thema door Samen Slim Scouting" (uit te zetten in de instellingen) |
 | `sss-preview-{kleur}` | blokken, alleen in de editor | Geeft het voorbeeld van een blok de hoofd- en steunkleur (bijvoorbeeld `sss-preview-blue-main sss-preview-blue-support`), omdat de editor geen kleurklasse op `body` heeft |
 | `sss-url-input` | blokken, alleen in de zijbalk van de editor | Maakt het linkveld van een blokknop zo breed als de zijbalk (inline stijl in `inc/blocks.php`) |
 | `date-label` | blok Activiteitenkalender | De datum vóór de titel van een activiteit |

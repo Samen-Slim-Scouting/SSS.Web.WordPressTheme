@@ -1,6 +1,6 @@
 <?php
 /**
- * News items block. Markup: docs/expected-markup/22-block-news-items.html.
+ * News items block. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

@@ -2,7 +2,7 @@
 /**
  * End of every page: closes #main and prints the footer.
  *
- * Markup: docs/expected-markup/17a and 17b. wp_footer() stays inside
+ * Markup: as in the original theme. wp_footer() stays inside
  * #footer, like in the original theme.
  *
  * @package   Samen_Slim_Scouting

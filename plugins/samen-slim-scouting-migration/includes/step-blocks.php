@@ -7,7 +7,7 @@
  * content stays byte for byte the same. ACF keeps the fields of a block in
  * its "data" attribute: from ACF 5.9 flat, by meta name ("callout_titel")
  * with the field key next to it ("_callout_titel"); before that nested, by
- * field key. Both are read. Design: docs/voorstel-fase-6.md, step 6.
+ * field key. Both are read.
  *
  * @package   Samen_Slim_Scouting_Migration
  * @author    Samen Slim Scouting

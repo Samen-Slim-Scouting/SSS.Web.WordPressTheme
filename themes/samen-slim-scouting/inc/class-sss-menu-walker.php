@@ -2,7 +2,7 @@
 /**
  * Menu walker that writes the main menu markup of the original theme:
  * level 1 as li.nav-item with div.menu-label, level 2 in div.sub-menu,
- * level 3 as a nested ul. See docs/expected-markup/04-menu-all-levels.html.
+ * level 3 as a nested ul. Markup as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

@@ -2,7 +2,7 @@
 /**
  * Fallback template, for example the posts page.
  *
- * Markup: same as the archive (docs/expected-markup/13-archive.html).
+ * Markup: same as the archive.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

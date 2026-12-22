@@ -1,5 +1,5 @@
 /**
- * Static package checks for a theme (brief 7.1, points 4, 8 and 9), and the
+ * Static package checks for a theme, and the
  * class check.
  *
  * - forbidden terms (AGENTS.md section 8) and references to reference/;

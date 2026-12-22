@@ -3,7 +3,7 @@
  * Widget "Maandkalender": a month calendar of the calendar items, like the
  * calendar widget plugin used with the original theme. Days with an item
  * link to the day archive; the arrows browse by month (?vm=&vj=).
- * Markup: docs/expected-markup/24-calendar-widget-reference.html, with the
+ * Markup: as in the original theme, with the
  * English names from docs/class-mapping.md.
  *
  * @package   Samen_Slim_Scouting

@@ -3,8 +3,8 @@
 @use "../abstracts/placeholders";
 
 // The original sets a fixed font size and position on every element.
-// Both are kept on purpose: the layout depends on them (see
-// docs/quirks-mode-notes.md).
+// Both are kept on purpose: the layout depends on them, also now that the
+// theme renders in standards mode instead of quirks mode.
 html * {
 	box-sizing: border-box;
 	font-size: $font-size-base;

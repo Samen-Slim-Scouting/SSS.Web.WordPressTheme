@@ -1,7 +1,7 @@
 <?php
 /**
  * The steps of the migration, their state, and the check before the first
- * step (step 0). Design: docs/voorstel-fase-6.md, section 3.
+ * step (step 0).
  *
  * @package   Samen_Slim_Scouting_Migration
  * @author    Samen Slim Scouting

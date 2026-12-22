@@ -2,7 +2,7 @@
 /**
  * Archives: categories, tags, authors, dates and post types.
  *
- * Markup: docs/expected-markup/13-archive.html and 14b-paging.html.
+ * Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

@@ -78,7 +78,7 @@ function sss_migration_new_widget( string $base, string $id, array $instance, ar
 	$title = isset( $instance['title'] ) && is_scalar( $instance['title'] ) ? sanitize_text_field( (string) $instance['title'] ) : '';
 
 	if ( 'scoutingnl_calendar_widget' === $base ) {
-		// The plugin never showed its title (V3).
+		// The plugin never showed its title.
 		return array( 'title' => '' );
 	}
 

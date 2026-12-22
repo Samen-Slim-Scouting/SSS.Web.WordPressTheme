@@ -2,7 +2,7 @@
 /**
  * Search results.
  *
- * Markup: docs/expected-markup/15-search.html and 15b-search-none.html. Paging comes before the results, like in the original theme.
+ * Markup: as in the original theme. Paging comes before the results, like in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

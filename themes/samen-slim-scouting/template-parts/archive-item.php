@@ -2,7 +2,7 @@
 /**
  * One item in an archive.
  *
- * Markup: docs/expected-markup/13-archive.html; calendar items:
+ * Markup: as in the original theme; calendar items:
  * 14-archive-kalenderitems.html (event date as dd.mm.yyyy, 20 words).
  *
  * @package   Samen_Slim_Scouting

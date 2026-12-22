@@ -2,7 +2,7 @@
 /**
  * Single post (and other single items).
  *
- * Markup: docs/expected-markup/12-post.html. Like the original theme: no date, author, tags or featured image.
+ * Markup: as in the original theme. Like the original theme: no date, author, tags or featured image.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

@@ -2,7 +2,7 @@
 /**
  * Template Name: Pagina met sidebar
  *
- * Page with the sidebar widget area. Markup: docs/expected-markup/10-page-sidebar.html.
+ * Page with the sidebar widget area. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

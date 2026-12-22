@@ -1,6 +1,6 @@
 <?php
 /**
- * Two columns block. Markup: docs/expected-markup/20-block-two-columns.html.
+ * Two columns block. Markup: as in the original theme.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

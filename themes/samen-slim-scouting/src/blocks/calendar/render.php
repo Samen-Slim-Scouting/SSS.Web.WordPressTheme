@@ -1,7 +1,7 @@
 <?php
 /**
  * Calendar block: the upcoming events as a list in the style of the old
- * calendar widget. Design: docs/fase-0-vragen.md (D3, design A).
+ * calendar widget.
  *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting

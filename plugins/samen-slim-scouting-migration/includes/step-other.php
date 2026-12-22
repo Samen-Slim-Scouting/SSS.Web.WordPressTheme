@@ -2,7 +2,7 @@
 /**
  * Step 8: other parts, only when the site has them. The scoutingnl-gf-*
  * classes in Gravity Forms fields become sss-gf-*; old class names in the
- * content are only reported (V7).
+ * content are only reported, not replaced.
  *
  * @package   Samen_Slim_Scouting_Migration
  * @author    Samen Slim Scouting
