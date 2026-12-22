@@ -1,6 +1,6 @@
 # Voorstel fase 6: overstappen van scoutingnl 2020 (functioneel ontwerp)
 
-Status: **voorstel, nog niet gebouwd.** Datum: 22-12-2026. Bronnen: `docs/inventory.md`, de ACF-veldgroepen in het oude thema (`acf-json/`, alleen gelezen) en de code van Samen Slim Scouting 2.0.26.
+Status: **voorstel goedgekeurd op 22-12-2026, nog niet gebouwd** (besluiten in sectie 9). Datum: 22-12-2026. Bronnen: `docs/inventory.md`, de ACF-veldgroepen in het oude thema (`acf-json/`, alleen gelezen) en de code van Samen Slim Scouting 2.0.26.
 
 ## 1. Doel en situatie
 
@@ -69,12 +69,12 @@ De ACF-opties gaan naar `sss_settings`.
 | `social_media_bronnen_kop` | `socialHeading` | tekst |
 | `social_media_bronnen` (aantal) + `_N_naam/ico/url` | `socialLinks[]` (`name`, `icon`, `url`) | Font Awesome 4/5-klassen naar FA5 Free (`fa fa-facebook` wordt `fab fa-facebook-f`); onbekende klassen blijven en komen in het verslag |
 | `copyright` | `copyright` | tekst |
-| `menu_type` | `menuType` | `menu-top`/`menu-side`; `normaal` of leeg wordt `menu-side`, zie V5 |
+| `menu_type` | `menuType` | `menu-top`/`menu-side`; `normaal` of leeg wordt `menu-side` (V5) |
 | `toon_zoekico`, `zoekpagina` | `showSearchIcon`, `searchPage` | een paginalink (ID of URL) wordt een pagina-ID |
 | `notificatie_tekst`, `notificatie_link` | `notificationText`, `notificationLink` | idem |
 | `toon_mailico`, `mailadres`, `toon_belico`, `telefoonnummer` | `showMailIcon`, `mailAddress`, `showPhoneIcon`, `phoneNumber` | |
 | `hoofdkleur`, `steunkleur` | `primaryColor`, `supportColor` | onbekend wordt de standaard |
-| `pagina_niet_gevonden` | `notFoundPage` | paginalink wordt een ID; zie V6 |
+| `pagina_niet_gevonden` | `notFoundPage` | **niet** overgenomen (V6): de instelling werkte in het oude thema niet, dus blijft 0 en toont de 404 de standaardtekst |
 
 Alles loopt door de bestaande saniteerfunctie van `sss_settings`. Er bestaat al een `sss_settings` met eigen waarden? Dan vraagt de stap "Bestaande instellingen overschrijven?". Standaard is dat nee: alleen lege velden worden gevuld.
 
@@ -123,7 +123,7 @@ De stap doorzoekt `post_content` van pagina's, berichten, kalenderitems en herbr
 | `acf/callout-block` | `sss/callout` | `eigen_beeld` = `ja` → `useCustomImage`; `beeld` → `imageId`; `beeldenlijst` `bijl.png` → `axe`, `boei.png` → `buoy`, `gps.png` → `gps`, `haken.png` → `carabiners`, `hout.png` → `wood`, `kompas.png` → `compass`, `lamp.png` → `lamp`, `touw.png` → `rope`, `zaklamp.png` → `flashlight`, `zakmes.png` → `pocket-knife`; `titel`; `tekst` → alinea's en lijsten; `knop` → `button` |
 | `acf/two-columns-block` | `sss/two-columns` | links: `beeld`, `kop`, `tekst` (platte tekst), `knop`; rechts: `kop`, `tekst` (HTML) → alinea's, kopjes en lijsten, `knop` |
 | `acf/gmap-block` | `sss/map` | `google_map.address`, `lat`, `lng`, `zoom` (standaard 14) |
-| `acf/calendar-block` | zie V4 | gaf in het oude thema niets weer |
+| `acf/calendar-block` | verwijderd (V4) | gaf in het oude thema niets weer; het verslag noemt de pagina |
 
 Een knop (`tekst`, link-`url`, `kleur` `blauw`/`groen`/`zwart`) wordt `{ text, url, color: blue|green|black }`. Het `target` van de link wordt niet overgenomen, want het oude thema gebruikte het ook niet. Zo blijft het gedrag gelijk.
 
@@ -146,12 +146,12 @@ Een blok dat niet om te zetten is (onbekende data of een kapotte JSON) blijft on
   - de lijst komt uit `widget_acf_posts_widget-N_posts` en gaat naar `items`.
 - `acf_gallery_widget-N` wordt `sss_gallery`: `title`, de subtitel, en de galerij (bijlage-ID's) gaan naar `images`.
 - De widget wordt op dezelfde plek in hetzelfde widgetgebied gezet.
-- Een widget van de kalenderwidget-plugin wordt alleen gemeld, niet automatisch vervangen. Zie V3.
+- Een widget van de kalenderwidget-plugin (`scoutingnl_calendar_widget-N`) wordt de widget *Maandkalender* van dit thema (`sss_month_calendar`, fase 5.4), op dezelfde plek. De titel wordt leeg, want de plugin toonde zijn titel nooit; zo blijft het uiterlijk gelijk (V3).
 
 ### Stap 8: Overige onderdelen (alleen als ze voorkomen)
 
 - **Gravity Forms:** als de plugin actief is, gaan de CSS-klassen `scoutingnl-gf-*` in de formuliervelden naar `sss-gf-*`, via de API van Gravity Forms.
-- **Oude klassen in klassieke inhoud** (bijvoorbeeld handgeschreven callouts in `div.nkh-page`): de stap laat alleen zien op welke pagina's ze staan. Het automatisch vervangen is een open vraag (V7).
+- **Oude klassen in klassieke inhoud** (bijvoorbeeld handgeschreven callouts in `div.nkh-page`): de stap laat alleen zien op welke pagina's ze staan; er wordt niets vervangen (V7).
 
 ### Stap 9: Plugins opruimen (facultatief)
 
@@ -297,3 +297,16 @@ Elke deelfase levert een zip, een testplan en een testronde op.
   - **A:** in twee stappen: eerst deactiveren (terug te draaien) en later, na een aparte bevestiging, definitief verwijderen.
   - **B:** in één keer verwijderen.
   - **Voorstel:** A.
+
+## 9. Besluiten (22-12-2026)
+
+| Vraag | Besluit |
+|---|---|
+| V1 | AGENTS.md en README mogen worden aangepast. AGENTS.md is bijgewerkt (sectie 1, verbodenlijst met uitzondering voor `inc/migration/`, aanvulling testsite). De README volgt in fase 6.5, als de wizard bestaat. |
+| V2 | A: de gebruiker zet een kopie van www.scouting-collect.nl op test.scouting-collect.nl. |
+| V3 | C: eerst fase 5.4, een maandkalenderwidget in dit thema. Stap 7 zet de pluginwidget daarin om. |
+| V4 | A: het lege kalenderblok wordt verwijderd. |
+| V5 | A: `normaal` wordt `menu-side`. |
+| V6 | B: *Pagina niet gevonden* wordt niet overgenomen. |
+| V7 | A: oude klassen alleen melden. |
+| V8, V9 | Nog niet beantwoord; het voorstel (A) geldt tot de gebruiker anders beslist. |
