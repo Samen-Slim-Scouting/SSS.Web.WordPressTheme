@@ -89,3 +89,20 @@
 .wp-element-button:not(.has-text-color) {
 	color: #fff;
 }
+
+// Details block: a thin line above each item, a bold summary and paragraphs
+// close to the summary, so a row of details blocks reads as a list of
+// questions.
+.wp-block-details {
+	border-top: 1px solid #e3e8e5;
+	padding: 14px 0;
+
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 10px 0 0;
+	}
+}

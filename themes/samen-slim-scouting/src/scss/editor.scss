@@ -39,6 +39,21 @@ a {
 	color: #fff;
 }
 
+// Same rule as components/_wp-classes.scss.
+.wp-block-details {
+	border-top: 1px solid #e3e8e5;
+	padding: 14px 0;
+
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 10px 0 0;
+	}
+}
+
 // The plain text field of the two columns block looks like the text on the
 // site, not like a form field.
 .editor-styles-wrapper .gb-two-columns .text textarea {
