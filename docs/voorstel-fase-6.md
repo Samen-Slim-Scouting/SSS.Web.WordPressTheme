@@ -1,10 +1,10 @@
 # Voorstel fase 6: overstappen van scoutingnl 2020 (functioneel ontwerp)
 
-Status: **voorstel goedgekeurd op 22-12-2026, nog niet gebouwd** (besluiten in sectie 9). Datum: 22-12-2026. Bronnen: `docs/inventory.md`, de ACF-veldgroepen in het oude thema (`acf-json/`, alleen gelezen) en de code van Samen Slim Scouting 2.0.26.
+Status: **voorstel goedgekeurd op 22-12-2026, bijgewerkt dezelfde dag (migratie als aparte plugin, V10), nog niet gebouwd** (besluiten in sectie 9). Datum: 22-12-2026. Bronnen: `docs/inventory.md`, de ACF-veldgroepen in het oude thema (`acf-json/`, alleen gelezen) en de code van Samen Slim Scouting 2.0.26.
 
 ## 1. Doel en situatie
 
-Een site draait op het oude thema **scoutingnl 2020** (1.7.x), met ACF Pro, Timber, Plugin Update Checker en vaak de plugin *Scouting groepen Events calendar Widget*. De beheerder installeert en activeert **Samen Slim Scouting**. Daarna doorloopt de beheerder een wizard in het beheer. Die zet de gegevens en instellingen van het oude thema om, zodat de site er weer uitziet en werkt zoals voor de overstap.
+Een site draait op het oude thema **scoutingnl 2020** (1.7.x), met ACF Pro, Timber, Plugin Update Checker en vaak de plugin *Scouting groepen Events calendar Widget*. De beheerder installeert en activeert **Samen Slim Scouting**. Omdat het oude thema op de site staat, installeert en activeert het thema daarbij de plugin **Samen Slim Scouting – Overstap** (zie sectie 2a). Daarna doorloopt de beheerder de wizard van die plugin. Die zet de gegevens en instellingen van het oude thema om, zodat de site er weer uitziet en werkt zoals voor de overstap.
 
 Als laatste, facultatieve stap stelt de wizard voor om de plugins te verwijderen die het nieuwe thema niet meer nodig heeft. Dat gebeurt alleen na een gecontroleerde check en met uitdrukkelijke toestemming per plugin.
 
@@ -19,9 +19,43 @@ Bij akkoord op dit voorstel pas ik beide aan (zie vraag V1). AGENTS.md laat dat 
 
 ## 2. Waar de wizard staat
 
-1. **Melding na het activeren.** Bij `after_switch_theme` kijkt het thema of er gegevens van het oude thema zijn (zie 3, stap 0). Zo ja, dan toont het beheer een melding die je kunt wegklikken: "Deze site gebruikte het thema scoutingnl 2020. Zet de instellingen en inhoud over naar Samen Slim Scouting." De melding heeft een knop *Overstappen starten*. Beheerders met `manage_options` zien hem; andere gebruikers niet.
-2. **Menu-item *Weergave → Overstappen*.** Dit staat naast *Site-instellingen*. Het item is er alleen als er oude gegevens zijn gevonden, of als er al een overstap is gestart. Na afloop blijft de pagina bereikbaar met het verslag.
-3. **Site-instellingen.** In het diagnoseblok staat een regel "Overstap van scoutingnl 2020: niet gestart / bezig / klaar", met een link naar de wizard.
+De wizard zit in een **aparte plugin**, niet in het thema: **Samen Slim Scouting – Overstap** (map en tekstdomein `samen-slim-scouting-migration`, voorvoegsel `sss_migration_`, bron in `plugins/samen-slim-scouting-migration/` in deze repository). Zo blijft het thema vrij van code die je maar één keer nodig hebt, en kan de plugin na de overstap weg. Bij het verwijderen ruimt de plugin zijn back-uptabel en zijn opties op (`uninstall.php`).
+
+1. **Melding na het installeren.** De plugin toont een melding die je kunt wegklikken: "Deze site gebruikte het thema scoutingnl 2020. Zet de instellingen en inhoud over naar Samen Slim Scouting." De melding heeft een knop *Overstappen starten*. Beheerders met `manage_options` zien hem; andere gebruikers niet.
+2. **Menu-item *Weergave → Overstappen*.** Dit staat naast *Site-instellingen*. Het blijft er zolang de plugin actief is; na afloop toont de pagina het verslag.
+3. **Vereist het thema.** Is Samen Slim Scouting niet het actieve thema, dan toont de plugin alleen een melding en voert hij geen stappen uit. Het thema werkt zonder de plugin.
+4. **Verwijderen.** Het laatste scherm (Afronden) legt uit dat de plugin weg kan, en verwijst naar *Plugins*. De plugin verwijdert zichzelf niet, omdat een plugin die zichzelf tijdens een aanvraag verwijdert halverwege kan vastlopen.
+
+## 2a. Automatisch mee-installeren met het thema
+
+**Wanneer:** het thema controleert bij het activeren (`after_switch_theme`), en voor de zekerheid één keer bij het volgende bezoek aan het beheer, of het oude thema op de site staat. Daarvoor zoekt het in `wp_get_themes()` naar een thema met de naam "scoutingnl 2020", actief of niet. Wie net van scoutingnl 2020 overstapt, heeft het oude thema dus altijd nog op de site staan.
+
+- **Oude thema aanwezig, plugin nog niet:** het thema installeert de plugin uit de meegeleverde zip en activeert hem. Daarna verschijnt de melding "De plugin Samen Slim Scouting – Overstap is geïnstalleerd, omdat deze site scoutingnl 2020 gebruikte." De plugin toont daarna zijn eigen melding met *Overstappen starten*.
+- **Oude thema niet aanwezig:** het thema installeert niets en toont niets.
+- **Al eerder geïnstalleerd:** het thema onthoudt dat (optie `sss_migration_plugin_installed`) en installeert de plugin daarna nooit opnieuw, ook niet als je hem hebt verwijderd en het oude thema nog op de site staat. Opnieuw installeren kan met de losse zip van de plugin (sectie 2b).
+
+**Hoe:**
+- De zip zit in het thema als `bundled/samen-slim-scouting-migration.zip`. Die zip wordt bij de build uit `plugins/samen-slim-scouting-migration/` gemaakt en staat niet in git (AGENTS.md: geen binaire bijlagen). Het is een gewone zip, geen uitvoerbare PHP in de themamap.
+- Installeren gaat met de installer van WordPress zelf (`Plugin_Upgrader`), net als bij een plugin uit de pluginbibliotheek. Het thema kopieert de zip eerst naar een tijdelijk bestand, omdat de installer de zip na het uitpakken verwijdert.
+- Activeren gaat met `activate_plugin()`.
+- Er zijn geen externe aanroepen: de zip komt uit het thema zelf.
+
+**Alleen als het veilig kan.** Anders installeert het thema niets en toont het een melding met wat de beheerder kan doen:
+
+| Situatie | Wat het thema doet |
+|---|---|
+| De gebruiker mist `install_plugins` of `activate_plugins` | niets; een beheerder met die rechten ziet de melding bij zijn volgende bezoek |
+| `DISALLOW_FILE_MODS` staat aan | niet installeren; de melding verwijst naar de losse zip en de README |
+| De server vraagt FTP-gegevens om bestanden te schrijven | niet automatisch; de melding heeft een knop *Overstap-plugin installeren*, die het gewone WordPress-scherm voor FTP-gegevens toont en daarna installeert |
+| Multisite | niet automatisch; de melding verwijst de netwerkbeheerder naar de losse zip |
+| Een map `samen-slim-scouting-migration` bestaat al in `wp-content/plugins` | niet overschrijven; alleen activeren als hij niet actief is |
+| De installatie mislukt | de foutmelding van WordPress in de melding; het thema werkt gewoon door |
+
+**Versie:** het thema installeert alleen; het werkt de plugin niet bij. Levert een nieuwe themaversie een nieuwere plugin mee terwijl er al een oudere actief is, dan meldt de plugin zelf dat er een nieuwere versie in het thema zit, met een knop om die te installeren.
+
+## 2b. Losse zip
+
+Bij een release komt de plugin ook als los bestand `samen-slim-scouting-migration.zip` (naast `samen-slim-scouting.zip`). Die is voor wie de plugin met de hand wil installeren: na het verwijderen, op multisite, met `DISALLOW_FILE_MODS`, of als het oude thema al van de site is gehaald terwijl de gegevens er nog zijn. In dat laatste geval installeert het thema de plugin bewust niet (besluit V10).
 
 De wizard is één beheerpagina met stappen onder elkaar: een stappenbalk bovenaan en per stap een kaart. Elke stap heeft twee knoppen:
 
@@ -223,11 +257,11 @@ Plugins die de wizard heeft gedeactiveerd, worden weer geactiveerd. Definitief v
 
 **Na herstel:** de wizard toont een link *Activeer scoutingnl 2020*, als dat thema nog is geïnstalleerd en ACF Pro en Timber nog actief zijn. Zo ben je terug bij de situatie van vóór de overstap.
 
-**Bewaren en opruimen:** de back-up blijft staan tot je op *Back-up verwijderen* klikt. Bij *Afronden* stelt de wizard dat voor, met een waarschuwing dat herstel daarna niet meer kan. Een thema heeft geen deïnstallatie-hook. Verwijder je het thema zonder op die knop te klikken, dan blijft de tabel bestaan. De README legt uit hoe je hem dan verwijdert.
+**Bewaren en opruimen:** de back-up blijft staan tot je op *Back-up verwijderen* klikt. Bij *Afronden* stelt de wizard dat voor, met een waarschuwing dat herstel daarna niet meer kan. Verwijder je de plugin via *Plugins*, dan verwijdert `uninstall.php` de tabel en de opties van de plugin. Vóór het verwijderen waarschuwt de wizard dat herstel daarna niet meer kan, en biedt hij aan de back-up eerst als bestand te downloaden. Met dat bestand kan herstel later nog, na het opnieuw installeren van de losse zip.
 
 **Grenzen:** dit is geen volledige back-up van de site. Wijzigingen door andere plugins, bestanden, media en de database buiten wat de wizard aanraakt, vallen erbuiten. Daarom blijft een eigen volledige back-up aangeraden (zie V8).
 - **Standaardwaarden en terugval:** onbekende of kapotte waarden vallen terug op de standaard van het thema (`green-main`, `blue-support`, `menu-top`) en komen in het verslag. Er is nooit een fatale fout.
-- **Laden:** de code van de wizard (`inc/migration/`) wordt alleen in het beheer geladen, en alleen als er oude gegevens zijn of de overstap bezig is. De voorkant van de site laadt er niets van.
+- **Laden:** de plugin laadt alleen in het beheer code; de voorkant van de site laadt er niets van. Het thema zelf bevat alleen de kleine installer van sectie 2a (`inc/migration-installer.php`), die buiten het beheer niets doet.
 - **Teksten:** in het Nederlands en vertaalbaar; de code in het Engels.
 - **Geen externe aanroepen.**
 
@@ -244,6 +278,8 @@ Plugins die de wizard heeft gedeactiveerd, worden weer geactiveerd. Definitief v
 - **Verwijderen van plugins** hangt af van de bestandsrechten op de server, en is niet terug te draaien door de wizard.
 - **Grootte van de back-up:** de inhoud van elke omgezette pagina staat er één keer in. Bij duizenden pagina's wordt de tabel tientallen MB. Bij een grote back-up toont de wizard de omvang.
 - **Herstel na latere wijzigingen:** de controle op `post_modified` vangt bewerkingen in de editor. Een plugin die meta wijzigt zonder `post_modified` bij te werken, valt daarbuiten.
+- **Automatisch installeren** is niet getest op hosts met afwijkende bestandsrechten. Daarom installeert het thema alleen als WordPress zonder FTP-gegevens kan schrijven, en anders na een klik (sectie 2a).
+- **Het oude thema al verwijderd:** dan installeert het thema de plugin niet, ook al staan de oude gegevens er nog. De beheerder moet dan de losse zip gebruiken. Dat is bewust zo (V10); de README legt het uit.
 - **Een groot aantal pagina's:** de pakketjes beperken de looptijd per aanroep, maar de totale duur is niet getest.
 
 ## 7. Bouwen in deelfasen
@@ -252,11 +288,11 @@ Elke deelfase levert een zip, een testplan en een testronde op.
 
 | Fase | Inhoud |
 |---|---|
-| 6.1 | Wizard-skelet, melding, menu-item, stap 0, **back-up en herstel** (tabel, download, terugzetten per stap en alles), stap 1 tot en met 3, verslag |
+| 6.1 | Plugin-skelet met `uninstall.php`, build van de plugin-zip en de losse zip, de installer in het thema (sectie 2a), melding, menu-item, stap 0, **back-up en herstel** (tabel, download, terugzetten per stap en alles), stap 1 tot en met 3, verslag |
 | 6.2 | Stap 4 en 5 (banner, slider, kalenderitems) |
 | 6.3 | Stap 6 (blokken) |
 | 6.4 | Stap 7 en 8 (widgets, Gravity Forms, oude klassen) |
-| 6.5 | Stap 9 (plugins), README "Overstappen" herschrijven, documentatie |
+| 6.5 | Stap 9 (plugins), README van thema en plugin, `releasing.md` (twee release-bestanden), documentatie |
 
 ## 8. Vragen
 
@@ -302,7 +338,7 @@ Elke deelfase levert een zip, een testplan en een testronde op.
 
 | Vraag | Besluit |
 |---|---|
-| V1 | AGENTS.md en README mogen worden aangepast. AGENTS.md is bijgewerkt (sectie 1, verbodenlijst met uitzondering voor `inc/migration/`, aanvulling testsite). De README volgt in fase 6.5, als de wizard bestaat. |
+| V1 | AGENTS.md en README mogen worden aangepast. AGENTS.md is bijgewerkt (sectie 1, verbodenlijst met uitzondering, sinds V10 voor de map van de plugin in plaats van `inc/migration/`, aanvulling testsite). De README volgt in fase 6.5, als de wizard bestaat. |
 | V2 | A: de gebruiker zet een kopie van www.scouting-collect.nl op test.scouting-collect.nl. |
 | V3 | C: eerst fase 5.4, een maandkalenderwidget in dit thema. Stap 7 zet de pluginwidget daarin om. |
 | V4 | A: het lege kalenderblok wordt verwijderd. |
@@ -310,3 +346,4 @@ Elke deelfase levert een zip, een testplan en een testronde op.
 | V6 | B: *Pagina niet gevonden* wordt niet overgenomen. |
 | V7 | A: oude klassen alleen melden. |
 | V8, V9 | Nog niet beantwoord; het voorstel (A) geldt tot de gebruiker anders beslist. |
+| V10 | De migratie wordt een **aparte plugin** die na de overstap weg kan. Het thema installeert en activeert hem automatisch, maar alleen als het oude thema scoutingnl 2020 op de site staat; anders niet (sectie 2a). AGENTS.md is daarop aangepast. |
