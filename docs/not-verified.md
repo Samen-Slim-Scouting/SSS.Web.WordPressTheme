@@ -194,6 +194,10 @@ Gelezen en statisch gecontroleerd; de controles van stap 9 zijn buiten WordPress
 - **Definitief verwijderen** met `delete_plugins()`: alleen bij directe bestandstoegang (`get_filesystem_method()` is `direct`); anders verwijst de wizard naar *Plugins*. Het verwijderen draait het `uninstall.php` van de plugin; wat ACF of Timber daarbij opruimt, is niet bekeken.
 - **Terugzetten** activeert de plugins met `activate_plugin()`; activatiecode van de plugin draait dan opnieuw.
 
+## Fase 6.5.1 (overstap-plugin 1.4.1)
+
+Gelezen en statisch gecontroleerd. Het verslag van stap 9 na twee keer deactiveren, en de nieuwe controle op open stappen bij verwijderen, zijn nog niet op een site gezien; het testplan `testplan-fase-6.5.1.md` doet dat.
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

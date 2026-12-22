@@ -195,6 +195,22 @@ function sss_migration_requested_plugins( array $rows ): array {
 }
 
 /**
+ * Adds lines to the report of step 9 and saves it. The report of a done
+ * step grows, so that it lists every plugin; after a restore it starts
+ * again. The count is the number of lines.
+ *
+ * @param string[] $items Lines to add.
+ */
+function sss_migration_plugins_report( array $items ): void {
+	$step   = sss_migration_state()['steps']['plugins'] ?? array();
+	$result = 'done' === ( $step['status'] ?? '' ) ? sss_migration_clean_result( $step['result'] ?? array() ) : sss_migration_result();
+
+	$result['items']   = array_merge( $result['items'], $items );
+	$result['changed'] = count( $result['items'] );
+	sss_migration_set_step_state( 'plugins', 'done', $result );
+}
+
+/**
  * Form post: deactivate the ticked plugins.
  */
 function sss_migration_handle_plugins_deactivate(): void {
@@ -207,9 +223,8 @@ function sss_migration_handle_plugins_deactivate(): void {
 		sss_migration_back( 'plugins-open' );
 	}
 
-	$rows   = sss_migration_plugin_rows();
-	$files  = array_values( array_filter( sss_migration_requested_plugins( $rows ), static fn( $file ) => $rows[ $file ]['active'] ) );
-	$result = sss_migration_result();
+	$rows  = sss_migration_plugin_rows();
+	$files = array_values( array_filter( sss_migration_requested_plugins( $rows ), static fn( $file ) => $rows[ $file ]['active'] ) );
 	if ( ! $files ) {
 		sss_migration_back( 'plugins-none' );
 	}
@@ -222,12 +237,12 @@ function sss_migration_handle_plugins_deactivate(): void {
 	}
 	deactivate_plugins( $files );
 
+	$items = array();
 	foreach ( $files as $file ) {
-		++$result['changed'];
 		/* translators: %s: plugin name. */
-		$result['items'][] = sprintf( __( '%s: gedeactiveerd', 'samen-slim-scouting-migration' ), $rows[ $file ]['name'] );
+		$items[] = sprintf( __( '%s: gedeactiveerd', 'samen-slim-scouting-migration' ), $rows[ $file ]['name'] );
 	}
-	sss_migration_set_step_state( 'plugins', 'done', $result );
+	sss_migration_plugins_report( $items );
 	sss_migration_back( 'plugins-deactivated' );
 }
 add_action( 'admin_post_sss_migration_plugins_deactivate', 'sss_migration_handle_plugins_deactivate' );
@@ -239,6 +254,10 @@ function sss_migration_handle_plugins_delete(): void {
 	sss_migration_post_guard( 'sss_migration_plugins' );
 	if ( ! current_user_can( 'delete_plugins' ) ) {
 		wp_die( esc_html__( 'Je hebt geen toestemming voor deze actie.', 'samen-slim-scouting-migration' ), 403 );
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in sss_migration_post_guard().
+	if ( sss_migration_open_steps() && empty( $_POST['skip_open'] ) ) {
+		sss_migration_back( 'plugins-open' );
 	}
 
 	$rows  = sss_migration_plugin_rows();
@@ -262,13 +281,12 @@ function sss_migration_handle_plugins_delete(): void {
 		sss_migration_forget( 'plugins', 'plugin', $file );
 	}
 
-	$state  = sss_migration_state()['steps']['plugins']['result'] ?? sss_migration_result();
-	$result = sss_migration_clean_result( $state );
+	$items = array();
 	foreach ( $files as $file ) {
 		/* translators: %s: plugin name. */
-		$result['items'][] = sprintf( __( '%s: verwijderd', 'samen-slim-scouting-migration' ), $rows[ $file ]['name'] );
+		$items[] = sprintf( __( '%s: verwijderd', 'samen-slim-scouting-migration' ), $rows[ $file ]['name'] );
 	}
-	sss_migration_set_step_state( 'plugins', 'done', $result );
+	sss_migration_plugins_report( $items );
 	sss_migration_back( 'plugins-deleted' );
 }
 add_action( 'admin_post_sss_migration_plugins_delete', 'sss_migration_handle_plugins_delete' );

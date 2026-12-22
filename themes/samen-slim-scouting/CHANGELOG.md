@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.36 (22-12-2026)
+
+### Fase 6.5.1: overstap-plugin 1.4.1, herstel stap 9
+
+- Het thema bevat nu de overstap-plugin 1.4.1:
+  - Het verslag van stap 9 noemt alle plugins die de stap heeft gedeactiveerd of verwijderd, ook na een tweede keer; na terugzetten begint het opnieuw. Het getal klopt nu met de regels eronder (fout 1 uit `testrapport-fase-6.5-claude.md`).
+  - Ook **Definitief verwijderen** vraagt om te bevestigen dat je open stappen bewust overslaat, net als **Deactiveren** (opmerking 2).
+
 ## 2.0.35 (22-12-2026)
 
 ### Fase 6.5: overstap-plugin 1.4.0, stap 9 en documentatie

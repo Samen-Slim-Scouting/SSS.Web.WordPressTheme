@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function sss_theme_version(): string {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 
-	return is_string( $version ) && '' !== $version ? $version : '2.0.35';
+	return is_string( $version ) && '' !== $version ? $version : '2.0.36';
 }
 
 /**

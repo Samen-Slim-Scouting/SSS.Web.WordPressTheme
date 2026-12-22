@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,10 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= 1.4.1 =
+* Stap 9: het verslag noemt alle plugins die de stap heeft gedeactiveerd of verwijderd, ook na een tweede keer; na terugzetten begint het opnieuw. Het getal klopt nu met de regels eronder.
+* Stap 9: ook Definitief verwijderen vraagt om te bevestigen dat je open stappen bewust overslaat.
 
 = 1.4.0 =
 * Stap 9: plugins van het oude thema opruimen, met toestemming per plugin. Deactiveren is terug te zetten; definitief verwijderen is een aparte knop. De wizard controleert vooraf of een plugin weg kan (nog oude blokken, eigen ACF-veldgroepen, een plugin die hem nodig heeft, de kalenderwidget nog in gebruik).
