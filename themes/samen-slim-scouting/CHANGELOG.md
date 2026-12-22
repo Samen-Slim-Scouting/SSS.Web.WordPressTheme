@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.31 (22-12-2026)
+
+### Fase 6.1.2: herstel back-up downloaden (plugin 1.0.1)
+
+- Het thema bevat nu de overstap-plugin 1.0.1. Een gedownloade back-up kon een PHP-melding van een andere plugin bevatten (als PHP-meldingen op het scherm staan) en was dan niet in te lezen. De plugin gooit zulke uitvoer nu weg vóór de download, en leest ook al gedownloade bestanden met zo'n melding in.
+- Een site waarop de plugin al staat, krijgt de nieuwe versie niet via het thema: het thema installeert de plugin maar één keer. Werk de plugin bij met `samen-slim-scouting-migration.zip` (*Plugins → Nieuwe plugin → Plugin uploaden → Vervang huidige door geüploade*).
+
 ## 2.0.30 (22-12-2026)
 
 ### Fase 6.1.1: herstel installatie van de overstap-plugin

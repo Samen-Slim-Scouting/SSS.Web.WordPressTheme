@@ -156,6 +156,7 @@ Gelezen en statisch gecontroleerd (php -l, PHPCS, ESLint, Stylelint, pakketcontr
 - **Installeren met FTP-gegevens** (`Plugin_Installer_Skin` op de verborgen pagina `admin.php?page=sss-install-migration`, sinds 2.0.30 onder `options.php` geregistreerd) en de handmatige melding bij multisite of `DISALLOW_FILE_MODS`: niet te testen op de testsite, die direct kan schrijven.
 - **Menulocaties:** WordPress zet bij het wisselen van thema zelf al menulocaties om als de namen lijken; hoe dat samenvalt met stap 2 is niet gezien.
 - **Back-uptabel:** `dbDelta`, `INSERT IGNORE` en `TRUNCATE` op de MySQL- of MariaDB-versie van een host; het opruimen door `uninstall.php`.
+- **Downloaden van de back-up (1.0.1):** het weggooien van eerdere uitvoer werkt alleen als PHP die uitvoer nog in een buffer had. Zonder buffer zijn de headers dan al verstuurd en komt de melding toch in het bestand; het inlezen vangt dat op.
 - **Grote sites:** stap 3 behandelt hoogstens 2000 pagina's per keer; groter is niet geprobeerd.
 
 ## Stand bij de oplevering (2.0.26)

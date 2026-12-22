@@ -276,6 +276,12 @@ function sss_migration_back( string $message ): void {
 function sss_migration_handle_download(): void {
 	sss_migration_post_guard( 'sss_migration_download' );
 
+	// admin-post.php does not turn off display_errors, so a notice of another
+	// plugin may already be buffered; it must not end up in the file.
+	while ( ob_get_level() > 0 ) {
+		ob_end_clean();
+	}
+
 	nocache_headers();
 	header( 'Content-Type: application/json; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename="sss-overstap-backup-' . gmdate( 'Y-m-d-His' ) . '.json"' );

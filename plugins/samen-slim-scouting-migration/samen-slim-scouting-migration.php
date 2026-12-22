@@ -3,7 +3,7 @@
  * Plugin Name:       Samen Slim Scouting – Overstap
  * Plugin URI:        https://samenslimscouting.nl
  * Description:       Zet de instellingen en inhoud van het thema scoutingnl 2020 over naar het thema Samen Slim Scouting, met een back-up en herstel. Na de overstap kan de plugin weer weg.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 7.0
  * Requires PHP:      8.0
  * Author:            Samen Slim Scouting
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSS_MIGRATION_VERSION', '1.0.0' );
+define( 'SSS_MIGRATION_VERSION', '1.0.1' );
 define( 'SSS_MIGRATION_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/source.php';

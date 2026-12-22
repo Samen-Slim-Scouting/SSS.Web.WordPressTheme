@@ -372,6 +372,11 @@ function sss_migration_backup_export(): array {
  * @return true|WP_Error
  */
 function sss_migration_backup_import( string $json ) {
+	// Files downloaded with version 1.0.0 may start with a PHP notice; the
+	// export always starts with the format key.
+	if ( preg_match( '/\{\s*"format"/', $json, $match, PREG_OFFSET_CAPTURE ) ) {
+		$json = substr( $json, $match[0][1] );
+	}
 	$data = json_decode( $json, true );
 
 	if ( ! is_array( $data ) || 'sss-migration-backup' !== ( $data['format'] ?? '' ) || 1 !== ( $data['version'] ?? 0 ) || ! is_array( $data['rows'] ?? null ) ) {
