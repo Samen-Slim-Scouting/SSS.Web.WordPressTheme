@@ -1,0 +1,249 @@
+# Voorstel fase 6: overstappen van scoutingnl 2020 (functioneel ontwerp)
+
+Status: **voorstel, nog niet gebouwd.** Datum: 22-12-2026. Bronnen: `docs/inventory.md`, de ACF-veldgroepen in het oude thema (`acf-json/`, alleen gelezen) en de code van Samen Slim Scouting 2.0.26.
+
+## 1. Doel en situatie
+
+Een site draait op het oude thema **scoutingnl 2020** (1.7.x), met ACF Pro, Timber, Plugin Update Checker en vaak de plugin *Scouting groepen Events calendar Widget*. De beheerder installeert en activeert **Samen Slim Scouting**. Daarna doorloopt de beheerder een wizard in het beheer. Die zet de gegevens en instellingen van het oude thema om, zodat de site er weer uitziet en werkt zoals voor de overstap.
+
+Als laatste, facultatieve stap stelt de wizard voor om de plugins te verwijderen die het nieuwe thema niet meer nodig heeft. Dat gebeurt alleen na een gecontroleerde check en met uitdrukkelijke toestemming per plugin.
+
+### Wijziging van de uitgangspunten
+
+Dit gaat in tegen twee vastgelegde punten:
+
+- AGENTS.md sectie 1: "Het is **niet** compatibel met bestaande inhoud van het oude thema en migreert die niet."
+- De README zegt: "Een migratiescript valt buiten dit thema."
+
+Bij akkoord op dit voorstel pas ik beide aan (zie vraag V1). AGENTS.md laat dat toe als de gebruiker het in het gesprek beslist.
+
+## 2. Waar de wizard staat
+
+1. **Melding na het activeren.** Bij `after_switch_theme` kijkt het thema of er gegevens van het oude thema zijn (zie 3, stap 0). Zo ja, dan toont het beheer een melding die je kunt wegklikken: "Deze site gebruikte het thema scoutingnl 2020. Zet de instellingen en inhoud over naar Samen Slim Scouting." De melding heeft een knop *Overstappen starten*. Beheerders met `manage_options` zien hem; andere gebruikers niet.
+2. **Menu-item *Weergave → Overstappen*.** Dit staat naast *Site-instellingen*. Het item is er alleen als er oude gegevens zijn gevonden, of als er al een overstap is gestart. Na afloop blijft de pagina bereikbaar met het verslag.
+3. **Site-instellingen.** In het diagnoseblok staat een regel "Overstap van scoutingnl 2020: niet gestart / bezig / klaar", met een link naar de wizard.
+
+De wizard is één beheerpagina met stappen onder elkaar: een stappenbalk bovenaan en per stap een kaart. Elke stap heeft twee knoppen:
+
+- **Voorbeeld** telt wat er zou veranderen en wijzigt niets.
+- **Uitvoeren** voert de stap uit.
+
+Een stap die al is uitgevoerd krijgt een vinkje en kan opnieuw worden uitgevoerd. Hij slaat dan over wat al is omgezet. Stappen lopen in pakketjes van 20 berichten tegelijk via `admin-ajax` met een nonce. Zo loopt een grote site niet vast op een time-out. Een voortgangsbalk laat zien hoe ver de stap is.
+
+## 3. De stappen
+
+De volgorde volgt de afhankelijkheden:
+
+- instellingen vóór inhoud, omdat blokken naar afbeeldingen en pagina's verwijzen;
+- kalenderitems vóór blokken, omdat het nieuwsblok en de kalender naar berichten verwijzen;
+- plugins als laatste, omdat de gegevens van ACF tot dan toe nog nodig zijn.
+
+### Stap 0: Controle en voorbereiding (alleen lezen)
+
+De wizard zoekt naar:
+
+- het oude thema in `wp_get_themes()` (themanaam "scoutingnl 2020"), en de vorige stylesheet uit de optie `theme_switched`;
+- `theme_mods_<oude-map>`;
+- de ACF-opties `options_*` uit "Site Settings";
+- postmeta `banner_*` en `slider_*`;
+- berichten van het type `kalenderitems`;
+- blokken `acf/*` in de inhoud;
+- de widgets `acf_posts_widget` en `acf_gallery_widget`;
+- Extra CSS van het oude thema;
+- de actieve plugins.
+
+Je ziet een overzicht met aantallen, bijvoorbeeld "34 pagina's met een banner, 12 kalenderitems, 9 blokken in 6 pagina's, 2 widgets", en per stap of er iets te doen is.
+
+Een verplicht vinkje: "Ik heb een back-up van de database en de bestanden gemaakt." Zonder dat vinkje zijn de knoppen *Uitvoeren* uit.
+
+De wizard waarschuwt bij multisite: alleen de huidige site wordt omgezet, en netwerkbreed geactiveerde plugins blijven buiten stap 9. Hij waarschuwt ook als het nieuwe thema niet actief is.
+
+### Stap 1: Site-instellingen
+
+De ACF-opties gaan naar `sss_settings`.
+
+| Oud (`options_…`) | Nieuw (`sss_settings`) | Omzetting |
+|---|---|---|
+| `logo`, `standaard_banner_beeld` | `logo`, `defaultBannerImage` | bijlage-ID; ontbreekt de bijlage, dan 0 |
+| `achtergrond_logo_tonen` | `showLogoBackground` | 0/1 |
+| `social_media_bronnen_kop` | `socialHeading` | tekst |
+| `social_media_bronnen` (aantal) + `_N_naam/ico/url` | `socialLinks[]` (`name`, `icon`, `url`) | Font Awesome 4/5-klassen naar FA5 Free (`fa fa-facebook` wordt `fab fa-facebook-f`); onbekende klassen blijven en komen in het verslag |
+| `copyright` | `copyright` | tekst |
+| `menu_type` | `menuType` | `menu-top`/`menu-side`; `normaal` of leeg wordt `menu-side`, zie V5 |
+| `toon_zoekico`, `zoekpagina` | `showSearchIcon`, `searchPage` | een paginalink (ID of URL) wordt een pagina-ID |
+| `notificatie_tekst`, `notificatie_link` | `notificationText`, `notificationLink` | idem |
+| `toon_mailico`, `mailadres`, `toon_belico`, `telefoonnummer` | `showMailIcon`, `mailAddress`, `showPhoneIcon`, `phoneNumber` | |
+| `hoofdkleur`, `steunkleur` | `primaryColor`, `supportColor` | onbekend wordt de standaard |
+| `pagina_niet_gevonden` | `notFoundPage` | paginalink wordt een ID; zie V6 |
+
+Alles loopt door de bestaande saniteerfunctie van `sss_settings`. Er bestaat al een `sss_settings` met eigen waarden? Dan vraagt de stap "Bestaande instellingen overschrijven?". Standaard is dat nee: alleen lege velden worden gevuld.
+
+### Stap 2: Menu's, achtergrond en Extra CSS
+
+- **Menulocaties:** uit `theme_mods_<oud>['nav_menu_locations']`: `hoofdmenu` → `main-menu` en `footermenu` → `footer-menu`. Is `hoofdmenu` leeg, dan gebruikt de stap het menu met de slug `va` of `va-footer`; zo vroeg het oude thema ze op. De menu's zelf veranderen niet.
+- **Aangepaste achtergrond:** `background_*` uit de theme mods van het oude thema.
+- **Extra CSS:** WordPress bewaart die per thema. De stap toont de CSS van het oude thema. Na een klik op *Overnemen* wordt die CSS achter de eventuele CSS van het nieuwe thema gezet, met een commentaarregel ervoor. Oude klassennamen (`gb-callout` enzovoort) worden **niet** automatisch vervangen. Het verslag noemt de regels die zulke klassen gebruiken, met de nieuwe naam uit `docs/class-mapping.md`.
+
+### Stap 3: Paginatemplates
+
+`_wp_page_template` wordt omgezet:
+
+| Oud | Nieuw |
+|---|---|
+| `home.php` | `page-templates/homepage.php` |
+| `page-sidebar.php` | `page-templates/page-sidebar.php` |
+| `page-search.php` | `page-templates/page-search.php` |
+
+Zonder deze stap vallen die pagina's terug op de gewone paginatemplate, en verdwijnen de slider, de sidebar en het zoekformulier.
+
+### Stap 4: Banner en slider per pagina
+
+De ACF-groepen in postmeta worden omgezet:
+
+- **Banner:** `banner_banner_tonen`, `banner_achtergrondbeeld`, `banner_kop` en `banner_type` (`hoog`/`laag`) gaan naar `sss_banner` (`show`, `imageId`, `heading`, `type` = `high`/`low`). Dat geldt voor pagina's en berichten.
+- **Slider:** `slider_slider_tonen`, `slider_type`, `slider_slides` met `_N_achtergrondbeeld` en `_N_kop`, en `slider_video_kop` gaan naar `sss_slider`. Dat geldt alleen voor pagina's met de homepagina-template.
+
+Een pagina die al een `sss_banner` of `sss_slider` heeft, slaat de stap over, tenzij je *overschrijven* kiest. De oude meta blijft staan (zie 5).
+
+### Stap 5: Kalenderitems
+
+- Het posttype gaat van `kalenderitems` naar `sss_event`, met `$wpdb->update` en een voorbereide query. De categorieën, tags, de uitgelichte afbeelding en de volgorde blijven hetzelfde.
+- De meta `datum` (`Ymd`) wordt `sss_event_date`. Een ongeldige datum wordt niet omgezet en komt in het verslag.
+- De URL's blijven gelijk, omdat de slug in beide thema's `kalenderitems` is. Daarna worden de permalinks opnieuw opgebouwd (`flush_rewrite_rules`).
+- Gevolg: de oude kalenderwidget-plugin vindt daarna geen items meer, want die zoekt op `kalenderitems`. Zie stap 7 en V3.
+
+### Stap 6: Blokken in de inhoud
+
+De stap doorzoekt `post_content` van pagina's, berichten, kalenderitems en herbruikbare blokken (`wp_block`). Elk `acf/*`-blok wordt het blok `sss/*`. Gewone blokken en klassieke inhoud blijven ongewijzigd.
+
+| Oud blok | Nieuw blok | Omzetting |
+|---|---|---|
+| `acf/featured-block` | `sss/featured-items` met per rij een `sss/featured-item` | `kop` → `title`; per rij `kop`, `beeld` → `imageId`, `knop` → `button`; `tekst` (HTML) → alinea's en lijsten binnenin |
+| `acf/news-block` | `sss/news-items` | `titel` (term) → `categoryId`; `news_items` → `postIds` |
+| `acf/callout-block` | `sss/callout` | `eigen_beeld` = `ja` → `useCustomImage`; `beeld` → `imageId`; `beeldenlijst` `bijl.png` → `axe`, `boei.png` → `buoy`, `gps.png` → `gps`, `haken.png` → `carabiners`, `hout.png` → `wood`, `kompas.png` → `compass`, `lamp.png` → `lamp`, `touw.png` → `rope`, `zaklamp.png` → `flashlight`, `zakmes.png` → `pocket-knife`; `titel`; `tekst` → alinea's en lijsten; `knop` → `button` |
+| `acf/two-columns-block` | `sss/two-columns` | links: `beeld`, `kop`, `tekst` (platte tekst), `knop`; rechts: `kop`, `tekst` (HTML) → alinea's, kopjes en lijsten, `knop` |
+| `acf/gmap-block` | `sss/map` | `google_map.address`, `lat`, `lng`, `zoom` (standaard 14) |
+| `acf/calendar-block` | zie V4 | gaf in het oude thema niets weer |
+
+Een knop (`tekst`, link-`url`, `kleur` `blauw`/`groen`/`zwart`) wordt `{ text, url, color: blue|green|black }`. Het `target` van de link wordt niet overgenomen, want het oude thema gebruikte het ook niet. Zo blijft het gedrag gelijk.
+
+**Hoe:**
+- De stap leest de blokdata met `parse_blocks()`, en de velden op veldsleutel uit de bekende ACF-groepen (die zijn vast). Ontbreekt de sleutel, dan op veldnaam.
+- Het nieuwe blok wordt geschreven met `serialize_block()`.
+- HTML uit een wysiwyg-veld wordt met `DOMDocument` gesplitst in `core/paragraph`, `core/list` met `core/list-item` en (alleen bij twee kolommen) `core/heading`. Andere elementen, zoals een tabel of een losse afbeelding, worden een alinea met dezelfde HTML. Het verslag meldt dat voor controle in de editor.
+- Opslaan gaat met `wp_update_post()`. Pagina's en berichten krijgen daardoor een revisie, zodat je in de editor kunt terugzetten. Kalenderitems en herbruikbare blokken hebben geen revisies; daar is de back-up de enige weg terug.
+
+Een blok dat niet om te zetten is (onbekende data of een kapotte JSON) blijft ongewijzigd staan en komt in het verslag met een link naar de pagina.
+
+**Alternatief:** de omzetting in de browser doen met de HTML-naar-blokken-omzetter van de editor (`wp.blocks.rawHandler`). Die is nauwkeuriger bij afwijkende HTML, maar dan moet de wizard alle editorscripts laden en is hij trager. Ik kies de PHP-route, omdat die eenvoudiger is en in pakketjes kan lopen.
+
+### Stap 7: Widgets
+
+- De widgetgebieden hebben in beide thema's dezelfde ID's (`sidebar-widgetarea`, `footer-widgetarea`). WordPress houdt de toewijzing bij het wisselen meestal vast. De stap controleert dat en zet zo nodig de toewijzing uit `theme_mods_<oud>` terug.
+- `acf_posts_widget-N` wordt `sss_links`:
+  - `title` blijft hetzelfde;
+  - de subtitel komt uit de optie `widget_acf_posts_widget-N_subtitel`;
+  - de lijst komt uit `widget_acf_posts_widget-N_posts` en gaat naar `items`.
+- `acf_gallery_widget-N` wordt `sss_gallery`: `title`, de subtitel, en de galerij (bijlage-ID's) gaan naar `images`.
+- De widget wordt op dezelfde plek in hetzelfde widgetgebied gezet.
+- Een widget van de kalenderwidget-plugin wordt alleen gemeld, niet automatisch vervangen. Zie V3.
+
+### Stap 8: Overige onderdelen (alleen als ze voorkomen)
+
+- **Gravity Forms:** als de plugin actief is, gaan de CSS-klassen `scoutingnl-gf-*` in de formuliervelden naar `sss-gf-*`, via de API van Gravity Forms.
+- **Oude klassen in klassieke inhoud** (bijvoorbeeld handgeschreven callouts in `div.nkh-page`): de stap laat alleen zien op welke pagina's ze staan. Het automatisch vervangen is een open vraag (V7).
+
+### Stap 9: Plugins opruimen (facultatief)
+
+Dit is de laatste stap. Hij is pas beschikbaar als stap 1 tot en met 7 klaar zijn, of bewust zijn overgeslagen. Hij vraagt per plugin toestemming. Niets is vooraf aangevinkt.
+
+| Plugin | Advies | Voorwaarde in de controle |
+|---|---|---|
+| Advanced Custom Fields (Pro) | verwijderen | Er staan geen `acf/*`-blokken meer in de inhoud; er zijn geen eigen ACF-veldgroepen (`acf-field-group`) buiten de groepen van het oude thema; er is geen actieve plugin die ACF vereist |
+| Timber (`timber-library`) | verwijderen | Er is geen ander actief thema of andere actieve plugin die Timber vereist |
+| Plugin Update Checker | verwijderen | geen |
+| Scouting groepen Events calendar Widget | verwijderen na stap 5 | De widget is niet meer in gebruik of wordt bewust vervangen (V3) |
+| Yoast SEO | **behouden** (getoond, niet aangeraden) | Het thema heeft hem niet meer nodig voor het kruimelpad, maar Yoast beheert de SEO-titels, beschrijvingen en de sitemap. Bij verwijderen gaat dat verloren |
+| Contact Form 7, Gravity Forms, andere plugins | niet getoond | Die hebben een eigen functie |
+
+**Controle per plugin:**
+- De plugin moet bestaan en mag niet netwerkbreed actief zijn.
+- Geen andere plugin mag hem vereisen. Dat volgt uit de kop "Requires Plugins" in WordPress (`WP_Plugin_Dependencies`).
+- De gebruiker moet `activate_plugins` en `delete_plugins` hebben.
+
+**Uitvoeren:**
+1. Eerst `deactivate_plugins()`.
+2. Daarna `delete_plugins()` via het bestandssysteem van WordPress.
+3. Vraagt de server FTP-gegevens om bestanden te verwijderen, dan wordt de plugin alleen gedeactiveerd. De wizard verwijst dan naar *Plugins* om hem daar te verwijderen.
+
+De gegevens van de plugins in de database blijven staan.
+
+### Afronden
+
+Het verslag toont per stap het aantal omgezette items, de overgeslagen items met de reden, en de waarschuwingen, met links naar de pagina's om te controleren. Het verslag is als tekst te kopiëren voor een supportvraag. Het bevat geen persoonsgegevens: alleen ID's, titels en aantallen.
+
+## 4. Gedrag dat voor alle stappen geldt
+
+- **Bevoegdheid:** `manage_options` voor de wizard; stap 9 ook `activate_plugins` en `delete_plugins`. Elke AJAX-aanroep heeft een nonce.
+- **Herhaalbaar:** elke stap kan opnieuw. Wat al is omgezet, wordt overgeslagen.
+- **Standaardwaarden en terugval:** onbekende of kapotte waarden vallen terug op de standaard van het thema (`green-main`, `blue-support`, `menu-top`) en komen in het verslag. Er is nooit een fatale fout.
+- **Laden:** de code van de wizard (`inc/migration/`) wordt alleen in het beheer geladen, en alleen als er oude gegevens zijn of de overstap bezig is. De voorkant van de site laadt er niets van.
+- **Teksten:** in het Nederlands en vertaalbaar; de code in het Engels.
+- **Geen externe aanroepen.**
+
+## 5. Wat niet in deze fase zit
+
+- **Oude gegevens wissen** (`options_*`, `banner_*`, `slider_*`, `datum`, widgetopties van ACF). Die blijven staan. Daardoor kun je terug naar het oude thema, al werken omgezette blokken en kalenderitems daar dan niet meer. Een opruimstap kan later, als je dat wilt.
+- **Automatisch terugdraaien.** De terugweg is de back-up, plus de revisies voor pagina's en berichten.
+- Een WP-CLI-commando, multisite in één keer, en het omzetten van plugins of instellingen van Yoast, Contact Form 7 of MetaSlider.
+
+## 6. Risico's en wat niet te verifiëren is
+
+- **Echte opslag van ACF.** De sleutels hierboven (`banner_banner_tonen`, `slider_slides_0_kop`, `widget_acf_posts_widget-2_subtitel`, de velden van een gekloonde knop) volgen uit de veldgroepen en de manier waarop ACF gewoonlijk opslaat. Ze zijn niet gecontroleerd op een echte database. Daarom leest de omzetting waar mogelijk op veldsleutel. Bevestiging is nodig op een echte site met het oude thema (zie V2).
+- **HTML uit wysiwyg-velden** kan afwijken van wat de nieuwe blokken toelaten. Zie stap 6: dat komt in het verslag, en de inhoud gaat niet verloren.
+- **Verwijderen van plugins** hangt af van de bestandsrechten op de server.
+- **Een groot aantal pagina's:** de pakketjes beperken de looptijd per aanroep, maar de totale duur is niet getest.
+
+## 7. Bouwen in deelfasen
+
+Elke deelfase levert een zip, een testplan en een testronde op.
+
+| Fase | Inhoud |
+|---|---|
+| 6.1 | Wizard-skelet, melding, menu-item, stap 0, stap 1 tot en met 3, verslag |
+| 6.2 | Stap 4 en 5 (banner, slider, kalenderitems) |
+| 6.3 | Stap 6 (blokken) |
+| 6.4 | Stap 7 en 8 (widgets, Gravity Forms, oude klassen) |
+| 6.5 | Stap 9 (plugins), README "Overstappen" herschrijven, documentatie |
+
+## 8. Vragen
+
+- **V1: Uitgangspunten aanpassen.** Mag ik AGENTS.md sectie 1 ("migreert die niet") en de README aanpassen?
+  - Ook nodig: een uitzondering op de verbodenlijst voor `inc/migration/`. De oude widgets heten `acf_posts_widget` en `acf_gallery_widget`, en de pluginlijst noemt ACF en Timber bij naam. Zonder die uitzondering faalt de controle op verboden termen.
+  - **Voorstel:** ja, met een uitzondering die alleen geldt voor `inc/migration/`. Daar mogen deze namen als gegevens staan, niet als functieaanroep (geen `get_field`).
+- **V2: Testomgeving.** Ik mag op test.scouting-collect.nl niet van thema wisselen, en daar staat het oude thema niet met gegevens. Om de wizard echt te testen is een site nodig met het oude thema, ACF Pro en Timber, en voorbeeldinhoud.
+  - **A:** jij zet een kopie van een echte site, bijvoorbeeld www.scouting-collect.nl, op een tweede testadres. Ik mag daar het oude thema activeren, testinhoud maken en de wizard draaien.
+  - **B:** jij geeft toestemming om op test.scouting-collect.nl tijdelijk het oude thema te activeren en daar oude testinhoud te maken.
+  - **C:** alleen statisch bouwen; jij test zelf.
+  - **Voorstel:** A.
+- **V3: Kalenderwidget-plugin.** Na stap 5 werkt die plugin niet meer.
+  - **A:** de widget vervangen door een blokwidget met het blok *Activiteitenkalender* (lijst van komende activiteiten). Dat ziet er anders uit dan de maandkalender.
+  - **B:** alleen melden; de beheerder kiest zelf.
+  - **C:** in dit thema een maandkalenderwidget bouwen met dezelfde markup als de plugin. Dat is een nieuwe functie en meer werk.
+  - **Voorstel:** B in fase 6, en C als je de maandkalender terug wilt.
+- **V4: Het kalenderblok `acf/calendar-block`** gaf in het oude thema niets weer.
+  - **A:** verwijderen, zodat het uiterlijk gelijk blijft.
+  - **B:** omzetten naar `sss/calendar`, zodat er een lijst verschijnt die er eerst niet was.
+  - **Voorstel:** A, met een melding in het verslag.
+- **V5: Menutype `normaal`** (de standaard in het oude thema). Dat gaf de markup van `menu-side` zonder klasse.
+  - **A:** `menu-side`, het dichtst bij wat de site toonde.
+  - **B:** `menu-top`, de terugval van het nieuwe thema.
+  - **Voorstel:** A. Dat wil ik nog vergelijken op een echte site.
+- **V6: Pagina niet gevonden.** Deze instelling werkte in het oude thema niet; de 404 toonde een willekeurige pagina.
+  - **A:** de gekozen pagina toch overnemen, zoals bedoeld.
+  - **B:** leeg laten, zodat de standaardtekst van het nieuwe thema verschijnt.
+  - **Voorstel:** A.
+- **V7: Oude klassen in klassieke inhoud en Extra CSS.**
+  - **A:** alleen melden.
+  - **B:** na een voorbeeld en een bevestiging de bekende klassen uit `docs/class-mapping.md` vervangen.
+  - **Voorstel:** A in fase 6; B later als blijkt dat het vaak voorkomt.
