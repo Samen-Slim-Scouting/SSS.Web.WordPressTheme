@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Deze plugin hoort bij het thema Samen Slim Scouting en is alleen nodig voor site
 
 De wizard staat onder *Weergave → Overstappen*. Per stap zie je eerst een voorbeeld; daarna voer je de stap uit. Vóór elke wijziging bewaart de wizard de oude waarden in een eigen back-up, zodat je elke stap, of alles, kunt terugzetten. De back-up is ook als bestand te downloaden.
 
-Versie 1.0.1 bevat de stappen site-instellingen, menu's met achtergrond en Extra CSS, en paginatemplates. De andere stappen volgen.
+Versie 1.1.0 bevat de stappen site-instellingen, menu's met achtergrond en Extra CSS, paginatemplates, banner en slider per pagina, en kalenderitems. De andere stappen volgen.
 
 Na de overstap kan de plugin weg (*Plugins → Verwijderen*). Daarbij verwijdert hij zijn back-up en zijn eigen gegevens; de instellingen en inhoud van het thema blijven staan. Download de back-up eerst als je hem wilt bewaren.
 
@@ -24,6 +24,11 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= 1.1.0 =
+* Stap 4: banner van pagina's en berichten, en slider of video van de homepagina.
+* Stap 5: kalenderitems met hun datum; de adressen blijven gelijk.
+* Stap 0 telt banners en sliders zonder de revisies van pagina's.
 
 = 1.0.1 =
 * Herstel: een gedownloade back-up bevatte soms een PHP-melding van een andere plugin en was dan niet in te lezen. Al gedownloade bestanden met zo'n melding zijn nu ook in te lezen.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Samen Slim Scouting – Overstap 1.0.1\n"
+"Project-Id-Version: Samen Slim Scouting – Overstap 1.1.0\n"
 "Report-Msgid-Bugs-To: https://samenslimscouting.nl\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Samen Slim Scouting, info@samenslimscouting.nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T11:50:20+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:05:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: samen-slim-scouting-migration\n"
@@ -167,6 +167,115 @@ msgstr ""
 #: includes/admin.php:333
 #: includes/backup.php:393
 msgid "Het back-upbestand is beschadigd."
+msgstr ""
+
+#. translators: %d: post ID.
+#: includes/step-banners.php:57
+#, php-format
+msgid "(zonder titel, ID %d)"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/step-banners.php:79
+#, php-format
+msgid "%s: het bannerbeeld bestaat niet meer in de mediabibliotheek; de banner krijgt geen beeld."
+msgstr ""
+
+#. translators: 1: page title, 2: slide number.
+#: includes/step-banners.php:109
+#, php-format
+msgid "%1$s: dia %2$d heeft geen bestaand beeld; deze dia is niet overgenomen."
+msgstr ""
+
+#: includes/step-banners.php:158
+#: includes/step-events.php:58
+#: includes/step-templates.php:76
+msgid "De back-up kon niet worden geschreven; deze stap is gestopt."
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/step-banners.php:168
+#, php-format
+msgid "%s: banner al ingesteld in het nieuwe thema, niet overschreven."
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/step-banners.php:177
+#, php-format
+msgid "%s: banner, niet getoond"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/step-banners.php:180
+#, php-format
+msgid "%s: hoge banner"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/step-banners.php:183
+#, php-format
+msgid "%s: lage banner"
+msgstr ""
+
+#. translators: %s: page title.
+#: includes/step-banners.php:205
+#, php-format
+msgid "%s: slider al ingesteld in het nieuwe thema, niet overschreven."
+msgstr ""
+
+#. translators: %s: page title.
+#: includes/step-banners.php:214
+#, php-format
+msgid "%s: video"
+msgstr ""
+
+#. translators: 1: page title, 2: number of slides.
+#: includes/step-banners.php:217
+#, php-format
+msgid "%1$s: slider met %2$d dia"
+msgid_plural "%1$s: slider met %2$d dia’s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of pages.
+#: includes/step-banners.php:223
+#, php-format
+msgid "%d pagina zonder de template Homepagina heeft nog slidergegevens; het oude thema toonde die niet, dus ze zijn niet overgenomen."
+msgid_plural "%d pagina’s zonder de template Homepagina hebben nog slidergegevens; het oude thema toonde die niet, dus ze zijn niet overgenomen."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/step-banners.php:226
+msgid "Voer ook stap 3 uit: een slider verschijnt alleen op een pagina met de template Homepagina van het nieuwe thema."
+msgstr ""
+
+#. translators: %s: title of a calendar item.
+#: includes/step-events.php:69
+#, php-format
+msgid "%s: geen datum; het item staat zonder datum in de kalender."
+msgstr ""
+
+#. translators: 1: title of a calendar item, 2: stored date.
+#: includes/step-events.php:71
+#, php-format
+msgid "%1$s: ongeldige datum \"%2$s\"; niet overgenomen."
+msgstr ""
+
+#. translators: %s: title of a calendar item.
+#: includes/step-events.php:98
+#, php-format
+msgid "%s: datum al ingesteld in het nieuwe thema, niet overschreven"
+msgstr ""
+
+#. translators: 1: title of a calendar item, 2: date.
+#: includes/step-events.php:101
+#, php-format
+msgctxt "calendar item and its date"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/step-events.php:110
+msgid "De plugin Scouting groepen Events calendar Widget toont hierna geen activiteiten meer. Stap 7 zet zijn widget om naar de widget Maandkalender van het thema."
 msgstr ""
 
 #: includes/step-menus.php:22
@@ -369,10 +478,6 @@ msgstr ""
 msgid "Pagina met zoekformulier"
 msgstr ""
 
-#: includes/step-templates.php:76
-msgid "De back-up kon niet worden geschreven; deze stap is gestopt."
-msgstr ""
-
 #. translators: 1: page title, 2: name of a page template.
 #: includes/step-templates.php:84
 #, php-format
@@ -408,20 +513,26 @@ msgid "Banner en slider per pagina"
 msgstr ""
 
 #: includes/steps.php:44
-#: includes/steps.php:50
-#: includes/steps.php:56
-#: includes/steps.php:62
-#: includes/steps.php:68
-#: includes/steps.php:74
-msgid "Volgt in een volgende versie van de plugin."
+msgid "De banner van pagina’s en berichten, en de slider of video van de homepagina."
 msgstr ""
 
 #: includes/steps.php:49
 msgid "Kalenderitems"
 msgstr ""
 
+#: includes/steps.php:50
+msgid "De kalenderitems van het oude thema worden kalenderitems van dit thema, met hun datum. De adressen blijven gelijk."
+msgstr ""
+
 #: includes/steps.php:55
 msgid "Blokken in de inhoud"
+msgstr ""
+
+#: includes/steps.php:56
+#: includes/steps.php:62
+#: includes/steps.php:68
+#: includes/steps.php:74
+msgid "Volgt in een volgende versie van de plugin."
 msgstr ""
 
 #: includes/steps.php:61

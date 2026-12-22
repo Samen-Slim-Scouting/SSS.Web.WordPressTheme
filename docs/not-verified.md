@@ -159,6 +159,14 @@ Gelezen en statisch gecontroleerd (php -l, PHPCS, ESLint, Stylelint, pakketcontr
 - **Downloaden van de back-up (1.0.1):** het weggooien van eerdere uitvoer werkt alleen als PHP die uitvoer nog in een buffer had. Zonder buffer zijn de headers dan al verstuurd en komt de melding toch in het bestand; het inlezen vangt dat op.
 - **Grote sites:** stap 3 behandelt hoogstens 2000 pagina's per keer; groter is niet geprobeerd.
 
+## Fase 6.2 (overstap-plugin 1.1.0, stap 4 en 5)
+
+Gelezen en statisch gecontroleerd; de omzetting is buiten WordPress getest met vervangers voor de WordPress-functies.
+
+- **Opslag van ACF:** de sleutels `banner_*`, `slider_*` en `slider_slides_N_*`, een beeld als bijlage-ID en de datum `datum` als `Ymd` zijn afgeleid uit de velddefinities (`acf-json`) van het oude thema. De testsite heeft alleen een slider op de homepagina; banners en kalenderitems in het oude formaat moeten voor de test worden gemaakt (zie het testplan).
+- **Kalenderitems:** het wisselen van het posttype met `$wpdb->update`, het opnieuw opbouwen van de permalinks en het terugzetten. Een kalenderitem dat in de prullenbak of als concept staat, gaat ook mee.
+- **Grote sites:** hoogstens 2000 pagina's, berichten of kalenderitems per keer.
+
 ## Stand bij de oplevering (2.0.26)
 
 Getest op test.scouting-collect.nl (WordPress 7.2, PHP 8.3, met Yoast SEO actief) volgens de testplannen van fase 1 tot en met 5.2; de uitkomsten staan in de testrapporten. Nog niet gezien of getest:

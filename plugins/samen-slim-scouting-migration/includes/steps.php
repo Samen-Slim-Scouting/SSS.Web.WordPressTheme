@@ -41,14 +41,14 @@ function sss_migration_steps(): array {
 		'banners'   => array(
 			'number'      => 4,
 			'title'       => __( 'Banner en slider per pagina', 'samen-slim-scouting-migration' ),
-			'description' => __( 'Volgt in een volgende versie van de plugin.', 'samen-slim-scouting-migration' ),
-			'callback'    => '',
+			'description' => __( 'De banner van pagina’s en berichten, en de slider of video van de homepagina.', 'samen-slim-scouting-migration' ),
+			'callback'    => 'sss_migration_step_banners',
 		),
 		'events'    => array(
 			'number'      => 5,
 			'title'       => __( 'Kalenderitems', 'samen-slim-scouting-migration' ),
-			'description' => __( 'Volgt in een volgende versie van de plugin.', 'samen-slim-scouting-migration' ),
-			'callback'    => '',
+			'description' => __( 'De kalenderitems van het oude thema worden kalenderitems van dit thema, met hun datum. De adressen blijven gelijk.', 'samen-slim-scouting-migration' ),
+			'callback'    => 'sss_migration_step_events',
 		),
 		'blocks'    => array(
 			'number'      => 6,
@@ -225,8 +225,8 @@ function sss_migration_scan(): array {
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- read-only counts for the overview.
 	$counts = array(
 		'settings'  => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'options_' ) . '%' ) ),
-		'banners'   => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", 'banner_banner_tonen', '1' ) ),
-		'sliders'   => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", 'slider_slider_tonen', '1' ) ),
+		'banners'   => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT pm.post_id) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND pm.meta_value = %s AND p.post_type IN ('post','page')", 'banner_banner_tonen', '1' ) ),
+		'sliders'   => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT pm.post_id) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND pm.meta_value = %s AND p.post_type = 'page'", 'slider_slider_tonen', '1' ) ),
 		'events'    => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = %s", 'kalenderitems' ) ),
 		'blocks'    => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type IN ('post','page','kalenderitems','wp_block')", $like_acf ) ),
 		'templates' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_wp_page_template' AND pm.meta_value IN (%s, %s, %s) AND p.post_type = 'page'", $templates[0], $templates[1], $templates[2] ) ),

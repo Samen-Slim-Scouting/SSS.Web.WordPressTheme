@@ -69,7 +69,7 @@ In de blokeditor staan de blokken van het thema onder **Samen Slim Scouting**:
 
 ## Overstappen van scoutingnl 2020
 
-Staat het oude thema scoutingnl 2020 op de site, dan installeert en activeert dit thema bij het activeren de plugin **Samen Slim Scouting – Overstap**. Die zet met een wizard (*Weergave → Overstappen*) de gegevens en instellingen om, met een eigen back-up en herstel. De wizard is nog in aanbouw (fase 6): versie 1.0.0 doet de site-instellingen, de menu's met achtergrond en Extra CSS, en de paginatemplates. Lukt automatisch installeren niet, dan toont het thema een melding met wat je kunt doen. Staat het oude thema er niet, dan gebeurt er niets. Deze tekst wordt aan het einde van fase 6 herschreven.
+Staat het oude thema scoutingnl 2020 op de site, dan installeert en activeert dit thema bij het activeren de plugin **Samen Slim Scouting – Overstap**. Die zet met een wizard (*Weergave → Overstappen*) de gegevens en instellingen om, met een eigen back-up en herstel. De wizard is nog in aanbouw (fase 6): versie 1.1.0 doet de site-instellingen, de menu's met achtergrond en Extra CSS, de paginatemplates, de banner en slider per pagina, en de kalenderitems. Lukt automatisch installeren niet, dan toont het thema een melding met wat je kunt doen. Staat het oude thema er niet, dan gebeurt er niets. Deze tekst wordt aan het einde van fase 6 herschreven.
 
 Wat gelijk blijft: het uiterlijk, de kleurcombinaties, de menutypen, de instellingen en dezelfde zes blokken.
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.32 (22-12-2026)
+
+### Fase 6.2: overstap-plugin 1.1.0, stap 4 en 5
+
+- Het thema bevat nu de overstap-plugin 1.1.0, met twee nieuwe stappen:
+  - **Stap 4, banner en slider:** de banner van pagina's en berichten (tonen, beeld, kop, hoog of laag) en de slider of video van de homepagina (dia's met beeld en kop, videokop) gaan naar de banner en slider van dit thema. Een dia of banner met een beeld dat niet meer in de mediabibliotheek staat, krijgt een waarschuwing. Slidergegevens op een pagina zonder de template *Homepagina* worden niet overgenomen: het oude thema toonde die ook niet.
+  - **Stap 5, kalenderitems:** de kalenderitems van het oude thema worden kalenderitems van dit thema, met hun datum. Categorieën, tags, uitgelichte afbeelding en adressen blijven gelijk. Een ontbrekende of ongeldige datum komt in het verslag.
+- Stap 0 telde bij banners en sliders ook de revisies van pagina's mee (bijvoorbeeld 30 sliders op de testsite); die tellen nu niet meer.
+- Een site waarop de plugin al staat, werkt hem bij met `samen-slim-scouting-migration.zip` (*Vervang huidige door geüploade*).
+
 ## 2.0.31 (22-12-2026)
 
 ### Fase 6.1.2: herstel back-up downloaden (plugin 1.0.1)
