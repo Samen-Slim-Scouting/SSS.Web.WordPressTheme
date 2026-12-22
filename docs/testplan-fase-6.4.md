@@ -19,7 +19,7 @@ Leg vooraf vast: de wizardtoestand, de indeling van de widgetgebieden (*Weergave
 De widgets van het oude thema bestaan alleen met het oude thema en ACF Pro actief.
 
 1. Activeer ACF Pro en daarna het thema scoutingnl 2020.
-2. Zet onder *Weergave → Widgets*:
+2. Zet onder *Weergave → Widgets* (maak je ze via de REST API, gebruik dan het widgetnummer dat WordPress toekent, niet −1):
    - in *Sidebar widgets*, onderaan: *ACF Pagina's en berichten Widget* met titel "Test links", subtitel "Handige pagina's" en twee pagina's;
    - in *Footer widgets*, bovenaan: *ACF Gallery Widget* met titel "Test galerij", subtitel "Foto's" en twee afbeeldingen;
    - in *Sidebar widgets*, onderaan: de widget van *Scouting groepen Events calendar Widget* met titel "Test agenda".
@@ -35,7 +35,7 @@ De widgets van het oude thema bestaan alleen met het oude thema en ACF Pro actie
 1. Klik bij stap 7 op **Voorbeeld**.
    **Je ziet:** "Widget "Test links" wordt de widget Links in Sidebar-widgets", "Widget "Test galerij" wordt de widget Galerij in Footer-widgets", "Widget "Test agenda" wordt de widget Maandkalender in Sidebar-widgets", en eventueel oudere widgets van de site. Er is niets gewijzigd.
 2. Klik op **Uitvoeren**.
-   **Je ziet:** onder *Weergave → Widgets* de widgets *Links*, *Galerij* en *Maandkalender* op de plekken van de oude widgets, met dezelfde titel, subtitel, pagina's en afbeeldingen; *Maandkalender* zonder titel. Op de site: de links in de sidebar, de galerij in de footer en de maandkalender.
+   **Je ziet:** onder *Weergave → Widgets* de widgets *Links*, *Galerij* en *Maandkalender* op de plekken van de oude widgets, met dezelfde titel, subtitel, pagina's en afbeeldingen; *Maandkalender* zonder titel. Op de site: de links in de sidebar, de galerij in de footer en de maandkalender. Zolang de kalenderwidget-plugin actief is, zet WordPress de oude kalenderwidget zelf bij *Inactieve widgets*; op de site is hij niet te zien.
 3. Voer stap 7 opnieuw uit.
    **Je ziet:** "Om te zetten of omgezet: 0" met de widgets bij *Overgeslagen*; er komen geen dubbele widgets bij.
 4. Klik op **Deze stap terugzetten**.
