@@ -20,6 +20,8 @@ Een WordPress-thema voor scoutinggroepen, aangeboden door [Samen Slim Scouting](
 | `docs/contrast.md`, `docs/external-calls.md` | Kleurcontrast per kleur, en de aanroepen naar andere servers |
 | `tools/` | Scripts voor bouwen, controleren, zippen en de release |
 | `.github/workflows/release.yml` | De workflow die bij een nieuwe versie de release maakt |
+| `.github/workflows/ci.yml` | Controleert elke pull request en zoekt elke maandag naar bekende kwetsbaarheden in de afhankelijkheden (`npm audit`, `composer audit`) |
+| `.github/dependabot.yml` | Wekelijkse pull requests voor nieuwe versies van de npm- en Composer-pakketten en de GitHub Actions |
 | `AGENTS.md` | Werkafspraken voor iedereen die het thema wijzigt, mens of AI-agent |
 
 ## Ontwikkelen

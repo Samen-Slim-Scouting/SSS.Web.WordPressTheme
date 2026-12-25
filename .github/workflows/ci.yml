@@ -1,0 +1,89 @@
+# Checks pull requests (including those of Dependabot) and audits the
+# dependencies for known vulnerabilities.
+#
+# - checks: on every pull request, the same lint, build and checks as the
+#   release workflow, so a pull request is known to pass before it reaches
+#   main. It never makes a release.
+# - audit: npm audit and composer audit, on pull requests, on pushes to main
+#   and every Monday, so a new advisory for an existing dependency shows up
+#   without a code change.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: Install
+        run: |
+          npm ci
+          composer install --no-interaction --no-progress
+
+      - name: Versions
+        run: node tools/release-info.mjs
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build zips
+        run: |
+          npm run zip --workspace plugins/samen-slim-scouting-migration
+          npm run zip:release --workspace themes/samen-slim-scouting
+
+      - name: Package and class checks
+        run: npm run check
+
+      - name: PHP coding standards
+        run: vendor/bin/phpcs -q
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: npm audit
+        run: npm audit
+
+      - name: composer audit
+        if: ${{ !cancelled() }}
+        run: composer audit --locked --abandoned=report
