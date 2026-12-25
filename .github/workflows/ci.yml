@@ -6,7 +6,8 @@
 #   main. It never makes a release.
 # - audit: npm audit and composer audit, on pull requests, on pushes to main
 #   and every Monday, so a new advisory for an existing dependency shows up
-#   without a code change.
+#   without a code change. composer.lock is not in git: the Composer audit
+#   checks what a fresh install resolves.
 name: CI
 
 on:
@@ -84,6 +85,10 @@ jobs:
       - name: npm audit
         run: npm audit
 
+      # composer.lock is not in git, so audit what an install resolves today,
+      # the same packages the release workflow installs.
       - name: composer audit
         if: ${{ !cancelled() }}
-        run: composer audit --locked --abandoned=report
+        run: |
+          composer install --no-interaction --no-progress
+          composer audit --abandoned=report
