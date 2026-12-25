@@ -2,7 +2,7 @@
 // The order follows the original theme: Bootstrap first, then colours,
 // base styles, components and layout.
 
-@use "bootstrap/dist/css/bootstrap-reboot";
+@use "vendor/bootstrap-reboot";
 @use "vendor/bootstrap";
 @use "components/colors";
 @use "base/fonts";

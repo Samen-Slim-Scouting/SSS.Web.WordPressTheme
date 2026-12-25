@@ -1,5 +1,9 @@
 # Changelog
 
+## Nog niet uitgebracht
+
+- Het npm-pakket `bootstrap` is geen bouwafhankelijkheid meer, en daarmee ook jQuery en popper.js niet. Bootstrap Reboot 4.2.1 staat nu met zijn MIT-licentiekop in het thema, als `src/scss/vendor/_bootstrap-reboot.scss`. Geen wijzigingen in het uiterlijk of de werking van de site.
+
 ## 2.1.2 (22-12-2026)
 
 - Het kernblok Details heeft een eigen opmaak: een dunne lijn boven elk blok, wat ruimte, een vette samenvatting en alinea's dicht onder de samenvatting. Een rij details-blokken leest zo als een lijst met vragen. Op de site en in de editor.
