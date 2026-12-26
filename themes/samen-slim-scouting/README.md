@@ -17,8 +17,8 @@ Een WordPress-thema voor scoutinggroepen, aangeboden door [Samen Slim Scouting](
 
 ## Eisen
 
-- WordPress 7.0 of hoger.
-- PHP 8.0 of hoger.
+- WordPress 7.2 of hoger.
+- PHP 8.3 of hoger.
 
 Bij een te oude versie laadt het thema niet en toont het een melding in het beheer.
 

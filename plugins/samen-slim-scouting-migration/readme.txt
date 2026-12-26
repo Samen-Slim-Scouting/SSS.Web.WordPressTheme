@@ -1,8 +1,8 @@
 === Samen Slim Scouting – Overstap ===
 Contributors: samenslimscouting
-Requires at least: 7.0
+Requires at least: 7.2
 Tested up to: 7.2
-Requires PHP: 8.0
+Requires PHP: 8.3
 Stable tag: 1.4.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -34,6 +34,9 @@ De plugin doet geen aanroepen naar andere servers.
 Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
+
+= Nog niet uitgebracht =
+* Vereist nu WordPress 7.2 en PHP 8.3 (was WordPress 7.0 en PHP 8.0).
 
 = 1.4.3 =
 * Wizard: tijdens Voorbeeld, Uitvoeren, Terugzetten en het versturen van een formulier (back-up inlezen of verwijderen, plugins opruimen) staat er een draaiend wieltje bij. Een tweede klik op een formulier wordt genegeerd zolang het bezig is. Met "Beweging beperken" in het systeem draait het wieltje niet.

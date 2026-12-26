@@ -10,14 +10,14 @@ Dit bestand geldt voor iedere wijziging in deze repository, groot of klein, door
 - De aparte plugin **Samen Slim Scouting – Overstap** (`plugins/samen-slim-scouting-migration/`) zet de gegevens en instellingen van het oude thema om met een wizard (*Weergave → Overstappen*), met een eigen back-up en herstel. Na de overstap kan de plugin weg.
 - **De plugin is facultatief; het thema hangt er niet van af.** Het thema bevat de plugin als zip (gebouwd, niet in git) en installeert en activeert hem alleen als het oude thema scoutingnl 2020 op de site staat. Naamgeving plugin: map en tekstdomein `samen-slim-scouting-migration`, PHP-voorvoegsel `sss_migration_`, verder dezelfde regels als het thema (sectie 3, 7 en 8).
 - Naamgeving thema: themanaam `Samen Slim Scouting`, map en tekstdomein `samen-slim-scouting`, blokken-namespace `sss`, PHP-voorvoegsel `sss_`.
-- Minimaal **PHP 8.0** en **WordPress 7.0**. Schrijf geen code voor oudere versies. Bij een te oude versie toont het thema een duidelijke melding in het beheer in plaats van een fatale fout.
+- Minimaal **PHP 8.3** en **WordPress 7.2**. Schrijf geen code voor oudere versies. Bij een te oude versie toont het thema een duidelijke melding in het beheer in plaats van een fatale fout.
 - De repository is **publiek**: https://github.com/Samen-Slim-Scouting/SSS.Web.WordPressTheme. Sites met het thema halen hun updates uit de releases van deze repository.
 
 ## 2. Werkwijze
 
 1. **Draai of host geen WordPress op de ontwikkelmachine.** Geen Docker, `wp-env`, WordPress Playground, LocalWP, XAMPP, databases of WP-CLI tegen een site. Testen gebeurt op een testsite (sectie 8.1).
 2. **Statisch controleren** vóór elke oplevering:
-   - `php -l` en PHPCS met WordPress Coding Standards en PHPCompatibilityWP (`8.0-`);
+   - `php -l` en PHPCS met WordPress Coding Standards en PHPCompatibilityWP (`8.3-`);
    - ESLint, Stylelint, Sass-compilatie zonder waarschuwingen, en `npm run build`;
    - `npm run check`: de pakketcontrole, de validatie van elk `block.json`, de klassencontrole (`tools/check-classes.mjs`) en de verbodenlijst (sectie 8);
    - `node tools/release-info.mjs` bij een versiewijziging.

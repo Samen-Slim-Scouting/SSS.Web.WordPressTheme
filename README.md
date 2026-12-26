@@ -4,7 +4,7 @@ Een WordPress-thema voor scoutinggroepen, aangeboden door [Samen Slim Scouting](
 
 - **Downloaden:** `samen-slim-scouting.zip` bij de [nieuwste release](https://github.com/Samen-Slim-Scouting/SSS.Web.WordPressTheme/releases/latest). Neem die bijlage, niet de "Source code"-zip.
 - **Handleiding:** [docs/handleiding.md](docs/handleiding.md): installeren, inrichten, alle instellingen, blokken, kalender, widgets, updates en overstappen van scoutingnl 2020.
-- **Eisen:** WordPress 7.0 of hoger, PHP 8.0 of hoger.
+- **Eisen:** WordPress 7.2 of hoger, PHP 8.3 of hoger.
 - **Ondersteuning:** info@samenslimscouting.nl, of een [issue](https://github.com/Samen-Slim-Scouting/SSS.Web.WordPressTheme/issues).
 
 ## Wat er in deze repository staat
@@ -26,7 +26,7 @@ Een WordPress-thema voor scoutinggroepen, aangeboden door [Samen Slim Scouting](
 
 ## Ontwikkelen
 
-Nodig: Node 24 of hoger met npm, en voor de PHP-controles PHP 8.0 of hoger met Composer. Een WordPress-site is niet nodig om te bouwen.
+Nodig: Node 24 of hoger met npm, en voor de PHP-controles PHP 8.3 of hoger met Composer. Een WordPress-site is niet nodig om te bouwen.
 
 ```sh
 npm install                   # dev-afhankelijkheden (npm-workspaces)
@@ -35,7 +35,7 @@ composer install              # PHPCS met WordPress Coding Standards en PHPCompa
 npm run build                 # bouwt CSS, JS, blokken en vendorbestanden
 npm run lint                  # ESLint en Stylelint
 npm run check                 # pakketcontrole en klassencontrole (na de build)
-vendor/bin/phpcs              # PHP-codestandaarden en PHP 8.0-compatibiliteit
+vendor/bin/phpcs              # PHP-codestandaarden en PHP 8.3-compatibiliteit
 composer pot                  # vertaalsjabloon van het thema
 composer pot:migration        # vertaalsjabloon van de overstap-plugin
 npm run zip                   # zips in dist/: samen-slim-scouting.zip en samen-slim-scouting-migration.zip

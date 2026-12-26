@@ -2,7 +2,9 @@
  * Release check for the GitHub workflow (and for use by hand): reads the
  * version of the theme and of the migration plugin from every place it is
  * kept, fails when the places differ or when the changelog has no section
- * for the theme version, and writes the release notes.
+ * for the theme version, and writes the release notes. The notes end with
+ * a hidden line with the required WordPress and PHP versions of the theme,
+ * which the updater of the theme reads (inc/updater.php).
  *
  * Usage: node tools/release-info.mjs [--notes=<file>]
  * Prints "version=x.y.z" and "plugin=x.y.z"; in GitHub Actions these lines
@@ -22,15 +24,16 @@ const errors = [];
 /**
  * Checks that every place holds the same version.
  *
- * @param {string}                 name   Name for the messages.
- * @param {Record<string, string>} places Place => version found there.
+ * @param {string}                 name    Name for the messages.
+ * @param {Record<string, string>} places  Place => version found there.
+ * @param {RegExp}                 pattern Form of the version; x.y.z by default.
  * @return {string} The version.
  */
-function same( name, places ) {
+function same( name, places, pattern = /^\d+\.\d+\.\d+$/ ) {
 	const versions = new Set( Object.values( places ) );
 	const version = Object.values( places )[ 0 ];
-	if ( versions.size !== 1 || ! /^\d+\.\d+\.\d+$/.test( version ) ) {
-		errors.push( `${ name }: versions differ or are not x.y.z: ${ JSON.stringify( places ) }` );
+	if ( versions.size !== 1 || ! pattern.test( version ) ) {
+		errors.push( `${ name }: versions differ or have the wrong form: ${ JSON.stringify( places ) }` );
 	}
 	return version;
 }
@@ -41,6 +44,29 @@ const version = same( 'theme', {
 	'inc/assets.php': find( read( join( theme, 'inc', 'assets.php' ) ), /'(\d+\.\d+\.\d+)'/ ),
 	'package.json': JSON.parse( read( join( theme, 'package.json' ) ) ).version,
 } );
+
+// The required WordPress and PHP versions (x.y) of the theme.
+const style = read( join( theme, 'style.css' ) );
+const readme = read( join( theme, 'readme.txt' ) );
+const functions = read( join( theme, 'functions.php' ) );
+const requiresWp = same(
+	'required WordPress version',
+	{
+		'style.css': find( style, /^Requires at least:\s*(\S+)/m ),
+		'readme.txt': find( readme, /^Requires at least:\s*(\S+)/m ),
+		'functions.php': find( functions, /SSS_MIN_WP',\s*'([^']+)'/ ),
+	},
+	/^\d+\.\d+$/
+);
+const requiresPhp = same(
+	'required PHP version',
+	{
+		'style.css': find( style, /^Requires PHP:\s*(\S+)/m ),
+		'readme.txt': find( readme, /^Requires PHP:\s*(\S+)/m ),
+		'functions.php': find( functions, /SSS_MIN_PHP',\s*'([^']+)'/ ),
+	},
+	/^\d+\.\d+$/
+);
 
 const main = read( join( plugin, 'samen-slim-scouting-migration.php' ) );
 const pluginVersion = same( 'plugin', {
@@ -72,7 +98,7 @@ const notesArg = process.argv.find( ( a ) => a.startsWith( '--notes=' ) );
 if ( notesArg ) {
 	const file = resolve( notesArg.slice( 8 ) );
 	mkdirSync( dirname( file ), { recursive: true } );
-	writeFileSync( file, `${ notes }\n\nOverstap-plugin: ${ pluginVersion } (bijlage samen-slim-scouting-migration.zip; sites die de plugin al hebben, werken hem met de hand bij).\n` );
+	writeFileSync( file, `${ notes }\n\nOverstap-plugin: ${ pluginVersion } (bijlage samen-slim-scouting-migration.zip; sites die de plugin al hebben, werken hem met de hand bij).\n\n<!-- sss-requires wp=${ requiresWp } php=${ requiresPhp } -->\n` );
 }
 
 const output = `version=${ version }\nplugin=${ pluginVersion }\n`;

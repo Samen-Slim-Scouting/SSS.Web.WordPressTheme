@@ -63,7 +63,7 @@ Wat er per versie veranderde, staat in de [CHANGELOG](../themes/samen-slim-scout
 | D5 Bibliotheken | Geen jQuery, Bootstrap-JS of bxSlider; eigen kleine scripts. Van Bootstrap 4.2.1 alleen een uitgeklede CSS-build (Reboot, raster en een paar hulpklassen), zodat de marges van alle inhoud gelijk blijven. |
 | D6 Namen | Themanaam "Samen Slim Scouting", map en tekstdomein `samen-slim-scouting`, blokken `sss/…`, PHP-voorvoegsel `sss_`. Kalenderitems als posttype `sss_event`, met het oude adres `/kalenderitems/`. |
 | D7 Herkomst | Afbeeldingen, video en het lettertype UrbanJungle uit het oude thema, met bronvermelding in `ATTRIBUTION.md`; alle code opnieuw geschreven. |
-| D8 Versies | PHP 8.0 en WordPress 7.0 als minimum. |
+| D8 Versies | PHP 8.0 en WordPress 7.0 als minimum; in december 2026 verhoogd naar PHP 8.3 (de oudste PHP-versie met beveiligingsupdates) en WordPress 7.2. |
 | D9 Ondersteuning | info@samenslimscouting.nl; de footerregel "Thema door Samen Slim Scouting" standaard aan en uit te zetten. |
 
 De vragen V1 tot en met V10 gingen onder meer over:
@@ -101,7 +101,7 @@ De vragen V1 tot en met V10 gingen onder meer over:
 
 Op de ontwikkelmachine, zonder WordPress:
 
-- `php -l` op elk PHP-bestand, en PHPCS met de WordPress Coding Standards en PHPCompatibilityWP (PHP 8.0 en hoger);
+- `php -l` op elk PHP-bestand, en PHPCS met de WordPress Coding Standards en PHPCompatibilityWP (PHP 8.3 en hoger);
 - ESLint en Stylelint (via `@wordpress/scripts`), Sass-compilatie zonder waarschuwingen, en `wp-scripts build`;
 - de pakketcontrole (`tools/check-theme.mjs`, `tools/check-plugin.mjs`):
   - de themakop en `block.json` (apiVersion 3);

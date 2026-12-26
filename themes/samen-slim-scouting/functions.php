@@ -16,8 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSS_MIN_PHP', '8.0' );
-define( 'SSS_MIN_WP', '7.0' );
+define( 'SSS_MIN_PHP', '8.3' );
+define( 'SSS_MIN_WP', '7.2' );
 
 if ( version_compare( PHP_VERSION, SSS_MIN_PHP, '<' ) || version_compare( get_bloginfo( 'version' ), SSS_MIN_WP, '<' ) ) {
 	add_action( 'admin_notices', 'sss_version_notice' );

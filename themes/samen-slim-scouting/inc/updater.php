@@ -6,6 +6,11 @@
  * "Updates via GitHub" off, with the constant SSS_DISABLE_GITHUB_UPDATES set
  * to true, or when the filter sss_updater_repo returns the placeholder.
  *
+ * The release notes end with a hidden line with the required WordPress and
+ * PHP versions of the release (written by tools/release-info.mjs). WordPress
+ * gets them as requires and requires_php, so a site that is too old sees the
+ * update as not compatible and does not install it automatically.
+ *
  * @package   Samen_Slim_Scouting
  * @author    Samen Slim Scouting
  * @copyright 2026 Samen Slim Scouting B.V.
@@ -50,7 +55,7 @@ function sss_updater_status(): string {
  * The latest release, cached for 12 hours (also when it failed, so GitHub
  * is asked at most twice a day).
  *
- * @return array{version: string, package: string, url: string}|null
+ * @return array{version: string, package: string, url: string, requires: string, requires_php: string}|null
  */
 function sss_updater_release(): ?array {
 	$cached = get_site_transient( SSS_UPDATER_TRANSIENT );
@@ -68,7 +73,7 @@ function sss_updater_release(): ?array {
  * Asks GitHub for the latest release and checks every value it uses.
  *
  * @param string $repo Owner/name.
- * @return array{version: string, package: string, url: string}|null Null on any error or without the asset.
+ * @return array{version: string, package: string, url: string, requires: string, requires_php: string}|null Null on any error or without the asset.
  */
 function sss_updater_fetch( string $repo ): ?array {
 	$response = wp_remote_get(
@@ -106,12 +111,18 @@ function sss_updater_fetch( string $repo ): ?array {
 		return null;
 	}
 
+	// Releases before this line existed have none: no requirements then.
+	$body     = is_string( $data['body'] ?? null ) ? $data['body'] : '';
+	$requires = preg_match( '/<!-- sss-requires wp=(\d+\.\d+(?:\.\d+)?) php=(\d+\.\d+(?:\.\d+)?) -->/', $body, $match ) ? $match : array( '', '', '' );
+
 	$page = is_string( $data['html_url'] ?? null ) && str_starts_with( $data['html_url'], 'https://github.com/' . $repo . '/' ) ? esc_url_raw( $data['html_url'] ) : '';
 
 	return array(
-		'version' => $version,
-		'package' => $package,
-		'url'     => '' !== $page ? $page : 'https://github.com/' . $repo . '/releases',
+		'version'      => $version,
+		'package'      => $package,
+		'url'          => '' !== $page ? $page : 'https://github.com/' . $repo . '/releases',
+		'requires'     => $requires[1],
+		'requires_php' => $requires[2],
 	);
 }
 
@@ -141,6 +152,12 @@ function sss_updater_check( $transient ) {
 			'url'         => $release['url'],
 			'package'     => $release['package'],
 		);
+		// Cached releases from before this change have no requirements.
+		foreach ( array( 'requires', 'requires_php' ) as $key ) {
+			if ( ! empty( $release[ $key ] ) ) {
+				$transient->response[ $theme ][ $key ] = $release[ $key ];
+			}
+		}
 	}
 
 	return $transient;

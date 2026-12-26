@@ -7,7 +7,7 @@ Zo komt een nieuwe versie van het thema bij de sites die het gebruiken. De workf
 Bij elke push naar `main` (en met de hand via *Actions → Release → Run workflow*):
 
 1. Hij installeert de afhankelijkheden (`npm ci`, `composer install`).
-2. Hij controleert met `node tools/release-info.mjs` of de versie van het thema en die van de plugin overal gelijk zijn, en of de CHANGELOG een kop voor de themaversie heeft. Hij schrijft daarbij ook de releasetekst.
+2. Hij controleert met `node tools/release-info.mjs` of de versie van het thema en die van de plugin overal gelijk zijn, en of de CHANGELOG een kop voor de themaversie heeft. Hij controleert ook of de vereiste WordPress- en PHP-versie in `style.css`, `readme.txt` en `functions.php` gelijk zijn. Hij schrijft daarbij ook de releasetekst; die eindigt met een onzichtbare regel `<!-- sss-requires wp=… php=… -->`, die de updater van het thema leest. Haal die regel niet weg als je de releasetekst op GitHub bewerkt.
 3. Hij draait `npm run lint`, bouwt beide zips, en draait daarna `npm run check` en PHPCS.
 4. Bestaat de tag `v<versie>` nog niet, dan maakt hij die tag en een release:
    - titel: de versie;

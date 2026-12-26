@@ -47,8 +47,8 @@ Het thema gebruikt geen ACF, Timber, Yoast SEO of andere plugins, en werkt wel s
 
 ## 2. Eisen
 
-- WordPress 7.0 of hoger.
-- PHP 8.0 of hoger.
+- WordPress 7.2 of hoger.
+- PHP 8.3 of hoger.
 
 Is een van beide te oud, dan laadt het thema niet. Het toont dan in het beheer een melding met de versie die nodig is. De site valt terug op de weergave van WordPress zelf; er gaat niets verloren.
 
@@ -295,6 +295,8 @@ Advies: kies voor de **steunkleur** (de menu-links) blauw, paars of rood. Groen,
 Het thema vraagt GitHub hoogstens twee keer per dag of er een nieuwe versie is in de repository <https://github.com/Samen-Slim-Scouting/SSS.Web.WordPressTheme>. Dat gebeurt alleen tijdens de gewone updatecontrole van WordPress (in het beheer of via WP-Cron), nooit bij een bezoek aan de site. Een nieuwe versie verschijnt onder *Dashboard → Updates* en bij *Weergave → Thema's*. Klik op *Bijwerken*. Je instellingen en inhoud blijven staan.
 
 Het thema gebruikt alleen een gepubliceerde release met de bijlage `samen-slim-scouting.zip`. Concepten en pre-releases slaat het over.
+
+Elke release vermeldt welke versies van WordPress en PHP hij nodig heeft. Is de site daarvoor te oud, dan meldt WordPress dat bij de update en installeert het de update niet automatisch. Werk dan eerst WordPress of PHP bij (PHP via je hostingpartij).
 
 ### Eerste keer
 

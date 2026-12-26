@@ -2,6 +2,9 @@
 
 ## Nog niet uitgebracht
 
+- **Het thema vereist nu WordPress 7.2 en PHP 8.3** (was WordPress 7.0 en PHP 8.0). PHP 8.3 is vanaf januari 2027 de oudste PHP-versie met beveiligingsupdates. Is de site te oud, dan laadt het thema niet en toont het een melding in het beheer. De overstap-plugin vereist dezelfde versies.
+- De updater geeft de vereiste WordPress- en PHP-versie van een nieuwe release door aan WordPress. Een site die te oud is, ziet de update als niet geschikt en installeert hem niet automatisch. De release-workflow zet die versies als onzichtbare regel in de releasetekst.
+
 - Het npm-pakket `bootstrap` is geen bouwafhankelijkheid meer, en daarmee ook jQuery en popper.js niet. Bootstrap Reboot 4.2.1 staat nu met zijn MIT-licentiekop in het thema, als `src/scss/vendor/_bootstrap-reboot.scss`. Geen wijzigingen in het uiterlijk of de werking van de site.
 
 ## 2.1.2 (22-12-2026)
