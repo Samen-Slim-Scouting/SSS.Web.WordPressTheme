@@ -1,6 +1,6 @@
 {
 	"name": "samen-slim-scouting-migration",
-	"version": "1.4.3",
+	"version": "1.4.4",
 	"private": true,
 	"description": "Migration from the scoutingnl 2020 theme to the Samen Slim Scouting theme.",
 	"license": "GPL-2.0-or-later",

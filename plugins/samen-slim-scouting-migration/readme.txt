@@ -3,7 +3,7 @@ Contributors: samenslimscouting
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,7 @@ Aangeboden door Samen Slim Scouting, https://samenslimscouting.nl.
 
 == Changelog ==
 
-= Nog niet uitgebracht =
+= 1.4.4 =
 * Vereist nu WordPress 7.2 en PHP 8.3 (was WordPress 7.0 en PHP 8.0).
 
 = 1.4.3 =
