@@ -17,4 +17,3 @@ Thumbs.db
 /themes/*/assets/build/
 /plugins/*/assets/build/
 /themes/*/bundled/
-/composer.lock
